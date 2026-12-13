@@ -43,6 +43,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_l56s1")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ufcae"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lcyi"]
+albedo_color = Color(0, 0, 0, 1)
+
 [sub_resource type="Animation" id="Animation_ufcae"]
 length = 0.001
 tracks/0/type = "value"
@@ -238,12 +244,15 @@ script = ExtResource("2_ufcae")
 
 [node name="BODY" parent="." index="0" unique_id=1289683229]
 transform = Transform3D(1.0608703, 0, 0, 0, 2.0191157, 0, 0, 0, 0.08051295, 0, 0, 0)
+mesh = SubResource("ArrayMesh_ntiyx")
+surface_material_override/0 = SubResource("StandardMaterial3D_ufcae")
 
 [node name="SHEET METAL" parent="." index="1" unique_id=2091670790]
 transform = Transform3D(0.09723312, 0, 0, 0, 0.09723312, 0, 0, 0, 0.09723312, -0.78293014, 0, -0.13053212)
 
 [node name="Cubo" parent="." index="2" unique_id=1851611257]
 transform = Transform3D(0.22721131, 0, 0, 0, 1.833198, 0, 0, 0, 0.019463366, 0, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_8lcyi")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=753746439]
 libraries/ = SubResource("AnimationLibrary_uvgn3")

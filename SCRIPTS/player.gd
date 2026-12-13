@@ -21,6 +21,8 @@ func _input(_event: InputEvent) -> void:
 		speed = 50
 	else:
 		speed = 5
+	if Input.is_key_pressed(KEY_R):
+		get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -44,3 +46,11 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+
+
+func _on_trialteleport_body_entered(body: Node3D) -> void:
+	if body.name == "player":
+		set_physics_process(false)
+		await get_tree().create_timer(2.0).timeout
+		set_physics_process(true)
+		global_position = Vector3(10,30,20)

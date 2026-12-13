@@ -1,21 +1,26 @@
 [gd_scene format=3 uid="uid://cbmum1idxns0m"]
 
+[ext_resource type="Texture2D" uid="uid://bla33yj7omknm" path="res://icon.svg" id="1_ni143"]
 [ext_resource type="PackedScene" uid="uid://e68w34770o1h" path="res://TSCN/player.tscn" id="1_qfhrx"]
-[ext_resource type="PackedScene" uid="uid://rhkmjxpvhub7" path="res://ASSETS/meshes/gltf/ElevatorDoors.gltf" id="2_my7d7"]
 [ext_resource type="PackedScene" uid="uid://chgvp2k6f4t0a" path="res://TSCN/door.tscn" id="3_v6tjt"]
+[ext_resource type="PackedScene" uid="uid://da70128scvnio" path="res://TSCN/elevatordoor.tscn" id="5_vot48"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qfhrx"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ni143"]
+sky_top_color = Color(0, 1, 1, 1)
+sky_horizon_color = Color(0.85024613, 1.0924962, 1.0834961, 1)
+ground_horizon_color = Color(0.85024613, 1.0924962, 1.0834961, 1)
 
-[sub_resource type="Sky" id="Sky_my7d7"]
-sky_material = SubResource("ProceduralSkyMaterial_qfhrx")
+[sub_resource type="Sky" id="Sky_vot48"]
+sky_material = SubResource("ProceduralSkyMaterial_ni143")
 
-[sub_resource type="Environment" id="Environment_v6tjt"]
+[sub_resource type="Environment" id="Environment_wb4lc"]
 background_mode = 2
-sky = SubResource("Sky_my7d7")
+sky = SubResource("Sky_vot48")
 tonemap_mode = 2
 glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vot48"]
+albedo_texture = ExtResource("1_ni143")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfhrx"]
 albedo_color = Color(0, 0, 0, 1)
@@ -23,25 +28,25 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_my7d7"]
 albedo_color = Color(0, 0, 1, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_v6tjt"]
+size = Vector3(3.8476563, 3.671997, 1)
+
 [node name="trial" type="Node3D" unique_id=1648813218]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1601770447]
-environment = SubResource("Environment_v6tjt")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1259611041]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-shadow_enabled = true
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1318188920]
+environment = SubResource("Environment_wb4lc")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1091365055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.420893, 8.571954, -1.8996978)
+material_override = SubResource("StandardMaterial3D_vot48")
 use_collision = true
 size = Vector3(50, 15, 50)
 material = SubResource("StandardMaterial3D_qfhrx")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=434454413]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 9.40869, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8092041, 0.037657738, -2)
 operation = 2
-size = Vector3(42, 32.817383, 45)
+size = Vector3(33.38159, 14.075317, 45)
 material = SubResource("StandardMaterial3D_my7d7")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=784215243]
@@ -49,11 +54,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.442516, -2.3042603, -1.465
 operation = 2
 size = Vector3(4.574707, 12.453247, 8.457642)
 
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=801834544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3527813, -6.9385195, -22.36021)
+size = Vector3(1, 1, 4.9172363)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGBox3D" unique_id=1628031184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2006612, -6.538021, -22.36021)
+size = Vector3(1, 1.1806641, 4.9172363)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGBox3D" unique_id=1276197487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2796857, -6.274288, -22.36021)
+size = Vector3(1, 1.7081299, 4.9172363)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGBox3D" unique_id=951406525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4854765, -6.1424522, -22.36021)
+size = Vector3(1, 1.9718018, 4.9172363)
+
 [node name="player" parent="." unique_id=2103771185 instance=ExtResource("1_qfhrx")]
 transform = Transform3D(-0.43998617, 0, -0.89800453, 0, 1, 0, 0.89800453, 0, -0.43998617, -9.4786, 5.2227907, 0)
-
-[node name="ElevatorDoors" parent="." unique_id=539890399 instance=ExtResource("2_my7d7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.841149, 2.8634973, 5.1776705)
+speed = 5.0
+JUMP_VELOCITY = 4.0
 
 [node name="door" parent="." unique_id=189284657 instance=ExtResource("3_v6tjt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5100904, 0)
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 16.357254, 3.5100904, -4.3622494)
+
+[node name="trialteleport" type="Area3D" parent="." unique_id=350877665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26.27396)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trialteleport" unique_id=1103415213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4238281, 1.3359985, 0)
+shape = SubResource("BoxShape3D_v6tjt")
+
+[node name="ElevatorDoors" parent="." unique_id=200291863 instance=ExtResource("5_vot48")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1927166, 3.2374387, 0)
+
+[connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]
