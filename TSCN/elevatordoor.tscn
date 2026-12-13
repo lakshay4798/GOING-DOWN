@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://da70128scvnio"]
+
+[ext_resource type="PackedScene" uid="uid://rhkmjxpvhub7" path="res://ASSETS/meshes/gltf/ElevatorDoors.gltf" id="1_drjs3"]
+
+[sub_resource type="GDScript" id="GDScript_oddul"]
+script/source = "#"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l2bse"]
+size = Vector3(0.20397949, 0.5467529, 0.76257324)
+
+[node name="ElevatorDoors" unique_id=539890399 instance=ExtResource("1_drjs3")]
+
+[node name="Skeleton3D" parent="DoorArm" parent_id_path=PackedInt32Array(766862466) index="1" unique_id=1902146937]
+bones/1/position = Vector3(0.8066496, 1.3, 0)
+bones/2/position = Vector3(-0.8066496, 1.3, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1561271884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24101508)
+collision_layer = 2
+script = SubResource("GDScript_oddul")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1132364810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92334914, -0.13885173, -0.14146978)
+shape = SubResource("BoxShape3D_l2bse")

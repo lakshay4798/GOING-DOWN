@@ -1,0 +1,159 @@
+[gd_scene format=4 uid="uid://chgvp2k6f4t0a"]
+
+[ext_resource type="PackedScene" uid="uid://b8my2rvjw5wqg" path="res://ASSETS/RealTouch Doors Pro/FORMAT GLB/BIRCH DOOR WITH GLASS IN THE MIDDLE.glb" id="1_kg27j"]
+[ext_resource type="Script" uid="uid://dxtow7hbpj1cw" path="res://SCRIPTS/door.gd" id="2_ufcae"]
+[ext_resource type="Texture2D" uid="uid://cxufybnrexfhw" path="res://ASSETS/RealTouch Doors Pro/FORMAT GLB/BIRCH DOOR WITH GLASS IN THE MIDDLE_MADERA 3.jpg" id="2_uvgn3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w4xli"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_texture = ExtResource("2_uvgn3")
+roughness = 0.0
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l56s1"]
+_surfaces = [{
+"aabb": AABB(-1, -1, -1.0000001, 2, 2, 2),
+"format": 34896613377,
+"index_count": 294,
+"index_data": PackedByteArray("AAABAAIAAwAAAAIAAAAEAAEAAwAEAAAAAwACAAUAAQAFAAIAAwAGAAQABwAGAAMABwADAAUACAAEAAYABwAIAAYABAAJAAEACgAFAAEAAQALAAoAAQAJAAsABQAKAAwACgALAA0ACgANAAwABQAMAA4ACwAPAA0ACQAPAAsAEAAMAA0ADAAQAA4AEAANABEADQAPABIAEQANABIACQATAA8ACQAUABMAFAAPABMAFQAUAAkABAAVAAkAFAAWAA8AFAAVABYABAAXABUAFgAVABcACAAXAAQAFgAYAA8AFwAYABYADwAYABIACAAZABcAGQAYABcACAAaABkAGwAYABkAGwAZABoACAAcABoABwAcAAgAGAAdABIAGAAHAB0ABwAFAB0AHgAHABgABwAeABwAHgAYABsABQAOAB0AHQAfABIAHQAOAB8AHgAfAA4AHgAbAB8AIAASAB8AGwAgAB8AIQAeAA4AEAAhAA4AIgAeACEAIwAhABAAJAAeACIAHAAeACQAJQAiACEAJQAkACIAHAAkACYAJgAkACUAJwAcACYAGgAcACcAJgAlACgAJwAmACgAJQAhACkAKAAlACkAIQAjACkAKAApACoAKQAjACoAJwAoACoAEQAjABAAKgAjACsAKwAjABEAJwAqACsALAArABEALQAnACsALQArACwAIAAsABEALQAsACAAIAARABIALgAnAC0AIAAuAC0ALwAuACAAGwAvACAAJwAuADAAMAAuAC8AGwAwAC8AGgAnADAAGwAaADAA"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 49,
+"vertex_data": PackedByteArray("BAwQ9H6LAACVZO4L2YsAAAQM7gt+iwAA6QsQ9P//AACVZBD02YsAAOkL7gv//wAAlWQQ9P//AAAAAP////8AAJVkNfT+/wAAlWTuC65uAACVZO4L//8AAJVk7gsAAAAAlWTJC/7/AACVZMkLAAAAAP//AAD//wAA8gvuCwAAAABpm8kL/v8AAGmbyQsAAAAAAAAAAAAAAADYC+4LU24AANgLEPRTbgAAlWQQ9K5uAADyCxD0AAAAAJVkEPQAAAAAAAD//wAAAACVZDX0AAAAAGmbNfQAAAAA/////wAAAABpmzX0/v8AAAAAAAD//wAA////////AAD//wAAAAAAABT07gsAAAAAC/TuC///AAAL9Av0//8AAGmb7gv//wAAC/QQ9P//AAAm9BD0bYwAAGmbEPT//wAAaZsQ9OduAABpmxD0EowAACb07gttjAAAaZvuCxKMAABpm+4L524AAGmb7gsAAAAA+vPuC0JvAAD68xD0Qm8AABT0EPQAAAAAaZsQ9AAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ntiyx"]
+resource_name = "BIRCH DOOR WITH GLASS IN THE MIDDLE_Cubo_002"
+_surfaces = [{
+"aabb": AABB(-1, -1, -1.0000001, 2, 2, 2),
+"attribute_data": PackedByteArray("/5//v/9flKf/X/+//5+Up/+f/3//X4VY/1//f/2fhVj/n4VYajj/f/8fNFj/H/9/cjhTWG64Zlj/n/9/drj/f/+fhVj/n////19P2v9f////n0/a/1//P/+flCf/X5Qn/5//P/+f/7//X////1//v/+f///7YvqC/1//v/9f/3/xYiSZ+2IkmfFi2ab7YgK9+2LZpv+f/78DnQK9/5//P/9f/3//X/8//5//f/ti+gL/X/8//18AAPFiJRn7YiUZ8WLaJvtiAj37Ytom/5//PwKdAj3/H/8//1//f/8f/3//X/8//5//P//f/3//n/9//9//P/+fAAD7YvoC/18AAAOd+gIDnSUZDZ0lGQ2d2ib/n/8/A50CPQKdAj0DndomcbjhZf+f/z//nwBmarj/P/9fAGb/n/8//1//P/+fAGZ3OP8//x+vZW84zmX/H/8//5/K5/9f/7//X8rn/5//v/+f/3/7YvqC/1//fwOd+oIDnSSZDZ0kmQ2d2ab/n/+/A53ZpgOdAr3/n3aY/1//f/9fdpj/n/9//18NZQlg8Vr/X/FaCWCsYAlgDWUJYIVf9Z+sYPWfhV/1n/Fa/5/xWv+fDWX1nw1l/9/xWv+fDWX/3w1l/5/xWv9f/3+QR2ZYiEf/f/9fhVj/3zRYlMf/f//f/3+Mx1NY/193GP+fAAD/XwAA/593GP/fr2WHx/8/j8fOZf/f/z8JYA3l/1/x2v9fDeUJYPHaCWB24AlgUN/1n3bg9Z9Q3/Wf8dr/nw3l/5/x2vWfDeX/X/8/jUfhZf9fAGaUR/8//1/xWv8fDWX/Xw1l/x/xWg=="),
+"format": 34896613399,
+"index_count": 294,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUABAAIAAcACQAKAAsADAAKAAkADQAOAA8ADQAQAA4AEQASABMAEQAUABIAFQAWABcAGAAWABUAGQAaABsAGQAcABoAHQAeAB8AHQAgAB4AHQAhACAAIAAiAB4AIgAjAB4AJAAjACIAIwAlAB4AJgAlACMAJwAoACkAJwAqACgAKwAsAC0AKwAuACwAKwAvAC4ALgAwACwAMAAxACwAMgAxADAAMQAzACwANAAzADEANQA2ADcANQA4ADYAOQA6ADsAOQA8ADoAPQA+AD8APQBAAD4APQBBAEAAPQBCAEEAPQBDAEIAPQBEAEMAQwBEAEUARQBEAEYAQwBFAEcASABJAEoASwBJAEgATABNAE4ATwBNAEwAUABRAFIAUABTAFEAVABVAFYAVABXAFUAWABZAFoAWABbAFkAWABcAFsAWABdAFwAWABeAF0AWABfAF4AXgBfAGAAYABfAGEAYgBjAGQAYgBlAGMAZgBnAGgAaQBnAGYAagBpAGYAawBnAGkAbABrAGkAbABtAGsAbABuAG0AbABvAG4AcABvAGwAcABsAHEAcgBzAHQAcgB1AHMAdgB3AHgAeQB3AHYAegB7AHwAegB9AHsAfgB/AIAAgQB/AH4AggCDAIQAhQCDAIIAhgCHAIgAhgCJAIcAigCJAIYAigCLAIkAjACLAIoAjACNAIsAjACOAI0AjwCOAIwAjwCQAI4AjwCMAJEAkgCTAJQAkgCVAJMAlgCXAJgAlgCZAJcA"),
+"material": SubResource("StandardMaterial3D_w4xli"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 154,
+"vertex_data": PackedByteArray("BAwQ9H6L/z+VZO4L2Yv/PwQM7gt+i/8/lWQQ9NmL/z8m9BD0bYykKgv07gv//6QqJvTuC22MpCoL9Av0//+kKgv0EPT//6QqlWTuC9mL/z/pC+4L////PwQM7gt+i/8/lWTuC////z9pmxD0//8dACb0EPRtjB0AaZsQ9BKMHQAL9BD0//8dANgLEPRTbrAq8gvuCwAAsCrYC+4LU26wKvILEPQAALAq+vPuC0JvHQBpmxD0524dAGmb7gvnbh0A+vMQ9EJvHQAAAP//AABU1QAAAAD//1TVAAAAAAAAVNUAAP////9U1RT07gsAAP//AAAAAAAA/////wAAAAD//2mbyQsAAP//aZvuCwAA//+VZMkLAAD///IL7gsAAP//lWTuCwAA//8AAP//AAD///ILEPQAAP//////////VNX//wAAAABU1f//AAD//1TV/////wAAVNXpC+4L////v///AAD///+/AAAAAP///7+VZMkL/v8AwJVk7gv//wPAaZvJC/7/AMAL9O4L////v2mb7gv//wLA/////////78L9Av0////vwAAAAD///+///8AAAAA/78AAAAAAAD/v///AAD///+///////////8AAP//AAD///////8AAP//AAD///////8AAP//////v+kL7gv///+/AAAAAP///7/pCxD0////v5VkEPT//wPAlWQ19P7/AMBpmzX0/v/+v/////////+/C/QQ9P//6L8L9Av0///Rv2mbEPT///u/aZsQ9AAAHQD68xD0Qm8dABT0EPQAAB0AaZsQ9OduHQAU9O4LAACkKvrzEPRCb6Qq+vPuC0JvpCoU9BD0AACkKpVk7guubv8/8gvuCwAA/z+VZO4LAAD/P9gL7gtTbv8/6QsQ9P//sCoEDO4LfouwKukL7gv//7AqBAwQ9H6LsCr/////AAD//xT07gsAAP////8AAAAA//8U9BD0AAD//2mbEPQAAP//aZs19AAA//+VZDX0AAD//wAA//8AAP//lWQQ9AAA///yCxD0AAD//2mbEPQSjP8/JvTuC22M/z9pm+4LEoz/Pyb0EPRtjP8/aZvJCwAAuippm+4L//+7KmmbyQv+/7sqaZvuC+dupyppm+4LAAC6Kmmb7gsSjMgNaZsQ9OdusSppmxD0EoxbE2mbEPT//5kqaZs19P7/mSppmzX0AACqKmmbEPQAAKoqlWQ19P7/AABpmzX0AAAAAJVkNfQAAAAAaZs19P7/AAAm9O4LbYz/P2mb7gv///8/aZvuCxKM/z8L9O4L////P+kLEPT//x0AlWQQ9NmLHQAEDBD0fosdAJVkEPT//x0AlWTuC65uHQDYCxD0U24dANgL7gtTbh0AlWQQ9K5uHQDyCxD0AAAdAJVkEPSubh0AlWQQ9AAAHQDYCxD0U24dAJVk7gv//6kqlWTJCwAAqiqVZMkL/v+pKpVk7gsAAKoqlWTuC9mLzw6VZO4Lrm6qKpVkEPTZi7QqlWQQ9K5uEw+VZBD0AACqKpVkNfT+/6sqlWQ19AAAqiqVZBD0//+rKvrz7gtCb/8/aZvuCwAA/z8U9O4LAAD/P2mb7gvnbv8/aZvJC/7//z+VZMkLAAD/P2mbyQsAAP8/lWTJC/7//z+9/73/vf+9/73/vf+9/73/UdVR1VHVUdVR1VHVUdVR1VHVUdV7/0GAe/9BgHv/QYB7/0GA3n8QQN5/EEDefxBA3n8QQKcqpyqnKqcqpyqnKqcqpyrvP+8/7z/vP+8/7z/vP+8/VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/6//7/+vwDAAMD+v/+//78CwPy//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAAAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADefxBA3n8QQN5/EEDefxBAUdVR1VHVUdVR1VHVUdVR1Xv/QYB7/0GAe/9BgHv/QYCnKqcqpyqnKqcqpyqnKqcq/7//v/+//7//v/+//7//v/+//r//v/+//7//v/+//7//v/+//7//v73/vf+9/73/vf+9/73/vf9B1V7VQNVe1UDVXtVX1VLVQdVe1QXy+8ZM1VjVzOyYyWnVStVp1UrVVNVU1VTVVNX/f/8//3//P/9//z//f/8/e/9BgHv/QYB7/0GAe/9BgN5/EEDefxBA3n8QQN5/EEDvP+8/7z/vP+8/7z/vP+8/3n8QQN5/EEDefxBA3n8QQKgqqyqqKqoqqCqrKqoqqirxDoY4qiqqKrYqpCoyD2Y4qiqqKqsqqSqqKqoqqyqpKnv/QYB7/0GAe/9BgHv/QYD///9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_l56s1")
+
+[sub_resource type="Animation" id="Animation_ufcae"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BODY:mesh")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ArrayMesh_ntiyx")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BODY:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BODY:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kg27j"]
+resource_name = "dooropen"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("BODY:mesh")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("ArrayMesh_ntiyx"), SubResource("ArrayMesh_ntiyx")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BODY:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.5707964, 0), Vector3(0, 1.5707964, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BODY:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.5, 0, 0), Vector3(0.5, 0, 0), Vector3(0.5, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uvgn3"]
+_data = {
+&"RESET": SubResource("Animation_ufcae"),
+&"dooropen": SubResource("Animation_kg27j")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ufcae"]
+size = Vector3(1, 1, 0.8868408)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8lcyi"]
+size = Vector3(2.0274658, 3.678772, 0.67492676)
+
+[node name="door" unique_id=189284657 instance=ExtResource("1_kg27j")]
+script = ExtResource("2_ufcae")
+
+[node name="BODY" parent="." index="0" unique_id=1289683229]
+transform = Transform3D(1.0608703, 0, 0, 0, 2.0191157, 0, 0, 0, 0.08051295, 0, 0, 0)
+
+[node name="Cubo" parent="." index="2" unique_id=1851611257]
+transform = Transform3D(0.22721131, 0, 0, 0, 1.833198, 0, 0, 0, 0.019463366, 6.6544275, 0, -0.031688508)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=753746439]
+libraries/ = SubResource("AnimationLibrary_uvgn3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="4" unique_id=1318460265]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1850724771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64456815, 0, -0.05657959)
+shape = SubResource("BoxShape3D_ufcae")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." index="5" unique_id=243148138]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" index="0" unique_id=111468076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00592041, 0.27401733, -0.16253662)
+shape = SubResource("BoxShape3D_8lcyi")

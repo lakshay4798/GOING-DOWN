@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 @onready var camera = $Camera3D
+@onready var ray = $Camera3D/RayCast3D
 
 @export var speed = 0.0
 @export var JUMP_VELOCITY = 0.0
@@ -15,12 +16,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera.rotate_x(-event.relative.y * mouse)
 		camera.rotation.x = clamp(camera.rotation.x , deg_to_rad(-80), deg_to_rad(80))
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_SHIFT):
 		speed = 50
 	else:
 		speed = 5
-
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -43,3 +43,4 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
+	

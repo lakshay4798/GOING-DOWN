@@ -10,8 +10,6 @@ height = 2.102539
 
 [node name="player" type="CharacterBody3D" unique_id=2103771185]
 script = ExtResource("1_mc0db")
-speed = 20.0
-JUMP_VELOCITY = 10.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1468615267]
 mesh = SubResource("CapsuleMesh_2utqp")
@@ -22,3 +20,6 @@ shape = SubResource("CapsuleShape3D_mc0db")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1242716203]
 transform = Transform3D(1, 0, 0, 0, 0.98957866, 0.14399353, 0, -0.14399353, 0.98957866, 0, 0.8121083, -0.3009615)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=858447004]
+target_position = Vector3(0, 0, -4)

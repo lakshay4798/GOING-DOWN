@@ -1,0 +1,34 @@
+extends Node3D
+
+var neardoor : bool = false
+var isgateopen : bool = false
+
+func _ready() -> void:
+	pass
+
+func _input(event: InputEvent) -> void:
+	if neardoor and not isgateopen and Input.is_key_pressed(KEY_E):
+		opendoor()
+
+func opendoor():
+	$AnimationPlayer.play("dooropen")
+	
+	if has_node("StaticBody3D/CollisionShape3D"):
+		$StaticBody3D/CollisionShape3D.disabled = true
+		$StaticBody3D2/CollisionShape3D.disabled = true
+
+	await get_tree().create_timer(5.0).timeout
+
+	$AnimationPlayer.play_backwards("dooropen")
+	if has_node("StaticBody3D/CollisionShape3D"):
+		$StaticBody3D/CollisionShape3D.disabled = false
+		$StaticBody3D2/CollisionShape3D.disabled = false
+
+
+func _on_nearzone_body_entered(body: Node3D) -> void:
+	if body.name == "player":
+		neardoor = true
+
+func _on_nearzone_body_exited(body: Node3D) -> void:
+		if body.name == "player":
+			neardoor = false
