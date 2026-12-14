@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://0wh6xe2riw0x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxnb7"]
+albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+
+[node name="lamp" type="Node3D" unique_id=1430564039]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=377671272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69159377, -0.37868628)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.985
+light_indirect_energy = 0.0
+omni_range = 3.955
+
+[node name="csglamp" type="CSGCombiner3D" parent="." unique_id=1648605030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.38366604)
+material_override = SubResource("StandardMaterial3D_cxnb7")
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="csglamp" unique_id=1044026080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3411284, 0)
+height = 0.07519531
+sides = 64
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="csglamp" unique_id=1988388421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.119018555, 0)
+radius = 0.029296875
+height = 0.9733887
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="csglamp" unique_id=1682628753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8821106, 0)
+height = 0.7871704
+sides = 64
+cone = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="csglamp/CSGCylinder3D3" unique_id=1946896910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.074401855, 0)
+operation = 2
+radius = 0.45703125
+height = 0.9818115
+sides = 64
+cone = true

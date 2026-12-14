@@ -1,35 +1,22 @@
 [gd_scene format=3 uid="uid://dishivrxwrerc"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h0bq0"]
-sky_top_color = Color(1, 1, 1, 1)
-sky_horizon_color = Color(1.277395, 1.269645, 1.2606452, 1)
-ground_horizon_color = Color(1.277395, 1.269645, 1.2606452, 1)
-
-[sub_resource type="Sky" id="Sky_q68iu"]
-sky_material = SubResource("ProceduralSkyMaterial_h0bq0")
-
-[sub_resource type="Environment" id="Environment_8ji8g"]
-background_mode = 2
-sky = SubResource("Sky_q68iu")
-tonemap_mode = 2
-glow_enabled = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0bq0"]
-albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q68iu"]
-albedo_color = Color(0.46666667, 0.4627451, 0.42745098, 1)
+[ext_resource type="Texture2D" uid="uid://dgnoapylg66ct" path="res://ASSETS/staircolor.png" id="1_q68iu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ji8g"]
-albedo_color = Color(0.46666667, 0.4627451, 0.42745098, 1)
+albedo_texture = ExtResource("1_q68iu")
+albedo_texture_force_srgb = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q68iu"]
+albedo_color = Color(0.33511627, 0.33511627, 0.33511627, 1)
+albedo_texture = ExtResource("1_q68iu")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24liy"]
+albedo_color = Color(0.16078432, 0.16862746, 0.16470589, 1)
 
 [node name="stairs" type="Node3D" unique_id=377728222]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1471428866]
-environment = SubResource("Environment_8ji8g")
-
 [node name="stair" type="CSGCombiner3D" parent="." unique_id=1928775175]
-material_override = SubResource("StandardMaterial3D_h0bq0")
+material_overlay = SubResource("StandardMaterial3D_8ji8g")
 use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="stair" unique_id=465100861]
@@ -124,7 +111,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.04153, 6.8124027, -2.4377
 radius = 0.140625
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=703799869]
-material_override = SubResource("StandardMaterial3D_8ji8g")
+material_override = SubResource("StandardMaterial3D_24liy")
 use_collision = true
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1928872888]

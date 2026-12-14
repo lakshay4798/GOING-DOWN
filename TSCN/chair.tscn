@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dnriq1f1447ql"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wat1"]
+albedo_color = Color(0.57, 0, 0, 1)
+
+[node name="chair" type="Node3D" unique_id=968613545]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1239894405]
+material_override = SubResource("StandardMaterial3D_1wat1")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1143089302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19679916, 0)
+size = Vector3(1, 0.1, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=148081411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42213354, 0.7422943, 0)
+size = Vector3(0.15, 0.99, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2102914028]
+transform = Transform3D(0.9999921, -0.0033215105, 0.0021941385, 0.0033203766, 0.9999943, 0.00052084785, -0.002195854, -0.0005135678, 0.9999975, -0.41054124, -0.1454773, 0.43343854)
+size = Vector3(0.11694336, 0.7090454, 0.14147949)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=866623998]
+transform = Transform3D(0.9999921, -0.0033215105, 0.0021941385, 0.0033203766, 0.9999943, 0.00052084785, -0.002195854, -0.0005135678, 0.9999975, -0.41054124, -0.1454773, -0.4180749)
+size = Vector3(0.11694336, 0.7090454, 0.14147949)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=764883472]
+transform = Transform3D(0.9999921, -0.0033215105, 0.0021941385, 0.0033203766, 0.9999943, 0.00052084785, -0.002195854, -0.0005135678, 0.9999975, 0.36052418, -0.1454773, -0.4180749)
+size = Vector3(0.11694336, 0.7090454, 0.14147949)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=685534174]
+transform = Transform3D(0.9999921, -0.0033215105, 0.0021941385, 0.0033203766, 0.9999943, 0.00052084785, -0.002195854, -0.0005135678, 0.9999975, 0.36052418, -0.1454773, 0.41908342)
+size = Vector3(0.11694336, 0.7090454, 0.14147949)
