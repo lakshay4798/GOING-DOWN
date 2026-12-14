@@ -4,25 +4,26 @@
 [ext_resource type="Script" uid="uid://bx4h2sct0vrjp" path="res://SCRIPTS/elevatordoor.gd" id="2_oddul"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l2bse"]
-size = Vector3(0.20397949, 0.5467529, 0.35471582)
+size = Vector3(0.08529663, 0.12863159, 0.2613423)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oddul"]
 size = Vector3(2.5534668, 2.3916626, 0.10783386)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_68r7c"]
-size = Vector3(2.6289063, 2.387146, 1.77594)
+size = Vector3(2.6289063, 2.387146, 4.5097656)
 
 [node name="ElevatorDoors" unique_id=539890399 instance=ExtResource("1_drjs3")]
 script = ExtResource("2_oddul")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1561271884]
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1561271884 groups=["interactable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24101508)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1132364810]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.923, -0.139, -0.07555425)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9500233, -0.09372717, -0.12224102)
 shape = SubResource("BoxShape3D_l2bse")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="." index="3" unique_id=1079300654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0018926263)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" index="0" unique_id=1064035316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008911133, -0.14297485, 0.0047073364)

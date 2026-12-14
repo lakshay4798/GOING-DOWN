@@ -22,6 +22,20 @@ shape = SubResource("CapsuleShape3D_mc0db")
 transform = Transform3D(1, 0, 0, 0, 0.98957866, 0.14399353, 0, -0.14399353, 0.98957866, 0, 0.8121083, -0.3009615)
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=858447004]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 target_position = Vector3(0, 0, -4)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1667227187]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=280568146]
+
+[node name="dot" type="ColorRect" parent="CanvasLayer" unique_id=1413038288]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2

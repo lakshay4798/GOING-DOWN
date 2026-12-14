@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://dishivrxwrerc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h0bq0"]
+sky_top_color = Color(1, 1, 1, 1)
+sky_horizon_color = Color(1.277395, 1.269645, 1.2606452, 1)
+ground_horizon_color = Color(1.277395, 1.269645, 1.2606452, 1)
+
+[sub_resource type="Sky" id="Sky_q68iu"]
+sky_material = SubResource("ProceduralSkyMaterial_h0bq0")
+
+[sub_resource type="Environment" id="Environment_8ji8g"]
+background_mode = 2
+sky = SubResource("Sky_q68iu")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0bq0"]
+albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q68iu"]
+albedo_color = Color(0.46666667, 0.4627451, 0.42745098, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ji8g"]
+albedo_color = Color(0.46666667, 0.4627451, 0.42745098, 1)
+
+[node name="stairs" type="Node3D" unique_id=377728222]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1471428866]
+environment = SubResource("Environment_8ji8g")
+
+[node name="stair" type="CSGCombiner3D" parent="." unique_id=1928775175]
+material_override = SubResource("StandardMaterial3D_h0bq0")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="stair" unique_id=465100861]
+size = Vector3(2, 1, 5.5)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="stair" unique_id=1647301647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.37731934, 0)
+size = Vector3(2, 1.745, 5.5)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="stair" unique_id=1548236896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.7817409, 0)
+size = Vector3(2, 2.5544817, 5.5)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="stair" unique_id=2109571719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.1782988, 0)
+size = Vector3(2, 3.3475976, 5.5)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="stair" unique_id=1357069804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5422515, 0)
+size = Vector3(2, 4.075503, 5.5)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="stair" unique_id=1756333826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.9583281, 0)
+size = Vector3(2, 4.907656, 5.5)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="stair" unique_id=1255063768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.3233185, 0)
+size = Vector3(2, 5.6376367, 5.5)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="stair" unique_id=1380323926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2.768631, 0)
+size = Vector3(2, 6.5282617, 5.5)
+
+[node name="railing" type="CSGCombiner3D" parent="." unique_id=1654620595]
+material_override = SubResource("StandardMaterial3D_q68iu")
+use_collision = true
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="railing" unique_id=768188094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.675, 2.25, 2.535)
+radius = 0.140625
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="railing" unique_id=255205134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.592, 3, 2.535)
+radius = 0.140625
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="railing" unique_id=1728566121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.588, 3.75, 2.535)
+radius = 0.140625
+
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="railing" unique_id=1789305184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.657, 4.5, 2.535)
+radius = 0.140625
+
+[node name="CSGCylinder3D12" type="CSGCylinder3D" parent="railing" unique_id=1478343507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.559, 5.25, 2.535)
+radius = 0.140625
+
+[node name="CSGCylinder3D13" type="CSGCylinder3D" parent="railing" unique_id=1901757098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.521, 6, 2.535)
+radius = 0.140625
+
+[node name="CSGCylinder3D16" type="CSGCylinder3D" parent="railing" unique_id=1171667008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.904951, 6.7693224, 2.4402106)
+radius = 0.140625
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="railing" unique_id=1085415506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.675, 2.25, -2.3081603)
+radius = 0.140625
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="railing" unique_id=2098466067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.594, 3, -2.395)
+radius = 0.140625
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="railing" unique_id=884396570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.442, 3.75, -2.395)
+radius = 0.140625
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="railing" unique_id=84626440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 4.5, -2.395)
+radius = 0.140625
+
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="railing" unique_id=131331442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.156, 5.25, -2.395)
+radius = 0.140625
+
+[node name="CSGCylinder3D14" type="CSGCylinder3D" parent="railing" unique_id=1619846575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.40073, 6, -2.395)
+radius = 0.140625
+
+[node name="CSGCylinder3D15" type="CSGCylinder3D" parent="railing" unique_id=39533935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.04153, 6.8124027, -2.4377098)
+radius = 0.140625
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=703799869]
+material_override = SubResource("StandardMaterial3D_8ji8g")
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1928872888]
+transform = Transform3D(0.37446058, -0.9268223, -0.027921641, 0.92569, 0.37540597, -0.046565264, 0.053639676, -0.008409925, 0.9985251, -8.134076, 5.38131, 2.511548)
+radius = 0.15283203
+height = 13.015381
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=627304732]
+transform = Transform3D(0.37446058, -0.9268223, -0.027921641, 0.92569, 0.37540597, -0.046565264, 0.053639676, -0.008409925, 0.9985251, -8.134076, 5.38131, -2.3649182)
+radius = 0.15283203
+height = 13.015381

@@ -8,11 +8,14 @@ var isgate :bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
-	#$StaticBody3D/CollisionShape3D.disabled = false
-	#$StaticBody3D2/CollisionShape3D.disabled = false
+
 
 func _input(event: InputEvent) -> void:
 	if nearelevatordoor and not isgate and Input.is_key_pressed(KEY_Q):
+		elevatoropen()
+
+func interact() -> void:
+	if not isgate and not animation.is_playing():
 		elevatoropen()
 
 func elevatoropen():

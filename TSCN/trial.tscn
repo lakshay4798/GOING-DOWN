@@ -4,20 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://e68w34770o1h" path="res://TSCN/player.tscn" id="1_qfhrx"]
 [ext_resource type="PackedScene" uid="uid://chgvp2k6f4t0a" path="res://TSCN/door.tscn" id="3_v6tjt"]
 [ext_resource type="PackedScene" uid="uid://da70128scvnio" path="res://TSCN/elevatordoor.tscn" id="5_vot48"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ni143"]
-sky_top_color = Color(0, 1, 1, 1)
-sky_horizon_color = Color(0.85024613, 1.0924962, 1.0834961, 1)
-ground_horizon_color = Color(0.85024613, 1.0924962, 1.0834961, 1)
-
-[sub_resource type="Sky" id="Sky_vot48"]
-sky_material = SubResource("ProceduralSkyMaterial_ni143")
-
-[sub_resource type="Environment" id="Environment_wb4lc"]
-background_mode = 2
-sky = SubResource("Sky_vot48")
-tonemap_mode = 2
-glow_enabled = true
+[ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="5_wb4lc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vot48"]
 albedo_texture = ExtResource("1_ni143")
@@ -32,9 +19,6 @@ albedo_color = Color(0, 0, 1, 1)
 size = Vector3(3.8476563, 3.671997, 1)
 
 [node name="trial" type="Node3D" unique_id=1648813218]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1318188920]
-environment = SubResource("Environment_wb4lc")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1091365055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.420893, 8.571954, -1.8996978)
@@ -55,7 +39,7 @@ operation = 2
 size = Vector3(4.574707, 12.453247, 8.457642)
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=801834544]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3527813, -6.9385195, -22.36021)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5049329, -6.9385195, -22.36021)
 size = Vector3(1, 1, 4.9172363)
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGBox3D" unique_id=1628031184]
@@ -70,8 +54,13 @@ size = Vector3(1, 1.7081299, 4.9172363)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4854765, -6.1424522, -22.36021)
 size = Vector3(1, 1.9718018, 4.9172363)
 
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGBox3D" unique_id=1649136169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87109375, -7.4843025, -0.3088379)
+operation = 2
+size = Vector3(2.7421875, 1, 1.6176758)
+
 [node name="player" parent="." unique_id=2103771185 instance=ExtResource("1_qfhrx")]
-transform = Transform3D(-0.43998617, 0, -0.89800453, 0, 1, 0, 0.89800453, 0, -0.43998617, -9.4786, 5.2227907, 0)
+transform = Transform3D(-0.43998617, 0, -0.89800453, 0, 1, 0, 0.89800453, 0, -0.43998617, 0.20171356, 5.2227907, 6.6803727)
 speed = 5.0
 JUMP_VELOCITY = 4.0
 
@@ -87,5 +76,11 @@ shape = SubResource("BoxShape3D_v6tjt")
 
 [node name="ElevatorDoors" parent="." unique_id=200291863 instance=ExtResource("5_vot48")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1927166, 3.2374387, 0)
+
+[node name="stairs" parent="." unique_id=377728222 instance=ExtResource("5_wb4lc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.132184, 6.100297, -13.461293)
+
+[node name="stairs2" parent="." unique_id=1450747932 instance=ExtResource("5_wb4lc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.0771, 0.53578186, -13.461293)
 
 [connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]

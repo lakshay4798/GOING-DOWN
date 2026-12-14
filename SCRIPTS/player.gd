@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @onready var camera = $Camera3D
 @onready var ray = $Camera3D/RayCast3D
+@onready var dot = $CanvasLayer/dot
 
 @export var speed = 0.0
 @export var JUMP_VELOCITY = 0.0
@@ -10,11 +11,28 @@ var mouse = 0.003
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse)
 		camera.rotate_x(-event.relative.y * mouse)
 		camera.rotation.x = clamp(camera.rotation.x , deg_to_rad(-80), deg_to_rad(80))
+		
+func _process(delta: float) -> void:
+	if ray.is_colliding() and ray.get_collider().is_in_group("interactable"):
+		dot.visible = true
+	else:
+		dot.visible = false
+		pass
+	#if ray.is_colliding():
+		#var target = ray.get_collider()
+		#if target.has_method("interact") or (target.get_parent() and target.get_parent().has_method("interact")):
+			#dot.visible = true
+		#else:
+			#dot.visible = false
+	#else:
+		#dot.visible = false
+
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_SHIFT):
@@ -23,6 +41,15 @@ func _input(_event: InputEvent) -> void:
 		speed = 5
 	if Input.is_key_pressed(KEY_R):
 		get_tree().reload_current_scene()
+
+	if _event is InputEventMouseButton and _event.button_index == MOUSE_BUTTON_LEFT and _event.pressed:
+		if ray.is_colliding() and ray.get_collider().is_in_group("interactable") :
+			var target = ray.get_collider()
+			if target.has_method("interact"):
+				target.interact()
+			elif target.get_parent() and target.get_parent().has_method("interact"):
+				target.get_parent().interact()
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -45,7 +72,6 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
-	
 
 
 func _on_trialteleport_body_entered(body: Node3D) -> void:
@@ -53,4 +79,4 @@ func _on_trialteleport_body_entered(body: Node3D) -> void:
 		set_physics_process(false)
 		await get_tree().create_timer(2.0).timeout
 		set_physics_process(true)
-		global_position = Vector3(10,30,20)
+		global_position = Vector3(10,20,20)
