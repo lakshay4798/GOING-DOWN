@@ -10,6 +10,17 @@ var mouse = 0.003
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	var faderect = $CanvasLayer/faderect
+	faderect.color.a = 1.0
+	var tween := create_tween()
+	tween.tween_property(faderect, "color:a" , 0.0 ,3.0 )
+	
+	var Labelr = $CanvasLayer/Label
+	Labelr.modulate.a = 0.0
+	var labeltween := create_tween()
+	labeltween.tween_property(Labelr, "modulate:a" , 1.0 , 1.5)
+	labeltween.tween_property(Labelr , "modulate:a" , 0.0 , 3.0)
+
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -24,14 +35,6 @@ func _process(delta: float) -> void:
 	else:
 		dot.visible = false
 		pass
-	#if ray.is_colliding():
-		#var target = ray.get_collider()
-		#if target.has_method("interact") or (target.get_parent() and target.get_parent().has_method("interact")):
-			#dot.visible = true
-		#else:
-			#dot.visible = false
-	#else:
-		#dot.visible = false
 
 
 func _input(_event: InputEvent) -> void:
