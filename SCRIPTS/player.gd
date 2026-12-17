@@ -3,7 +3,10 @@ extends CharacterBody3D
 @onready var camera = $Camera3D
 @onready var ray = $Camera3D/RayCast3D
 @onready var dot = $CanvasLayer/dot
-
+@onready var waittime:float  = 3
+@onready var transition_duration : float = 1.5
+@export var start_angle_camera : float = 0
+@export var normal_angle_camera : float = 0 
 @export var speed = 0.0
 @export var JUMP_VELOCITY = 0.0
 var mouse = 0.003
@@ -20,6 +23,13 @@ func _ready() -> void:
 	var labeltween := create_tween()
 	labeltween.tween_property(Labelr, "modulate:a" , 1.0 , 1.5)
 	labeltween.tween_property(Labelr , "modulate:a" , 0.0 , 3.0)
+	
+	rotation_degrees.x = start_angle_camera
+	var cameratween = create_tween()
+	cameratween.tween_interval(waittime)
+	cameratween.tween_property(self, "rotation_degrees:x", start_angle_camera, transition_duration)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
 
 
 

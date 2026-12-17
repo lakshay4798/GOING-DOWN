@@ -5,6 +5,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ji8g"]
 albedo_texture = ExtResource("1_q68iu")
 albedo_texture_force_srgb = true
+uv1_scale = Vector3(-1, 0, 15.035)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q68iu"]
 albedo_color = Color(0.33511627, 0.33511627, 0.33511627, 1)
@@ -12,6 +13,7 @@ albedo_texture = ExtResource("1_q68iu")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24liy"]
 albedo_color = Color(0.16078432, 0.16862746, 0.16470589, 1)
+metallic = 0.5
 
 [node name="stairs" type="Node3D" unique_id=377728222]
 
