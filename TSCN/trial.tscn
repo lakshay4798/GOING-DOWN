@@ -31,7 +31,7 @@ size = Vector3(3.8476563, 3.671997, 1)
 environment = SubResource("Environment_wb4lc")
 
 [node name="chair" parent="." unique_id=968613545 instance=ExtResource("4_wb4lc")]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 13.034178, 2.435754, -7.964779)
+transform = Transform3D(-8.66974e-08, 0.25710657, 1.9834052, 1.1238485e-08, 1.9834052, -0.25710657, -2, 0, -8.742278e-08, 13.034178, 2.2978587, 0.0352211)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1091365055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.420893, 8.571954, -1.8996978)
