@@ -14,6 +14,8 @@ func _input(event: InputEvent) -> void:
 		opendoor()
 
 func opendoor():
+	isgateopen = true
+	
 	$AnimationPlayer.play("dooropen")
 	sound.play()
 	
@@ -27,6 +29,8 @@ func opendoor():
 	if has_node("StaticBody3D/CollisionShape3D"):
 		$StaticBody3D/CollisionShape3D.disabled = false
 		$StaticBody3D2/CollisionShape3D.disabled = false
+	
+	isgateopen = false
 
 
 func _on_nearzone_body_entered(body: Node3D) -> void:

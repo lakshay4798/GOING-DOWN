@@ -24,12 +24,12 @@ func _ready() -> void:
 	labeltween.tween_property(Labelr, "modulate:a" , 1.0 , 1.5)
 	labeltween.tween_property(Labelr , "modulate:a" , 0.0 , 3.0)
 	
-	rotation_degrees.x = start_angle_camera
-	var cameratween = create_tween()
-	cameratween.tween_interval(waittime)
-	cameratween.tween_property(self, "rotation_degrees:x", start_angle_camera, transition_duration)\
-		.set_trans(Tween.TRANS_SINE)\
-		.set_ease(Tween.EASE_IN_OUT)
+	#rotation_degrees.x = start_angle_camera
+	#var cameratween = create_tween()
+	#cameratween.tween_interval(waittime)
+	#cameratween.tween_property(self, "rotation_degrees:x", start_angle_camera, transition_duration)\
+		#.set_trans(Tween.TRANS_SINE)\
+		#.set_ease(Tween.EASE_IN_OUT)
 
 
 

@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://dfqxi7jv8iec4" path="res://ASSETS/sound/freesound_community-elevator-dingwav-14913.mp3" id="4_11t42"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l2bse"]
-size = Vector3(0.08529663, 0.12863159, 0.2613423)
+size = Vector3(0.08529663, 0.12863159, 0.34942114)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oddul"]
 size = Vector3(2.5534668, 2.3916626, 0.10783386)
@@ -21,7 +21,7 @@ script = ExtResource("2_oddul")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24101508)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1132364810]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9500233, -0.09372717, -0.12224102)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9500233, -0.09372717, -0.16628045)
 shape = SubResource("BoxShape3D_l2bse")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="." index="3" unique_id=1079300654]

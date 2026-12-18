@@ -235,10 +235,10 @@ _data = {
 size = Vector3(1, 1, 0.8868408)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8lcyi"]
-size = Vector3(2.0274658, 3.678772, 0.67492676)
+size = Vector3(2.0274658, 3.678772, 0.16897583)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ntu58"]
-size = Vector3(2.963379, 4.5154114, 1)
+size = Vector3(2.963379, 4.5154114, 6.0545654)
 
 [node name="door" unique_id=189284657 instance=ExtResource("1_kg27j")]
 script = ExtResource("2_ufcae")
@@ -267,13 +267,13 @@ shape = SubResource("BoxShape3D_ufcae")
 [node name="StaticBody3D2" type="StaticBody3D" parent="." index="5" unique_id=243148138]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" index="0" unique_id=111468076]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00592041, 0.27401733, -0.16253662)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00592041, 0.27401733, -0.0052948)
 shape = SubResource("BoxShape3D_8lcyi")
 
 [node name="nearzone" type="Area3D" parent="." index="6" unique_id=1626744272]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="nearzone" index="0" unique_id=1917536708]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24731445, 0.67134094, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24731445, 0.67134094, 0.7172241)
 shape = SubResource("BoxShape3D_ntu58")
 
 [node name="sound" type="AudioStreamPlayer3D" parent="." index="7" unique_id=594561078]
