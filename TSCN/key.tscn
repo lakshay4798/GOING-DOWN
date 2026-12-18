@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dc6lax8afa5l4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wjaos"]
+albedo_color = Color(0.5019608, 0.39215687, 0.23137255, 1)
+metallic = 0.85
+roughness = 0.42
+
+[sub_resource type="TorusMesh" id="TorusMesh_wjaos"]
+material = SubResource("StandardMaterial3D_wjaos")
+inner_radius = 0.14
+outer_radius = 0.18
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jm56s"]
+albedo_color = Color(0.5019608, 0.39215687, 0.23137255, 1)
+metallic = 0.85
+roughness = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jm56s"]
+material = SubResource("StandardMaterial3D_jm56s")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_duxhx"]
+albedo_color = Color(0.5019608, 0.39215687, 0.23137255, 1)
+metallic = 0.85
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_duxhx"]
+material = SubResource("StandardMaterial3D_duxhx")
+size = Vector3(0.16, 0.09, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7utgq"]
+albedo_color = Color(0.5019608, 0.39215687, 0.23137255, 1)
+metallic = 0.85
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_27cai"]
+material = SubResource("StandardMaterial3D_7utgq")
+size = Vector3(0.13, 0.08, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_27cai"]
+albedo_color = Color(0.41773438, 0.32328925, 0.18461972, 1)
+metallic = 0.85
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_jaqwm"]
+material = SubResource("StandardMaterial3D_27cai")
+size = Vector3(0.07, 0.07, 0.07)
+
+[node name="key" type="Node3D" unique_id=183770148]
+
+[node name="head" type="MeshInstance3D" parent="." unique_id=1857812036]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.36068147, 4.6690163e-10)
+mesh = SubResource("TorusMesh_wjaos")
+
+[node name="shaft" type="MeshInstance3D" parent="." unique_id=1462362816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("CylinderMesh_jm56s")
+
+[node name="TEETH" type="MeshInstance3D" parent="." unique_id=913389333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.52, 0)
+mesh = SubResource("BoxMesh_duxhx")
+
+[node name="teeth2" type="MeshInstance3D" parent="." unique_id=1272072217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.36247462, 0)
+mesh = SubResource("BoxMesh_27cai")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1187678264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15233572, 0)
+mesh = SubResource("BoxMesh_jaqwm")
