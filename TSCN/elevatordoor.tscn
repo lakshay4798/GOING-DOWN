@@ -5,6 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://bu0x34my0dxra" path="res://ASSETS/sound/freesound_community-breaker-switch-45684.mp3" id="3_68r7c"]
 [ext_resource type="AudioStream" uid="uid://dfqxi7jv8iec4" path="res://ASSETS/sound/freesound_community-elevator-dingwav-14913.mp3" id="4_11t42"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11t42"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_l2bse"]
 size = Vector3(0.08529663, 0.12863159, 0.34942114)
 
@@ -16,6 +18,9 @@ size = Vector3(2.6289063, 2.387146, 4.5097656)
 
 [node name="ElevatorDoors" unique_id=539890399 instance=ExtResource("1_drjs3")]
 script = ExtResource("2_oddul")
+
+[node name="Doors_001" parent="DoorArm/Skeleton3D" parent_id_path=PackedInt32Array(1902146937) index="0" unique_id=1215216731]
+surface_material_override/0 = SubResource("StandardMaterial3D_11t42")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1561271884 groups=["interactable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24101508)

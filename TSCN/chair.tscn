@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dnriq1f1447ql"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wat1"]
-albedo_color = Color(0.57, 0, 0, 1)
+albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
 
 [node name="chair" type="Node3D" unique_id=968613545]
 

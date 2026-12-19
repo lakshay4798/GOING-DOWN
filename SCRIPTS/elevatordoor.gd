@@ -11,7 +11,7 @@ var isgate :bool = false
 func _ready() -> void:
 	pass
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if nearelevatordoor and not isgate and Input.is_key_pressed(KEY_Q):
 		elevatoropen()
 

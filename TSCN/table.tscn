@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ckfqttjx3t3wu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sq8kv"]
+albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eb0an"]
+albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p0phm"]
+albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ynly"]
+albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mk0i7"]
+albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+
+[node name="table" type="Node3D" unique_id=611106183]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=612494037]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1500553689]
+size = Vector3(4, 0.2, 2)
+material = SubResource("StandardMaterial3D_sq8kv")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=598320775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.827542, -0.5922426, 0.8166139)
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_eb0an")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=609514141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.689, -0.592, 0.817)
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_p0phm")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=281834849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.827542, -0.5922426, -0.7571155)
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_0ynly")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=103865728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.689, -0.592, -0.757)
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_mk0i7")

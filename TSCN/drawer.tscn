@@ -1,13 +1,22 @@
 [gd_scene format=3 uid="uid://dnatghiaacdy4"]
 
 [ext_resource type="Script" uid="uid://ceu7mdh3f7rf7" path="res://SCRIPTS/drawer.gd" id="1_0mft2"]
+[ext_resource type="Texture2D" uid="uid://domlx6b0g2qv8" path="res://ASSETS/PaintedPlaster014_1K-JPG_Color.jpg" id="2_mhtq2"]
 [ext_resource type="PackedScene" uid="uid://dc6lax8afa5l4" path="res://TSCN/key.tscn" id="2_v72tp"]
+[ext_resource type="AudioStream" uid="uid://b8xvkw1lqse7l" path="res://ASSETS/sound/freesound_community-open-drawer-85791.mp3" id="4_b227q"]
+[ext_resource type="AudioStream" uid="uid://bv22img4cqotg" path="res://ASSETS/sound/firefly_7-close-drawer-604605.mp3" id="5_hpq5p"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4oob"]
-albedo_color = Color(0.15640947, 0.45719868, 0.3113172, 1)
+albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+albedo_texture = ExtResource("2_mhtq2")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mft2"]
-albedo_color = Color(0.74092776, 0.11091185, 3.85046e-07, 1)
+albedo_color = Color(0.5921569, 0.3647059, 0.25490198, 1)
+albedo_texture = ExtResource("2_mhtq2")
+uv1_scale = Vector3(-0.3, -0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b227q"]
+albedo_color = Color(0.27100426, 0.1521439, 0.09441423, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v72tp"]
 albedo_color = Color(0.22973195, 0.012717421, 0, 1)
@@ -27,7 +36,12 @@ bottom_radius = 0.02
 height = 0.05
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acnry"]
-albedo_color = Color(0.7411765, 0.10980392, 0, 1)
+albedo_color = Color(0.5919959, 0.36372945, 0.25659043, 1)
+albedo_texture = ExtResource("2_mhtq2")
+uv1_scale = Vector3(0.3, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hpq5p"]
+albedo_color = Color(0.27058825, 0.15294118, 0.09411765, 1)
 
 [sub_resource type="Animation" id="Animation_p4oob"]
 length = 0.001
@@ -129,6 +143,9 @@ _data = {
 &"drawerclose2": SubResource("Animation_acnry")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_mhtq2"]
+size = Vector3(1.5071564, 0.3251953, 0.20117188)
+
 [node name="drawer" type="Node3D" unique_id=771006460]
 script = ExtResource("1_0mft2")
 
@@ -158,6 +175,7 @@ material = SubResource("StandardMaterial3D_0mft2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03869599, 0)
 operation = 2
 size = Vector3(1.85, 0.5, 0.85)
+material = SubResource("StandardMaterial3D_b227q")
 
 [node name="drawerhandle" type="MeshInstance3D" parent="CSGCombiner3D/1" unique_id=740833943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.559)
@@ -179,6 +197,7 @@ material = SubResource("StandardMaterial3D_acnry")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03869599, 0)
 operation = 2
 size = Vector3(1.85, 0.5, 0.85)
+material = SubResource("StandardMaterial3D_hpq5p")
 
 [node name="drawerhandle" type="MeshInstance3D" parent="CSGCombiner3D/2" unique_id=638937092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.559)
@@ -190,3 +209,25 @@ mesh = SubResource("CylinderMesh_v72tp")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=639804621]
 libraries/ = SubResource("AnimationLibrary_b227q")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1840596904 groups=["interactable"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1024778231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94067657, 0.33740234, 0.56388056)
+shape = SubResource("BoxShape3D_mhtq2")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1518285731 groups=["interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8812397, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1180099342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8821026, 0.33740234, 0.56388056)
+shape = SubResource("BoxShape3D_mhtq2")
+
+[node name="open" type="AudioStreamPlayer3D" parent="." unique_id=1380111767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.324, 0.035)
+stream = ExtResource("4_b227q")
+pitch_scale = 0.35
+
+[node name="close" type="AudioStreamPlayer3D" parent="." unique_id=74430370]
+stream = ExtResource("5_hpq5p")
+pitch_scale = 0.35

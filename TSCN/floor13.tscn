@@ -10,9 +10,11 @@
 [ext_resource type="Texture2D" uid="uid://cx0hl8w7w067m" path="res://ASSETS/PaintedPlaster014_1K-JPG_Roughness.jpg" id="6_mhp4c"]
 [ext_resource type="PackedScene" uid="uid://chgvp2k6f4t0a" path="res://TSCN/door.tscn" id="6_tq4lx"]
 [ext_resource type="PackedScene" uid="uid://cjtm08dwl33r" path="res://TSCN/light.tscn" id="12_fv63w"]
+[ext_resource type="PackedScene" uid="uid://dnriq1f1447ql" path="res://TSCN/chair.tscn" id="12_y1blq"]
 [ext_resource type="PackedScene" uid="uid://da70128scvnio" path="res://TSCN/elevatordoor.tscn" id="13_5pcn4"]
 [ext_resource type="FontFile" uid="uid://cb5j7dbljmqqo" path="res://ASSETS/Pikselator Wide.ttf" id="13_l8q7b"]
 [ext_resource type="PackedScene" uid="uid://dnatghiaacdy4" path="res://TSCN/drawer.tscn" id="13_s5hov"]
+[ext_resource type="PackedScene" uid="uid://ckfqttjx3t3wu" path="res://TSCN/table.tscn" id="13_xmhyy"]
 [ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="14_5pcn4"]
 [ext_resource type="Texture2D" uid="uid://osnlsaw1aamh" path="res://ASSETS/floor2.jpg" id="14_mhp4c"]
 [ext_resource type="Texture2D" uid="uid://k7og1h526lbj" path="res://ASSETS/wall.jpg" id="14_s5hov"]
@@ -93,6 +95,22 @@ metallic = 1.0
 albedo_color = Color(0.5006195, 0.5006196, 0.5006196, 1)
 albedo_texture = ExtResource("6_mhp4c")
 emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aggg0"]
+albedo_color = Color(0.86221945, 0.6211462, 0.5137949, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_uena5"]
+material = SubResource("StandardMaterial3D_aggg0")
+size = Vector2(0.5, 0.5)
+subdivide_width = 10
+subdivide_depth = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uena5"]
+albedo_color = Color(0.5008908, 0.2964787, 0.20504007, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdy4l"]
+albedo_color = Color(0.8627451, 0.61960787, 0.5137255, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhp4c"]
 albedo_color = Color(0.51955754, 0.51955754, 0.51955754, 1)
@@ -237,7 +255,7 @@ material = SubResource("StandardMaterial3D_nff3e")
 
 [node name="player" parent="." unique_id=2103771185 instance=ExtResource("1_3x4co")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 92.22858, 1.3053588, 1.0776391)
-JUMP_VELOCITY = 10.0
+JUMP_VELOCITY = 5.0
 
 [node name="lamp" parent="." unique_id=1430564039 instance=ExtResource("5_xahgc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.134449, 0)
@@ -270,6 +288,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27614594, -0.16470337, 3.23
 operation = 2
 size = Vector3(14.000858, 7.0354614, 16.581299)
 material = SubResource("StandardMaterial3D_sbnuf")
+
+[node name="chair2" parent="door" unique_id=502509670 instance=ExtResource("12_y1blq")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.2011504, -1.5615408, -6.122228)
+
+[node name="chair" parent="door" unique_id=968613545 instance=ExtResource("12_y1blq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.107289, -1.5615408, -6.1222286)
+
+[node name="table" parent="door" unique_id=611106183 instance=ExtResource("13_xmhyy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.98745084, -6.1239147)
+
+[node name="paper" type="Node3D" parent="door/table" unique_id=68185070]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="door/table/paper" unique_id=403645140]
+transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, 0, 0.102463365, 0)
+mesh = SubResource("PlaneMesh_uena5")
+
+[node name="Label3D" type="Label3D" parent="door/table/paper" unique_id=1130201894]
+transform = Transform3D(0.8290376, -0.5591929, -2.4443098e-08, 0, -4.371139e-08, 1, -0.5591929, -0.8290376, -3.6238383e-08, 2.0635845e-11, 0.103458524, 1.220858e-08)
+text = "THE KEY
+IS IN THE
+OTHER ROOM"
+font_size = 10
+outline_size = 0
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="door/table/paper" unique_id=412772332]
+transform = Transform3D(0.9851723, 0, 0.17156804, 0, 1, 0, -0.17156804, 0, 0.9851723, -0.1052256, 0.12577999, -0.146006)
+radius = 0.013306247
+radial_segments = 100
+rings = 100
+material = SubResource("StandardMaterial3D_uena5")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="door/table/paper/CSGSphere3D" unique_id=607060373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03161955, 0)
+radius = 0.001953125
+height = 0.041515626
+sides = 64
+material = SubResource("StandardMaterial3D_vdy4l")
 
 [node name="door2" parent="." unique_id=1522640393 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 29.801733, 2.2694979, 13.65036)

@@ -38,8 +38,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse)
 		camera.rotate_x(-event.relative.y * mouse)
 		camera.rotation.x = clamp(camera.rotation.x , deg_to_rad(-80), deg_to_rad(80))
-		
-func _process(delta: float) -> void:
+
+
+func _process(_delta: float) -> void:
 	if ray.is_colliding() and ray.get_collider().is_in_group("interactable"):
 		dot.visible = true
 	else:
@@ -47,7 +48,12 @@ func _process(delta: float) -> void:
 		pass
 
 
+
 func _input(_event: InputEvent) -> void:
+	##for key
+	#if Input.is_key_pressed(KEY_M):
+		##$"CSGCombiner3D/1/key".visible = false
+		#$keynode/key.visible = true
 	if Input.is_key_pressed(KEY_SHIFT):
 		speed = 50
 	else:
@@ -61,7 +67,11 @@ func _input(_event: InputEvent) -> void:
 			if target.has_method("interact"):
 				target.interact()
 			elif target.get_parent() and target.get_parent().has_method("interact"):
-				target.get_parent().interact()
+				if target.get_parent().has_method("drawer"):
+					target.get_parent().interact(target)
+				else:
+					target.get_parent().interact
+					
 
 
 func _physics_process(delta: float) -> void:
@@ -85,6 +95,10 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
+	
+	if "floor13" in get_tree().current_scene.name.to_lower():
+		if Input.is_key_pressed(KEY_M):
+			$keynode/key.visible = true
 
 
 func _on_trialteleport_body_entered(body: Node3D) -> void:
