@@ -7,6 +7,9 @@ albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b3x0k"]
 albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g0yjb"]
 metallic = 1.0
@@ -20,9 +23,9 @@ emission = Color(1, 1, 1, 1)
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=377671272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69159377, -0.37868628)
 light_color = Color(1, 0, 0, 1)
-light_energy = 0.985
+light_energy = 0.9
 light_indirect_energy = 0.0
-omni_range = 3.955
+omni_range = 1.3586257
 
 [node name="csglamp" type="CSGCombiner3D" parent="." unique_id=1648605030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.38366604)
@@ -59,7 +62,7 @@ mesh = SubResource("SphereMesh_cxnb7")
 surface_material_override/0 = SubResource("StandardMaterial3D_b3x0k")
 
 [node name="csglamp2" type="CSGCombiner3D" parent="." unique_id=1185098725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9262239, 4.1682525, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.273697, 4.1682525, 0)
 use_collision = true
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="csglamp2" unique_id=262967211]

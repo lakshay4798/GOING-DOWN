@@ -16,6 +16,7 @@ func _input(_event: InputEvent) -> void:
 		elevatoropen()
 
 func interact() -> void:
+	#print("elevator clicked ! is gate:" , isgate)
 	if not isgate and not animation.is_playing():
 		elevatoropen()
 
@@ -32,6 +33,7 @@ func elevatoropen():
 
 	$AnimationPlayer.play_backwards("DoorOpen")
 	sound.play()
+	
 	$StaticBody3D/CollisionShape3D.disabled = false
 	$StaticBody3D2/CollisionShape3D.disabled = false
 

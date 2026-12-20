@@ -1,19 +1,31 @@
 [gd_scene format=3 uid="uid://ckfqttjx3t3wu"]
 
+[ext_resource type="Texture2D" uid="uid://osnlsaw1aamh" path="res://ASSETS/floor2.jpg" id="1_eb0an"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sq8kv"]
 albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+albedo_texture = ExtResource("1_eb0an")
+uv1_scale = Vector3(0.4, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eb0an"]
 albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+albedo_texture = ExtResource("1_eb0an")
+uv1_scale = Vector3(0.4, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p0phm"]
 albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+albedo_texture = ExtResource("1_eb0an")
+uv1_scale = Vector3(0.4, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ynly"]
 albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+albedo_texture = ExtResource("1_eb0an")
+uv1_scale = Vector3(0.4, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mk0i7"]
-albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
+albedo_color = Color(0.8220317, 0.5458772, 0.42267674, 1)
+albedo_texture = ExtResource("1_eb0an")
+uv1_scale = Vector3(0.4, 1, 1)
 
 [node name="table" type="Node3D" unique_id=611106183]
 

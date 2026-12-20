@@ -70,7 +70,7 @@ func _input(_event: InputEvent) -> void:
 				if target.get_parent().has_method("drawer"):
 					target.get_parent().interact(target)
 				else:
-					target.get_parent().interact
+					target.get_parent().interact()
 					
 
 

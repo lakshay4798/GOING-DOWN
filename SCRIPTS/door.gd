@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var open = $open
 @onready var close = $close
+@export var allow_e : bool = true
 
 var neardoor : bool = false
 var isgateopen : bool = false
@@ -11,7 +12,7 @@ func _ready() -> void:
 	pass
 
 func _input(_event: InputEvent) -> void:
-	if neardoor and not isgateopen and Input.is_key_pressed(KEY_E):
+	if neardoor and not isgateopen and allow_e and Input.is_key_pressed(KEY_E):
 		opendoor()
 
 func opendoor():
