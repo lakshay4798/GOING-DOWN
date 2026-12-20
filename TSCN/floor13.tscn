@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="14_5pcn4"]
 [ext_resource type="Texture2D" uid="uid://osnlsaw1aamh" path="res://ASSETS/floor2.jpg" id="14_mhp4c"]
 [ext_resource type="Texture2D" uid="uid://k7og1h526lbj" path="res://ASSETS/wall.jpg" id="14_s5hov"]
+[ext_resource type="PackedScene" uid="uid://ca3ysfk0s2gd8" path="res://TSCN/oldbed.tscn" id="19_nff3e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ptdry"]
 sky_top_color = Color(0.5818544, 0.9999998, 0.99588686, 1)
@@ -552,3 +553,6 @@ material = SubResource("StandardMaterial3D_7ekro")
 [node name="door" parent="stairs" unique_id=1441194857 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.0436623, 3.69, -0.18550569)
 allow_e = false
+
+[node name="oldbed" parent="." unique_id=716021345 instance=ExtResource("19_nff3e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5683867, 0)
