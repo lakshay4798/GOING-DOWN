@@ -1,6 +1,7 @@
 extends Node3D
 
-@onready var sound = $sound
+@onready var open = $open
+@onready var close = $close
 
 var neardoor : bool = false
 var isgateopen : bool = false
@@ -17,7 +18,7 @@ func opendoor():
 	isgateopen = true
 	
 	$AnimationPlayer.play("dooropen")
-	sound.play()
+	open.play()
 	
 	if has_node("StaticBody3D/CollisionShape3D"):
 		$StaticBody3D/CollisionShape3D.disabled = true
@@ -25,7 +26,9 @@ func opendoor():
 
 	await get_tree().create_timer(5.0).timeout
 
-	$AnimationPlayer.play_backwards("dooropen")
+	$AnimationPlayer.play("doorclose")
+	close.play()
+	
 	if has_node("StaticBody3D/CollisionShape3D"):
 		$StaticBody3D/CollisionShape3D.disabled = false
 		$StaticBody3D2/CollisionShape3D.disabled = false

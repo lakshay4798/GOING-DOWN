@@ -267,12 +267,12 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.0
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3, -2.269, 13.645)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="door/1303" unique_id=132677824]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.30247, 3.809291, 13.603243)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.302, 4.4621205, 13.542221)
 size = Vector3(1, 0.3, 0.05)
 material = SubResource("StandardMaterial3D_5spvf")
 
-[node name="Label3D" type="Label3D" parent="door/1303" unique_id=1932015105]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 79.28804, 3.8219972, 13.573861)
+[node name="Label3D" type="Label3D" parent="door/1303/CSGBox3D" unique_id=1932015105]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.013961792, 0.01299715, -0.029138565)
 text = "1303"
 font = ExtResource("13_l8q7b")
 font_size = 45
@@ -333,11 +333,11 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 29.8
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3, -2.269, 13.65)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="door2/1302" unique_id=636398334]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.30247, 3.809291, 13.603243)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.30247, 4.520457, 13.539668)
 size = Vector3(1, 0.3, 0.05)
 
-[node name="Label3D" type="Label3D" parent="door2/1302" unique_id=975646817]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 79.28804, 3.8219972, 13.573861)
+[node name="Label3D" type="Label3D" parent="door2/1302/CSGBox3D" unique_id=975646817]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.014427185, 0.01270628, -0.029381752)
 text = "1302"
 font = ExtResource("13_l8q7b")
 font_size = 45
@@ -347,14 +347,14 @@ outline_size = 0
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 79.33, 2.269, 13.628)
 
 [node name="1301" type="Node3D" parent="door3" unique_id=788403605]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.28989, -2.2694979, 13.628422)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.29, -1.7, 18.344362)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="door3/1301" unique_id=1302996100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.30247, 3.809291, 13.603243)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.302, 3.922, 18.26)
 size = Vector3(1, 0.3, 0.05)
 
-[node name="Label3D" type="Label3D" parent="door3/1301" unique_id=908914779]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 79.28804, 3.8219972, 13.573861)
+[node name="Label3D" type="Label3D" parent="door3/1301/CSGBox3D" unique_id=908914779]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.014427185, 0.012705803, -0.029381752)
 text = "1301"
 font = ExtResource("13_l8q7b")
 font_size = 45
