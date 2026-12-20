@@ -63,6 +63,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_b3x0k")
 
 [node name="csglamp2" type="CSGCombiner3D" parent="." unique_id=1185098725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.273697, 4.1682525, 0)
+visible = false
 use_collision = true
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="csglamp2" unique_id=262967211]
