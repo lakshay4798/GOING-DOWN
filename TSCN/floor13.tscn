@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="14_5pcn4"]
 [ext_resource type="Texture2D" uid="uid://osnlsaw1aamh" path="res://ASSETS/floor2.jpg" id="14_mhp4c"]
 [ext_resource type="Texture2D" uid="uid://k7og1h526lbj" path="res://ASSETS/wall.jpg" id="14_s5hov"]
+[ext_resource type="Script" uid="uid://wr0har5uai6k" path="res://SCRIPTS/chair.gd" id="16_5spvf"]
 [ext_resource type="PackedScene" uid="uid://ca3ysfk0s2gd8" path="res://TSCN/oldbed.tscn" id="19_nff3e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ptdry"]
@@ -56,6 +57,15 @@ ao_enabled = true
 ao_texture = ExtResource("4_l8q7b")
 uv1_scale = Vector3(0.2, 0.2, 0.2)
 uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkntk"]
+albedo_color = Color(0.8980392, 0.8862745, 0.8627451, 1)
+roughness_texture = ExtResource("6_mhp4c")
+normal_enabled = true
+normal_texture = ExtResource("5_5pcn4")
+ao_enabled = true
+ao_texture = ExtResource("4_l8q7b")
+uv1_scale = Vector3(-11, 0.6, 0)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l8q7b"]
 albedo_color = Color(0.34901962, 0.3764706, 0.34117648, 1)
@@ -192,6 +202,7 @@ size = Vector3(2.132759, 5.5169907, 2.5253906)
 [node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=515935122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.433, 3.245, -2.19)
 size = Vector3(125.134766, 6.2299805, 1)
+material = SubResource("StandardMaterial3D_fkntk")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D3" unique_id=30061904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.727627, -1.56458, -0.0028862953)
@@ -336,13 +347,17 @@ use_collision = true
 size = Vector3(15, 7.931799, 10.791382)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="door2/room" unique_id=1805888813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27614594, -0.16470337, 3.2337532)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27614594, -0.54100037, 3.2337532)
 operation = 2
-size = Vector3(14.000858, 7.0354614, 16.581299)
+size = Vector3(14.000858, 6.2828674, 16.581299)
 material = SubResource("StandardMaterial3D_sbnuf")
 
 [node name="light" parent="door2/room" unique_id=583127007 instance=ExtResource("12_fv63w")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 4.5121336)
+
+[node name="chair" parent="door2/room" unique_id=968613545 instance=ExtResource("12_y1blq")]
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, -0.1520462, -3.053726, -3.494564)
+script = ExtResource("16_5spvf")
 
 [node name="door3" parent="." unique_id=1163072777 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 79.33, 2.269, 13.628)
@@ -373,7 +388,7 @@ use_collision = true
 size = Vector3(15, 7.931799, 10.791382)
 
 [node name="chair4" parent="door3/room" unique_id=1801432712 instance=ExtResource("12_y1blq")]
-transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, -0.12874603, -3.2268555, -1.9126358)
+transform = Transform3D(-0.1945768, 0.017522989, -0.9807308, 0.08969394, 0.99596936, -1.8626451e-09, 0.9767778, -0.08796561, -0.19536425, -0.12874603, -3.2268555, -1.9126358)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="door3/room" unique_id=1430705436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27614594, -0.63142395, 3.2337532)
@@ -387,16 +402,16 @@ size = Vector3(18.02967, 0.14575195, 11.867412)
 material = SubResource("StandardMaterial3D_4ah4p")
 
 [node name="chair2" parent="door3/room" unique_id=502509670 instance=ExtResource("12_y1blq")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.0491066, -3.2268555, -0.8209648)
+transform = Transform3D(-0.99294066, 0.004613239, -0.1185221, 0, 0.9992433, 0.03889358, 0.11861184, 0.038619015, -0.99218935, 2.0491066, -3.2268555, -0.8209648)
 
-[node name="chair3" parent="door3/room" unique_id=968613545 instance=ExtResource("12_y1blq")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.1290474, -3.2273147, 0.18026352)
+[node name="chair3" parent="door3/room" unique_id=641308934 instance=ExtResource("12_y1blq")]
+transform = Transform3D(0.21405646, 0.019835042, 0.9766198, -0.051228262, 0.9986459, -0.00905413, -0.9754771, -0.048092443, 0.2147827, 0.11996767, -3.2273147, 0.22555166)
 
 [node name="chair" parent="door3/room" unique_id=820901071 instance=ExtResource("12_y1blq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2593346, -3.2268555, -0.8209648)
+transform = Transform3D(0.9864256, 0.12682302, 0.10431013, -0.12803942, 0.9917564, 0.00502173, -0.10281333, -0.01830937, 0.9945321, -2.2593346, -3.2268555, -0.8209648)
 
 [node name="table" parent="door3/room" unique_id=611106183 instance=ExtResource("13_xmhyy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1520462, -2.6527655, -0.8226509)
+transform = Transform3D(0.999762, 0, 0.021814885, 0, 1, 0, -0.021814885, 0, 0.999762, -0.1520462, -2.6527655, -0.8226509)
 
 [node name="paper" type="Node3D" parent="door3/room/table" unique_id=68185070]
 
@@ -426,15 +441,44 @@ height = 0.041515626
 sides = 64
 material = SubResource("StandardMaterial3D_vdy4l")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="door3/room" unique_id=169801230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7694244, -2.2989998, -4.627527)
+[node name="csg" type="CSGBox3D" parent="door3/room" unique_id=169801230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.094810486, 0.4480648, -4.627527)
 size = Vector3(4.039612, 2.5136719, 1)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="door3/room/CSGBox3D3" unique_id=1899706890]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08345032, 0.047729492, 0.58023643)
+[node name="CSGBox3D" type="CSGBox3D" parent="door3/room/csg" unique_id=1899706890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08345032, 0.047729492, 0.30190086)
 operation = 2
-size = Vector3(3.4856873, 1.9855957, 0.95318604)
+size = Vector3(3.4856873, 1.9855957, 0.3965149)
 material = SubResource("StandardMaterial3D_6iphh")
+
+[node name="paper" type="Node3D" parent="door3/room/csg" unique_id=1633789079]
+transform = Transform3D(0.9675903, 0, -0.25252536, -0.25252536, -4.371139e-08, -0.9675903, -1.1038234e-08, 1, -4.2294715e-08, 0, -3.3149017e-10, 0.0075836107)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="door3/room/csg/paper" unique_id=1199191186]
+transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, 0, 0.102463365, 0)
+mesh = SubResource("PlaneMesh_uena5")
+
+[node name="Label3D" type="Label3D" parent="door3/room/csg/paper" unique_id=1887580593]
+transform = Transform3D(0.8290376, -0.5591929, -2.4443098e-08, 0, -4.371139e-08, 1, -0.5591929, -0.8290376, -3.6238383e-08, 2.0635845e-11, 0.103458524, 1.220858e-08)
+text = "THE KEY
+IS IN THE
+OTHER ROOM"
+font_size = 10
+outline_size = 0
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="door3/room/csg/paper" unique_id=1391970767]
+transform = Transform3D(0.9851723, 0, 0.17156804, 0, 1, 0, -0.17156804, 0, 0.9851723, -0.1052256, 0.12577999, -0.146006)
+radius = 0.013306247
+radial_segments = 100
+rings = 100
+material = SubResource("StandardMaterial3D_uena5")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="door3/room/csg/paper/CSGSphere3D" unique_id=970611870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03161955, 0)
+radius = 0.001953125
+height = 0.041515626
+sides = 64
+material = SubResource("StandardMaterial3D_vdy4l")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1471666791]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 81.65842, 3.8837972, 13.534309)
