@@ -186,7 +186,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 6
 mesh = SubResource("CylinderMesh_v72tp")
 
 [node name="key" parent="CSGCombiner3D/1" unique_id=183770148 instance=ExtResource("2_v72tp")]
-transform = Transform3D(0.116722666, -0.48618495, -2.1855694e-08, 5.1021107e-09, -2.125182e-08, 0.5, -0.48618495, -0.116722666, 9.553427e-16, 0.009555399, -0.05717185, -0.04189855)
+transform = Transform3D(0.116722666, -0.48618495, -2.1855694e-08, 5.1021107e-09, -2.125182e-08, 0.5, -0.48618495, -0.116722666, 9.553427e-16, 0.009555406, -0.18360451, -0.04189855)
 
 [node name="2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=258810133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.005, 0.324, 0.035)
