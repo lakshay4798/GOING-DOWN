@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b3niuk8vhac8e"
+path="res://.godot/imported/oliper18-scary-laugh-377526 (2).mp3-107016f31c23010c62d569669cf807b3.mp3str"
+
+[deps]
+
+source_file="res://ASSETS/sound/oliper18-scary-laugh-377526 (2).mp3"
+dest_files=["res://.godot/imported/oliper18-scary-laugh-377526 (2).mp3-107016f31c23010c62d569669cf807b3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
