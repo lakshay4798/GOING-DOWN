@@ -31,7 +31,7 @@ sky_material = SubResource("ProceduralSkyMaterial_ptdry")
 
 [sub_resource type="Environment" id="Environment_tq4lx"]
 background_mode = 1
-background_color = Color(0.4382773, 0.43827733, 0.4382773, 1)
+background_color = Color(0.11415813, 0.11415807, 0.11415804, 1)
 sky = SubResource("Sky_xahgc")
 tonemap_mode = 2
 glow_enabled = true
@@ -101,15 +101,29 @@ metallic = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbnuf"]
 albedo_color = Color(0.5006195, 0.5006196, 0.5006196, 1)
-albedo_texture = ExtResource("6_mhp4c")
+albedo_texture = ExtResource("14_mhp4c")
 emission_energy_multiplier = 0.0
+normal_enabled = true
+ao_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2r1y6"]
 albedo_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4ggo"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ah4p"]
 albedo_color = Color(0.74076116, 0.7159429, 0.6663515, 1)
 albedo_texture = ExtResource("14_mhp4c")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4svxm"]
+albedo_texture = ExtResource("4_l8q7b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7tvjx"]
+normal_enabled = true
+ao_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf2od"]
+albedo_texture = ExtResource("4_l8q7b")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qsj23"]
 albedo_color = Color(0.8980392, 0.8862745, 0.8627451, 1)
@@ -328,6 +342,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3
 [node name="CSGBox3D" type="CSGBox3D" parent="door2/1302" unique_id=636398334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.30247, 4.520457, 13.539668)
 size = Vector3(1, 0.3, 0.05)
+material = SubResource("StandardMaterial3D_x4ggo")
 
 [node name="Label3D" type="Label3D" parent="door2/1302/CSGBox3D" unique_id=975646817]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.014427185, 0.01270628, -0.029381752)
@@ -342,12 +357,15 @@ size = Vector3(31.388443, 0.14575195, 11.867412)
 material = SubResource("StandardMaterial3D_4ah4p")
 
 [node name="room" type="CSGBox3D" parent="door2" unique_id=1605825474]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1520462, 1.6653147, -5.528447)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0030670166, 1.6653147, -5.528447)
+material_override = SubResource("StandardMaterial3D_4svxm")
 use_collision = true
 size = Vector3(15, 7.931799, 10.791382)
+material = SubResource("StandardMaterial3D_7tvjx")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="door2/room" unique_id=1805888813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27614594, -0.54100037, 3.2337532)
+material_override = SubResource("StandardMaterial3D_yf2od")
 operation = 2
 size = Vector3(14.000858, 6.2828674, 16.581299)
 material = SubResource("StandardMaterial3D_sbnuf")
@@ -356,7 +374,7 @@ material = SubResource("StandardMaterial3D_sbnuf")
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 4.5121336)
 
 [node name="chair" parent="door2/room" unique_id=968613545 instance=ExtResource("12_y1blq")]
-transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, -0.1520462, -3.053726, -3.494564)
+transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 0.14891434, -3.053726, -3.494564)
 script = ExtResource("16_5spvf")
 
 [node name="door3" parent="." unique_id=1163072777 instance=ExtResource("6_tq4lx")]
@@ -618,3 +636,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.90416527, -0.27032852, -0.
 operation = 2
 size = Vector3(19.638542, 9.6050415, 5.8412876)
 material = SubResource("StandardMaterial3D_0t464")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="stairs/CSGBox3D" unique_id=167920402]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.0793157, -5.1147366, -0.27712488)
+size = Vector3(31.388443, 0.14575195, 11.867412)
+material = SubResource("StandardMaterial3D_4ah4p")

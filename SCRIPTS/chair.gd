@@ -4,6 +4,7 @@ extends Node3D
 @onready var sound = $AudioStreamPlayer3D
 @onready var footstep_sound = $AudioStreamPlayer3D2
 @onready var end = $AudioStreamPlayer3D3
+@export var is_cursed: bool = false
 
 var used : bool = false
 
@@ -11,7 +12,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func interact() -> void:
-	if used:
+	if not is_cursed or used:
 		return
 	used = true
 	
@@ -19,7 +20,7 @@ func interact() -> void:
 	player.set_physics_process(false)
 	
 	var sit_tween := create_tween()
-	sit_tween.tween_property(player , "global_position" , global_position + Vector3(5,0.5,0) , 0.5)
+	sit_tween.tween_property(player , "global_position" , global_position + Vector3(0,1,0.4) , 0.5)
 	
 	if sound:
 		sound.play()
