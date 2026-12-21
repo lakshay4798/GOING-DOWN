@@ -6,7 +6,7 @@ extends Node3D
 @onready var end = $AudioStreamPlayer3D3
 @export var is_cursed: bool = false
 
-#1 hr 30 min p jo commit krni h usme likhna h (sound adds ,flicker light or jo m ab aake krunga)
+
 var used : bool = false
 
 func _ready() -> void:

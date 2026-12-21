@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://q2jnt8a6x4op"]
 
 [ext_resource type="PackedScene" uid="uid://e68w34770o1h" path="res://TSCN/player.tscn" id="1_3x4co"]
+[ext_resource type="PackedScene" uid="uid://cmtmax4ymdwsn" path="res://TSCN/exit.tscn" id="1_apobr"]
 [ext_resource type="Texture2D" uid="uid://bcq7dwfo2vywl" path="res://ASSETS/floor.jpg" id="1_eh2j6"]
+[ext_resource type="PackedScene" uid="uid://nasfcl76j7mh" path="res://TSCN/floor12.tscn" id="2_4ymwb"]
 [ext_resource type="Texture2D" uid="uid://vhjg3icl008o" path="res://ASSETS/floor3.jpg" id="2_fv63w"]
 [ext_resource type="Texture2D" uid="uid://domlx6b0g2qv8" path="res://ASSETS/PaintedPlaster014_1K-JPG_Color.jpg" id="3_fv63w"]
 [ext_resource type="Texture2D" uid="uid://drg6kvcex77eu" path="res://ASSETS/PaintedPlaster014_1K-JPG_AmbientOcclusion.jpg" id="4_l8q7b"]
@@ -19,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://osnlsaw1aamh" path="res://ASSETS/floor2.jpg" id="14_mhp4c"]
 [ext_resource type="Texture2D" uid="uid://k7og1h526lbj" path="res://ASSETS/wall.jpg" id="14_s5hov"]
 [ext_resource type="Script" uid="uid://wr0har5uai6k" path="res://SCRIPTS/chair.gd" id="16_5spvf"]
+[ext_resource type="Texture2D" uid="uid://cptc81u3pnuv4" path="res://ASSETS/papertext.jpg" id="18_sbnuf"]
 [ext_resource type="PackedScene" uid="uid://ca3ysfk0s2gd8" path="res://TSCN/oldbed.tscn" id="19_nff3e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ptdry"]
@@ -31,7 +34,7 @@ sky_material = SubResource("ProceduralSkyMaterial_ptdry")
 
 [sub_resource type="Environment" id="Environment_tq4lx"]
 background_mode = 1
-background_color = Color(0.14333999, 0.14334002, 0.14333996, 1)
+background_color = Color(0.16637444, 0.16637427, 0.1663743, 1)
 sky = SubResource("Sky_xahgc")
 tonemap_mode = 2
 glow_enabled = true
@@ -132,6 +135,7 @@ uv1_scale = Vector3(1.3, 0.7, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aggg0"]
 albedo_color = Color(0.86221945, 0.6211462, 0.5137949, 1)
+albedo_texture = ExtResource("18_sbnuf")
 roughness = 0.95
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_uena5"]
@@ -167,8 +171,9 @@ albedo_color = Color(0.38039216, 0.38039216, 0.38039216, 1)
 albedo_texture = ExtResource("14_s5hov")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_apobr"]
-albedo_texture = ExtResource("3_fv63w")
-uv1_scale = Vector3(0.2, 1, 1)
+albedo_color = Color(0.5641601, 0.56416, 0.56416, 1)
+albedo_texture = ExtResource("6_mhp4c")
+uv1_scale = Vector3(1.2, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ymwb"]
 albedo_texture = ExtResource("14_mhp4c")
@@ -210,10 +215,10 @@ tracks/0/path = NodePath("OmniLight3D:light_energy")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.5, 0.9, 1.1, 1.8, 2, 2.4, 2.8, 3, 3.4, 6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.4, 0.5, 0.9, 1.1, 1.8, 2, 2.4, 2.8, 3, 3.4, 4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [14.27, 2.0, 14.27, 0.0, 14.0, 5.5, 14.0, 9.27, 2.0, 12.0, 0.0, 0.0]
+"values": [2.0, 0.3, 14.27, 0.0, 14.0, 0.0, 2.2, 9.27, 2.0, 0.2, 0.455, 0.0, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0t464"]
@@ -234,6 +239,10 @@ ao_texture = ExtResource("4_l8q7b")
 albedo_texture = ExtResource("2_fv63w")
 
 [node name="floor13" type="Node3D" unique_id=474069949]
+
+[node name="exit" parent="." unique_id=1611989828 instance=ExtResource("1_apobr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.75677, 0.40702486, 0)
+packedscene = ExtResource("2_4ymwb")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=894650826]
 environment = SubResource("Environment_tq4lx")
@@ -652,10 +661,6 @@ visible = false
 [node name="stairs" parent="." unique_id=377728222 instance=ExtResource("14_5pcn4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.240273, -5.746674, 28.328163)
 
-[node name="light" parent="stairs" unique_id=895147025 instance=ExtResource("12_fv63w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.3293176, -2.8009796)
-visible = false
-
 [node name="CSGCombiner3D2" type="CSGCombiner3D" parent="stairs" unique_id=1707866933]
 use_collision = true
 
@@ -664,6 +669,19 @@ transform = Transform3D(0.77865946, 0, 0.6274468, 0, 1, 0, -0.6274468, 0, 0.7786
 use_collision = true
 size = Vector3(3, 0.15, 0.5)
 material = SubResource("StandardMaterial3D_apobr")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="stairs/CSGCombiner3D2" unique_id=192217065]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5990086, 1.3531041, -0.054553986)
+use_collision = true
+size = Vector3(2.0364914, 0.001, 0.9956665)
+material = SubResource("StandardMaterial3D_apobr")
+
+[node name="Label3D" type="Label3D" parent="stairs/CSGCombiner3D2/CSGBox3D4" unique_id=1622994582]
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, 0, 0.009238005, -4.0380602e-10)
+modulate = Color(0.46929657, 0.46929651, 0.46929651, 1)
+text = "EXIT"
+font = ExtResource("13_l8q7b")
+outline_size = 0
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="stairs/CSGCombiner3D2" unique_id=1011949820]
 transform = Transform3D(0.9935597, 0.01095897, -0.11277838, -0.11097174, 0.29525113, -0.9489531, 0.022898346, 0.95535684, 0.29456583, 0.45322037, 1.5174756, -2.7164764)
@@ -678,8 +696,7 @@ size = Vector3(3, 0.15, 0.5)
 material = SubResource("StandardMaterial3D_7ekro")
 
 [node name="door" parent="stairs" unique_id=1441194857 instance=ExtResource("6_tq4lx")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.0436623, 3.69, -0.18550569)
-allow_e = false
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.3674307, 2.9239657, -0.042029254)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="stairs" unique_id=1896303884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.617504, 6.378167, 0.26467133)
@@ -697,20 +714,33 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.07
 size = Vector3(31.388443, 0.14575195, 11.867412)
 material = SubResource("StandardMaterial3D_4ah4p")
 
+[node name="CSGBox3D2" type="CSGBox3D" parent="stairs/CSGBox3D" unique_id=1036274796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.723331, -3.2427177, -0.29110336)
+operation = 2
+size = Vector3(1.2860107, 3.5768127, 2.1044922)
+
+[node name="Label3D" type="Label3D" parent="stairs/CSGBox3D" unique_id=339741751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2994018, -1.3505249, -3.140404)
+modulate = Color(0.24985075, 0.24985075, 0.24985075, 1)
+text = "13"
+font = ExtResource("13_l8q7b")
+font_size = 250
+outline_size = 0
+
 [node name="staircaselight" type="Node3D" parent="stairs" unique_id=1026042732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6765699, 3.9714928, -0.10246086)
-visible = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="stairs/staircaselight" unique_id=185120457]
 
 [node name="OmniLight3D" type="OmniLight3D" parent="stairs/staircaselight" unique_id=660156605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1831017, 0.1223948, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.606, 1.784, 0.087)
 light_energy = 14.27
-omni_range = 2.6829298
+omni_range = 3.1392622
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="stairs/staircaselight" unique_id=1504497539]
 libraries/ = SubResource("AnimationLibrary_0t464")
 autoplay = &"flicker"
+
+[node name="light" parent="stairs/staircaselight" unique_id=895147025 instance=ExtResource("12_fv63w")]
+transform = Transform3D(-3.4969112e-08, 0, -0.8, 0, 0.8, 0, 0.8, 0, -3.4969112e-08, 2.537487, 1.1611261, 0.11393356)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="stairs" unique_id=137327261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.521, 3, 2.934)
