@@ -9,8 +9,9 @@ extends CharacterBody3D
 @export var normal_angle_camera : float = 0 
 @export var speed = 0.0
 @export var JUMP_VELOCITY = 0.0
-#
-#var has_key: bool = false
+
+
+var has_key: bool = false
 var mouse = 0.003
 
 
@@ -54,9 +55,10 @@ func _process(_delta: float) -> void:
 
 func _input(_event: InputEvent) -> void:
 	##for key
-	#if Input.is_key_pressed(KEY_M):
+	#if Input.is_key_pressed(KEY_P):
 		##$"CSGCombiner3D/1/key".visible = false
 		#$keynode/key.visible = true
+		#has_key = true
 	if Input.is_key_pressed(KEY_SHIFT):
 		speed = 50
 	else:
@@ -100,8 +102,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if "floor13" in get_tree().current_scene.name.to_lower():
-		if Input.is_key_pressed(KEY_M):
-			$keynode/key.visible = true
+		if Input.is_key_pressed(KEY_P):
+			has_key = true
+			if has_node("keynode/key"):
+				$keynode/key.visible = true
 
 
 func _on_trialteleport_body_entered(body: Node3D) -> void:

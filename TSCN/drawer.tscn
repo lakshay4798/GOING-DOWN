@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://domlx6b0g2qv8" path="res://ASSETS/PaintedPlaster014_1K-JPG_Color.jpg" id="2_mhtq2"]
 [ext_resource type="PackedScene" uid="uid://dc6lax8afa5l4" path="res://TSCN/key.tscn" id="2_v72tp"]
 [ext_resource type="AudioStream" uid="uid://b8xvkw1lqse7l" path="res://ASSETS/sound/freesound_community-open-drawer-85791.mp3" id="4_b227q"]
+[ext_resource type="FontFile" uid="uid://cucvm3cl3vq3k" path="res://ASSETS/Square-Black.ttf" id="4_hpq5p"]
 [ext_resource type="AudioStream" uid="uid://bv22img4cqotg" path="res://ASSETS/sound/firefly_7-close-drawer-604605.mp3" id="5_hpq5p"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4oob"]
@@ -187,6 +188,13 @@ mesh = SubResource("CylinderMesh_v72tp")
 
 [node name="key" parent="CSGCombiner3D/1" unique_id=183770148 instance=ExtResource("2_v72tp")]
 transform = Transform3D(0.116722666, -0.48618495, -2.1855694e-08, 5.1021107e-09, -2.125182e-08, 0.5, -0.48618495, -0.116722666, 9.553427e-16, 0.009555406, -0.18360451, -0.04189855)
+
+[node name="Label3D" type="Label3D" parent="CSGCombiner3D/1/key" unique_id=2013783629]
+transform = Transform3D(0.21942051, 0.015052162, -0.9755143, -0.9756304, 0.0033852458, -0.21939437, 0, 0.99988097, 0.015428133, 0.71438247, 0.21826509, 0.5551724)
+modulate = Color(0.44136548, 0.4413655, 0.4413655, 1)
+text = "press 'p' to pick"
+font = ExtResource("4_hpq5p")
+outline_size = 0
 
 [node name="2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=258810133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.005, 0.324, 0.035)

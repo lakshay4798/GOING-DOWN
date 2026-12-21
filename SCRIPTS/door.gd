@@ -14,8 +14,19 @@ func _ready() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if neardoor and not isgateopen and Input.is_key_pressed(KEY_E):
-		if allow_e:
+		var player = get_tree().current_scene.find_child("player" , true , false)
+		if player == null:
+			return
+		
+		if allow_e or player.has_key:
+			if player.has_key and not allow_e:
+				player.has_key = false
+				if player.has_node("keynode/key"):
+					player.get_node("keynode/key").visible = false
+			allow_e = true
 			opendoor()
+			print("Player has key: ", player.has_key)
+		
 		else:
 			show_locked_message()
 
@@ -24,7 +35,6 @@ func show_locked_message():
 	locked.visible = true
 	await get_tree().create_timer(3.0).timeout
 	locked.visible = false
-
 
 
 func opendoor():

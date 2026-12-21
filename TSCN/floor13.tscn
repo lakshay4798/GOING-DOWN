@@ -240,10 +240,6 @@ albedo_texture = ExtResource("2_fv63w")
 
 [node name="floor13" type="Node3D" unique_id=474069949]
 
-[node name="exit" parent="." unique_id=1611989828 instance=ExtResource("1_apobr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.75677, 0.40702486, 0)
-packedscene = ExtResource("2_4ymwb")
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=894650826]
 environment = SubResource("Environment_tq4lx")
 
@@ -620,7 +616,8 @@ sides = 64
 material = SubResource("StandardMaterial3D_mhp4c")
 
 [node name="ElevatorDoors" parent="." unique_id=539890399 instance=ExtResource("13_5pcn4")]
-transform = Transform3D(-1.4999999, 0, -8.742278e-08, 0, 1.5, 0, 1.3113416e-07, 0, -1, 11.967224, 2.3010616, 8.989787)
+transform = Transform3D(-1.4999999, 0, -8.742278e-08, 0, 1.5, 0, 1.3113416e-07, 0, -1, 11.967224, 2.3010616, 13.538185)
+notopenyet = true
 
 [node name="elevator" type="CSGCombiner3D" parent="ElevatorDoors" unique_id=366699712]
 transform = Transform3D(-0.66666675, 0, 5.8281852e-08, 0, 0.6666667, 0, -8.742278e-08, 0, -0.99999994, -12.65831, -1.5340412, 8.989787)
@@ -712,8 +709,8 @@ size = Vector3(19.638542, 9.6050415, 5.8412876)
 material = SubResource("StandardMaterial3D_0t464")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="stairs/CSGBox3D" unique_id=167920402]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.0793157, -5.1147366, -0.27712488)
-size = Vector3(31.388443, 0.14575195, 11.867412)
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 0.29802895, -5.1147366, -0.2771244)
+size = Vector3(17.82587, 0.14575195, 11.867412)
 material = SubResource("StandardMaterial3D_4ah4p")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="stairs/CSGBox3D" unique_id=1036274796]
@@ -733,9 +730,9 @@ outline_size = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6765699, 3.9714928, -0.10246086)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="stairs/staircaselight" unique_id=660156605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.606, 1.784, 0.087)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7806253, 1.784, 0.087)
 light_energy = 14.27
-omni_range = 3.1392622
+omni_range = 3.0834095
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="stairs/staircaselight" unique_id=1504497539]
 libraries/ = SubResource("AnimationLibrary_0t464")
@@ -773,6 +770,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65745735, 0.38587952, 0.505
 size = Vector3(9.518406, 1.91, 8.394)
 material = SubResource("StandardMaterial3D_6ro4n")
 
-[node name="chair" parent="." unique_id=555239629 instance=ExtResource("12_y1blq")]
-transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08, 0.14891434, -3.053726, -3.494564)
-script = ExtResource("16_5spvf")
+[node name="CSGCombiner3D3" type="CSGCombiner3D" parent="stairs" unique_id=1652784301]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="stairs/CSGCombiner3D3" unique_id=20320423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.302021, -0.031177044, -0.32391357)
+size = Vector3(15.234619, 11.769531, 4.354126)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="stairs/CSGCombiner3D3/CSGBox3D" unique_id=1586846855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1002617, -0.35681152, 0.3029194)
+operation = 2
+size = Vector3(21.945284, 9.7248535, 3.4367943)
+
+[node name="stairs2" parent="." unique_id=73837977 instance=ExtResource("14_5pcn4")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, -20.211536, -7.4203014, 40.476532)
+
+[node name="stairs3" parent="." unique_id=785156085 instance=ExtResource("14_5pcn4")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, -20.28781, -9.685169, 46.121075)
+
+[node name="exit" parent="stairs3" unique_id=1611989828 instance=ExtResource("1_apobr")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 6.6542506, -23.406305, 3.0404859)
+packedscene = ExtResource("2_4ymwb")

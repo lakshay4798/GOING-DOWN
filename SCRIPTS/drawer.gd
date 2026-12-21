@@ -25,7 +25,7 @@ func _input(_event: InputEvent) -> void:
 		#drawer()
 	#elif Input.is_key_pressed(KEY_P):
 		#drawer2()
-	if Input.is_key_pressed(KEY_M):
+	if Input.is_key_pressed(KEY_P):
 		$"CSGCombiner3D/1/key".visible =false
 
 func interact(target = null) -> void:

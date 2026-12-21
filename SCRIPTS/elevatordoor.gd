@@ -3,11 +3,14 @@ extends Node3D
 @onready var animation = $AnimationPlayer
 @onready var sound = $sound
 @onready var sound2 = $sound2
+@onready var sound3 = $sound3
+@export var notopenyet : bool = false
+@export var fake : bool = false
+@onready var label = $Label3D
 
 var nearelevatordoor : bool = false
 var isgate :bool = false
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
 
@@ -16,6 +19,12 @@ func _input(_event: InputEvent) -> void:
 		elevatoropen()
 
 func interact() -> void:
+	if notopenyet:
+		sound3.play()
+		$Label3D.visible = true
+		#await  get_tree().create_timer(2.5).timeout
+		return
+		
 	#print("elevator clicked ! is gate:" , isgate)
 	if not isgate and not animation.is_playing():
 		elevatoropen()
