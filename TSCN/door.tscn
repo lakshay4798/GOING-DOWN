@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cxufybnrexfhw" path="res://ASSETS/RealTouch Doors Pro/FORMAT GLB/BIRCH DOOR WITH GLASS IN THE MIDDLE_MADERA 3.jpg" id="2_uvgn3"]
 [ext_resource type="AudioStream" uid="uid://bhpoq1uvu0r2p" path="res://ASSETS/sound/universfield-creaking-door-03-487855.mp3" id="4_8lcyi"]
 [ext_resource type="AudioStream" uid="uid://b2o3vtmbis8mu" path="res://ASSETS/sound/freesound_community-wooden-door-slamming-close-79934.mp3" id="5_ntu58"]
+[ext_resource type="FontFile" uid="uid://cb5j7dbljmqqo" path="res://ASSETS/Pikselator Wide.ttf" id="6_p6y8l"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w4xli"]
 resource_name = "Material.001"
@@ -361,6 +362,13 @@ pitch_scale = 0.7
 [node name="close" type="AudioStreamPlayer3D" parent="." index="8" unique_id=418048933]
 stream = ExtResource("5_ntu58")
 pitch_scale = 0.4
+
+[node name="Label3D" type="Label3D" parent="." index="9" unique_id=646459161]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.97577655, -0.022159636)
+modulate = Color(0.52906674, 0.5290667, 0.5290667, 1)
+text = "LOCKED! NEED KEY"
+font = ExtResource("6_p6y8l")
+outline_size = 0
 
 [connection signal="body_entered" from="nearzone" to="." method="_on_nearzone_body_entered"]
 [connection signal="body_exited" from="nearzone" to="." method="_on_nearzone_body_exited"]

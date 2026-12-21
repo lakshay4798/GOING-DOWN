@@ -1,16 +1,30 @@
 extends Node3D
 
 @onready var animation = $AnimationPlayer
+@export var contains_key : bool = false
+#@export var key_scene: PackedScene
+#@export var key_position: Vector3 = Vector3(0, 0.1, 0)
+#@export var key_scale: Vector3 = Vector3(0.5, 0.5, 0.5)
+#@export var key_rotation: Vector3 = Vector3.ZERO
 
-# Called when the node enters the scene tree for the first time.
+var spawned_key :  Node3D
+
 func _ready() -> void:
-	pass # Replace with function body.
+	$"CSGCombiner3D/1/key".visible = contains_key
+	#if contains_key and key_scene:
+		#spawned_key = key_scene.instantiate()
+		#add_child(spawned_key)
+		#spawned_key.position = key_position
+		#spawned_key.scale = key_scale
+		#spawned_key.rotation_degrees = key_position
+		#print("key is in the drawer")
+		
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_key_pressed(KEY_O):
-		drawer()
-	elif Input.is_key_pressed(KEY_P):
-		drawer2()
+	#if Input.is_key_pressed(KEY_O):
+		#drawer()
+	#elif Input.is_key_pressed(KEY_P):
+		#drawer2()
 	if Input.is_key_pressed(KEY_M):
 		$"CSGCombiner3D/1/key".visible =false
 

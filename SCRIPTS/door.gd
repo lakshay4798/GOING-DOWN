@@ -1,5 +1,6 @@
 extends Node3D
 
+@onready var locked = $Label3D
 @onready var open = $open
 @onready var close = $close
 @export var allow_e : bool = true
@@ -9,11 +10,22 @@ var isgateopen : bool = false
 
 
 func _ready() -> void:
-	pass
+	locked.visible = false
 
 func _input(_event: InputEvent) -> void:
-	if neardoor and not isgateopen and allow_e and Input.is_key_pressed(KEY_E):
-		opendoor()
+	if neardoor and not isgateopen and Input.is_key_pressed(KEY_E):
+		if allow_e:
+			opendoor()
+		else:
+			show_locked_message()
+
+
+func show_locked_message():
+	locked.visible = true
+	await get_tree().create_timer(3.0).timeout
+	locked.visible = false
+
+
 
 func opendoor():
 	isgateopen = true

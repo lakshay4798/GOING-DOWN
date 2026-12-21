@@ -391,6 +391,7 @@ material = SubResource("StandardMaterial3D_2r1y6")
 
 [node name="drawer" parent="door/room" unique_id=771006460 instance=ExtResource("13_s5hov")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1820145, -2.8449626, -4.2527084)
+contains_key = true
 
 [node name="oldbed" parent="door/room" unique_id=716021345 instance=ExtResource("19_nff3e")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -5.018402, -3.3659282, -1.8952179)
@@ -697,6 +698,7 @@ material = SubResource("StandardMaterial3D_7ekro")
 
 [node name="door" parent="stairs" unique_id=1441194857 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.3674307, 2.9239657, -0.042029254)
+allow_e = false
 
 [node name="CSGBox3D" type="CSGBox3D" parent="stairs" unique_id=1896303884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.617504, 6.378167, 0.26467133)

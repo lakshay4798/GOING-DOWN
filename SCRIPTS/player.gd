@@ -9,7 +9,10 @@ extends CharacterBody3D
 @export var normal_angle_camera : float = 0 
 @export var speed = 0.0
 @export var JUMP_VELOCITY = 0.0
+#
+#var has_key: bool = false
 var mouse = 0.003
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
