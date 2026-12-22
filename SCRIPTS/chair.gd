@@ -5,7 +5,8 @@ extends Node3D
 @onready var footstep_sound = $AudioStreamPlayer3D2
 @onready var end = $AudioStreamPlayer3D3
 @export var is_cursed: bool = false
-
+@onready var alertmessage = $Label3D
+@onready var scary = $scarylaugh
 
 var used : bool = false
 
@@ -19,6 +20,7 @@ func interact() -> void:
 	
 	var player = get_tree().current_scene.find_child("player" , true , false)
 	player.set_physics_process(false)
+	alertmessage.visible = true
 	
 	var sit_tween := create_tween()
 	sit_tween.tween_property(player , "global_position" , global_position + Vector3(0,1,0.4) , 0.5)
@@ -37,14 +39,16 @@ func interact() -> void:
 	await get_tree().create_timer(6.0).timeout
 	if sound:
 		sound.pitch_scale = 1.4
+	if scary:
+		scary.play()
 	
 	await get_tree().create_timer(5.0).timeout
 	if door and door.has_method("interact"):
 		door.interact()
 	if sound:
 		sound.stop()
-	if end:
-		end.play()
+	
+	alertmessage.visible = false
 	
 	
 	player.set_physics_process(true)

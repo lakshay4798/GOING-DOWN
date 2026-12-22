@@ -100,6 +100,7 @@ uv1_scale = Vector3(1.2, 4, 0.2)
 albedo_color = Color(0.54816455, 0.5481646, 0.5481646, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5spvf"]
+albedo_texture = ExtResource("14_mhp4c")
 metallic = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbnuf"]
@@ -113,6 +114,7 @@ ao_enabled = true
 albedo_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4ggo"]
+albedo_texture = ExtResource("14_mhp4c")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ah4p"]
 albedo_color = Color(0.74076116, 0.7159429, 0.6663515, 1)
@@ -437,6 +439,12 @@ transform = Transform3D(-6.556708e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.556708e-08
 script = ExtResource("16_5spvf")
 is_cursed = true
 
+[node name="Label3D" type="Label3D" parent="door2/room/chair" unique_id=935694793]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.1546476, 0.69691074, -1.2629336e-08)
+visible = false
+text = "ALERT MESSAGE! YOU STUCK IN CHAIR
+FOR 20 SECONDS"
+
 [node name="door3" parent="." unique_id=1163072777 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 79.33, 2.269, 13.628)
 
@@ -720,7 +728,7 @@ size = Vector3(1.2860107, 3.5768127, 2.1044922)
 
 [node name="Label3D" type="Label3D" parent="stairs/CSGBox3D" unique_id=339741751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2994018, -1.3505249, -3.140404)
-modulate = Color(0.24985075, 0.24985075, 0.24985075, 1)
+modulate = Color(0.29665336, 0.38, 0.2736, 1)
 text = "13"
 font = ExtResource("13_l8q7b")
 font_size = 250
@@ -774,13 +782,13 @@ material = SubResource("StandardMaterial3D_6ro4n")
 use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="stairs/CSGCombiner3D3" unique_id=20320423]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.302021, -0.031177044, -0.32391357)
-size = Vector3(15.234619, 11.769531, 4.354126)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.831745, -0.031177044, -0.32391357)
+size = Vector3(22.294067, 11.769531, 4.354126)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="stairs/CSGCombiner3D3/CSGBox3D" unique_id=1586846855]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1002617, -0.35681152, 0.3029194)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1839943, -0.35681152, 0.3029194)
 operation = 2
-size = Vector3(21.945284, 9.7248535, 3.4367943)
+size = Vector3(25.777817, 9.7248535, 3.4367943)
 
 [node name="stairs2" parent="." unique_id=73837977 instance=ExtResource("14_5pcn4")]
 transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, -20.211536, -7.4203014, 40.476532)
@@ -789,5 +797,5 @@ transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-
 transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, -20.28781, -9.685169, 46.121075)
 
 [node name="exit" parent="stairs3" unique_id=1611989828 instance=ExtResource("1_apobr")]
-transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 6.6542506, -23.406305, 3.0404859)
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, -1.5934136, -18.660683, 3.0404859)
 packedscene = ExtResource("2_4ymwb")

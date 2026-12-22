@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dnriq1f1447ql"]
 
-[ext_resource type="AudioStream" uid="uid://bu0x34my0dxra" path="res://ASSETS/sound/freesound_community-breaker-switch-45684.mp3" id="1_g53vw"]
+[ext_resource type="AudioStream" uid="uid://b3niuk8vhac8e" path="res://ASSETS/sound/oliper18-scary-laugh-377526 (2).mp3" id="1_vva63"]
 [ext_resource type="AudioStream" uid="uid://d0bk7athtd8h3" path="res://ASSETS/sound/unbanishedmule-elevator-chimenotification-ding-recreation-287560.mp3" id="2_uue54"]
 [ext_resource type="AudioStream" uid="uid://bv22img4cqotg" path="res://ASSETS/sound/firefly_7-close-drawer-604605.mp3" id="3_uue54"]
+[ext_resource type="AudioStream" uid="uid://c0vwdabxf5uxt" path="res://ASSETS/sound/hgoliya08-scary-sound-effect-298866.mp3" id="4_vva63"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wat1"]
 albedo_color = Color(0.45882353, 0.27058825, 0.18431373, 1)
@@ -47,10 +48,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02960205, 0.82212734, 0)
 shape = SubResource("BoxShape3D_1wat1")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2128847338]
-stream = ExtResource("1_g53vw")
+stream = ExtResource("1_vva63")
 
 [node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=464857856]
 stream = ExtResource("2_uue54")
 
 [node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="." unique_id=889097013]
 stream = ExtResource("3_uue54")
+
+[node name="scarylaugh" type="AudioStreamPlayer3D" parent="." unique_id=1291058590]
+stream = ExtResource("4_vva63")

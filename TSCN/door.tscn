@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://bhpoq1uvu0r2p" path="res://ASSETS/sound/universfield-creaking-door-03-487855.mp3" id="4_8lcyi"]
 [ext_resource type="AudioStream" uid="uid://b2o3vtmbis8mu" path="res://ASSETS/sound/freesound_community-wooden-door-slamming-close-79934.mp3" id="5_ntu58"]
 [ext_resource type="FontFile" uid="uid://cb5j7dbljmqqo" path="res://ASSETS/Pikselator Wide.ttf" id="6_p6y8l"]
+[ext_resource type="AudioStream" uid="uid://bu0x34my0dxra" path="res://ASSETS/sound/freesound_community-breaker-switch-45684.mp3" id="7_um4mh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w4xli"]
 resource_name = "Material.001"
@@ -369,6 +370,9 @@ modulate = Color(0.52906674, 0.5290667, 0.5290667, 1)
 text = "LOCKED! NEED KEY"
 font = ExtResource("6_p6y8l")
 outline_size = 0
+
+[node name="lockedosund" type="AudioStreamPlayer3D" parent="." index="10" unique_id=700965634]
+stream = ExtResource("7_um4mh")
 
 [connection signal="body_entered" from="nearzone" to="." method="_on_nearzone_body_entered"]
 [connection signal="body_exited" from="nearzone" to="." method="_on_nearzone_body_exited"]

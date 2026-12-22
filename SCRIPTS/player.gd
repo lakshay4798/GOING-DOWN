@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+
 @onready var camera = $Camera3D
 @onready var ray = $Camera3D/RayCast3D
 @onready var dot = $CanvasLayer/dot
@@ -28,6 +29,7 @@ func _ready() -> void:
 	labeltween.tween_property(Labelr, "modulate:a" , 1.0 , 1.5)
 	labeltween.tween_property(Labelr , "modulate:a" , 0.0 , 3.0)
 	
+	#for camera top start skow motionsss
 	#rotation_degrees.x = start_angle_camera
 	#var cameratween = create_tween()
 	#cameratween.tween_interval(waittime)
@@ -54,11 +56,6 @@ func _process(_delta: float) -> void:
 
 
 func _input(_event: InputEvent) -> void:
-	##for key
-	#if Input.is_key_pressed(KEY_P):
-		##$"CSGCombiner3D/1/key".visible = false
-		#$keynode/key.visible = true
-		#has_key = true
 	if Input.is_key_pressed(KEY_SHIFT):
 		speed = 50
 	else:

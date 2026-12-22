@@ -7,7 +7,10 @@ extends Node3D
 #@export var key_scale: Vector3 = Vector3(0.5, 0.5, 0.5)
 #@export var key_rotation: Vector3 = Vector3.ZERO
 
+
+var is_drawer1_open: bool = false
 var neardrawer : bool = false
+var key_taken : bool = false
 var spawned_key :  Node3D
 
 func _ready() -> void:
@@ -26,7 +29,9 @@ func _input(_event: InputEvent) -> void:
 		#drawer()
 	#elif Input.is_key_pressed(KEY_P):
 		#drawer2()
-	if Input.is_key_pressed(KEY_P) and neardrawer and contains_key:
+	if Input.is_key_pressed(KEY_P):
+		print("P pressed | near:", neardrawer, " | open:", is_drawer1_open, " | has_key:", contains_key, " | taken:", key_taken)
+	if Input.is_key_pressed(KEY_P) and neardrawer and contains_key and is_drawer1_open and not key_taken:
 		$"CSGCombiner3D/1/key".visible =false
 		var player = get_tree().current_scene.find_child("player", true , false)
 		if player:
@@ -42,11 +47,13 @@ func interact(target = null) -> void:
 
 
 func drawer():
+	is_drawer1_open = true
 	$AnimationPlayer.play("drawer1")
 	$open.play()
 	await get_tree().create_timer(4.0).timeout
 	$AnimationPlayer.play("drawerclose")
 	$close.play()
+	is_drawer1_open = false
 
 func drawer2():
 	$AnimationPlayer.play("drawer2")
@@ -57,5 +64,10 @@ func drawer2():
 
 
 func _on_neardrawer_body_entered(body: Node3D) -> void:
-	if body.name == "player":
-		neardrawer == true
+	if body is CharacterBody3D:
+		neardrawer = true
+
+
+func _on_neardrawer_body_exited(body: Node3D) -> void:
+	if body is CharacterBody3D:
+		neardrawer = false

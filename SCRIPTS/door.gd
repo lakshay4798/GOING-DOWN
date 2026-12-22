@@ -4,6 +4,7 @@ extends Node3D
 @onready var open = $open
 @onready var close = $close
 @export var allow_e : bool = true
+@onready var lockedsound = $lockedosund
 
 var neardoor : bool = false
 var isgateopen : bool = false
@@ -29,6 +30,7 @@ func _input(_event: InputEvent) -> void:
 		
 		else:
 			show_locked_message()
+			lockedsound.play()
 
 
 func show_locked_message():
