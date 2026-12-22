@@ -100,12 +100,12 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
-	
-	if "floor13" in get_tree().current_scene.name.to_lower():
-		if Input.is_key_pressed(KEY_P):
-			has_key = true
-			if has_node("keynode/key"):
-				$keynode/key.visible = true
+	#
+	#if "floor13" in get_tree().current_scene.name.to_lower():
+		#if Input.is_key_pressed(KEY_P):
+			#has_key = true
+			#if has_node("keynode/key"):
+				#$keynode/key.visible = true
 
 
 func _on_trialteleport_body_entered(body: Node3D) -> void:

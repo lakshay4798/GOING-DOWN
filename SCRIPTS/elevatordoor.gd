@@ -22,7 +22,8 @@ func interact() -> void:
 	if notopenyet:
 		sound3.play()
 		$Label3D.visible = true
-		#await  get_tree().create_timer(2.5).timeout
+		await  get_tree().create_timer(5).timeout
+		$Label3D.visible = false
 		return
 		
 	#print("elevator clicked ! is gate:" , isgate)

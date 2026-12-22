@@ -3,16 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://rhkmjxpvhub7" path="res://ASSETS/meshes/gltf/ElevatorDoors.gltf" id="1_drjs3"]
 [ext_resource type="Script" uid="uid://bx4h2sct0vrjp" path="res://SCRIPTS/elevatordoor.gd" id="2_oddul"]
 [ext_resource type="AudioStream" uid="uid://bu0x34my0dxra" path="res://ASSETS/sound/freesound_community-breaker-switch-45684.mp3" id="3_68r7c"]
+[ext_resource type="Texture2D" uid="uid://cx0hl8w7w067m" path="res://ASSETS/PaintedPlaster014_1K-JPG_Roughness.jpg" id="3_df8t6"]
+[ext_resource type="Texture2D" uid="uid://domlx6b0g2qv8" path="res://ASSETS/PaintedPlaster014_1K-JPG_Color.jpg" id="3_isier"]
 [ext_resource type="AudioStream" uid="uid://dfqxi7jv8iec4" path="res://ASSETS/sound/freesound_community-elevator-dingwav-14913.mp3" id="4_11t42"]
 [ext_resource type="AudioStream" uid="uid://b3niuk8vhac8e" path="res://ASSETS/sound/oliper18-scary-laugh-377526 (2).mp3" id="5_wcpgk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wcpgk"]
-albedo_color = Color(0.78183055, 0.7818301, 0.7818301, 1)
+albedo_color = Color(0.89145625, 0.89145625, 0.89145607, 1)
+albedo_texture = ExtResource("3_isier")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_df8t6"]
 albedo_color = Color(0.38039216, 0.38039216, 0.38039216, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11t42"]
+albedo_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+albedo_texture = ExtResource("3_df8t6")
+uv1_scale = Vector3(0.2, 0.7, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l2bse"]
 size = Vector3(0.08529663, 0.12863159, 0.34942114)

@@ -7,6 +7,7 @@ extends Node3D
 #@export var key_scale: Vector3 = Vector3(0.5, 0.5, 0.5)
 #@export var key_rotation: Vector3 = Vector3.ZERO
 
+var neardrawer : bool = false
 var spawned_key :  Node3D
 
 func _ready() -> void:
@@ -25,16 +26,19 @@ func _input(_event: InputEvent) -> void:
 		#drawer()
 	#elif Input.is_key_pressed(KEY_P):
 		#drawer2()
-	if Input.is_key_pressed(KEY_P):
+	if Input.is_key_pressed(KEY_P) and neardrawer and contains_key:
 		$"CSGCombiner3D/1/key".visible =false
+		var player = get_tree().current_scene.find_child("player", true , false)
+		if player:
+			player.has_key = true
+			if player.has_node("keynode/key"):
+				player.get_node("keynode/key").visible = true
 
 func interact(target = null) -> void:
 	if target and target.name == "StaticBody3D2":
 		drawer2()
 	else:
 		drawer()
-		
-		#drawer2()
 
 
 func drawer():
@@ -50,3 +54,8 @@ func drawer2():
 	await get_tree().create_timer(4.0).timeout
 	$AnimationPlayer.play("drawerclose2")
 	$close.play()
+
+
+func _on_neardrawer_body_entered(body: Node3D) -> void:
+	if body.name == "player":
+		neardrawer == true

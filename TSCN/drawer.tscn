@@ -147,6 +147,9 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_mhtq2"]
 size = Vector3(1.5071564, 0.3251953, 0.20117188)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_hpq5p"]
+size = Vector3(3.8189087, 1, 1.1507568)
+
 [node name="drawer" type="Node3D" unique_id=771006460]
 script = ExtResource("1_0mft2")
 
@@ -239,3 +242,11 @@ pitch_scale = 0.35
 [node name="close" type="AudioStreamPlayer3D" parent="." unique_id=74430370]
 stream = ExtResource("5_hpq5p")
 pitch_scale = 0.35
+
+[node name="neardrawer" type="Area3D" parent="." unique_id=732263671]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="neardrawer" unique_id=299728742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012420654, 0, 0.3361206)
+shape = SubResource("BoxShape3D_hpq5p")
+
+[connection signal="body_entered" from="neardrawer" to="." method="_on_neardrawer_body_entered"]
