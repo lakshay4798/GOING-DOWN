@@ -113,6 +113,9 @@ ao_enabled = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2r1y6"]
 albedo_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtp5a"]
+albedo_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4ggo"]
 albedo_texture = ExtResource("14_mhp4c")
 
@@ -396,6 +399,9 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -5.018402, -3.3659282, -1.895
 
 [node name="door2" parent="." unique_id=1522640393 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.142838, 2.2694979, -1.7085941)
+
+[node name="BODY" parent="door2" index="0" unique_id=1289683229]
+surface_material_override/0 = SubResource("StandardMaterial3D_dtp5a")
 
 [node name="1302" type="Node3D" parent="door2" unique_id=657362915]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3, -2.269, 13.65)
@@ -799,3 +805,5 @@ transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-
 [node name="exit" parent="stairs3" unique_id=1611989828 instance=ExtResource("1_apobr")]
 transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, -1.5934136, -18.660683, 3.0404859)
 packedscene = ExtResource("2_4ymwb")
+
+[editable path="door2"]

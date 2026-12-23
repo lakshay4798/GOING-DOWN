@@ -41,6 +41,35 @@ size = Vector3(0.11694336, 0.7090454, 0.14147949)
 transform = Transform3D(0.9999921, -0.0033215105, 0.0021941385, 0.0033203766, 0.9999943, 0.00052084785, -0.002195854, -0.0005135678, 0.9999975, 0.36052418, -0.1454773, 0.41908342)
 size = Vector3(0.11694336, 0.7090454, 0.14147949)
 
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="." unique_id=2023726962]
+visible = false
+material_override = SubResource("StandardMaterial3D_1wat1")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=1996433337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19679916, 0)
+size = Vector3(1, 0.1, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=1197307258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37097594, 0.75380313, 0)
+size = Vector3(0.15, 0.9669824, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=903755709]
+transform = Transform3D(0.9999921, -0.0033215105, 0.0021941385, 0.0033203766, 0.9999943, 0.00052084785, -0.002195854, -0.0005135678, 0.9999975, -0.41229683, 0.38306886, -0.41834635)
+size = Vector3(0.11694336, 1.7661438, 0.14147949)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=1656126499]
+transform = Transform3D(0.9999921, -0.0033215105, 0.0021941385, 0.0033203766, 0.9999943, 0.00052084785, -0.002195854, -0.0005135678, 0.9999975, -0.412, 0.383, 0.433)
+size = Vector3(0.11694336, 1.7661438, 0.14147949)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=661654102]
+transform = Transform3D(0.9999921, -0.0033215105, 0.0021941385, 0.0033203766, 0.9999943, 0.00052084785, -0.002195854, -0.0005135678, 0.9999975, 0.36052418, -0.1454773, -0.4180749)
+size = Vector3(0.11694336, 0.7090454, 0.14147949)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=948985370]
+transform = Transform3D(0.9999921, -0.0033215105, 0.0021941385, 0.0033203766, 0.9999943, 0.00052084785, -0.002195854, -0.0005135678, 0.9999975, 0.36052418, -0.1454773, 0.41908342)
+size = Vector3(0.11694336, 0.7090454, 0.14147949)
+
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=425324657 groups=["interactable"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=43759711]

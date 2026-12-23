@@ -8,7 +8,8 @@ var answered := false
 
 func _ready() -> void:
 	label.visible = false
-	if ring.stream !=null:
+	await get_tree().create_timer(10.0).timeout
+	if not answered and ring.stream !=null:
 		ring.play()
 
 #func _input(event: InputEvent) -> void:

@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://b2o3vtmbis8mu" path="res://ASSETS/sound/freesound_community-wooden-door-slamming-close-79934.mp3" id="5_ntu58"]
 [ext_resource type="FontFile" uid="uid://cb5j7dbljmqqo" path="res://ASSETS/Pikselator Wide.ttf" id="6_p6y8l"]
 [ext_resource type="AudioStream" uid="uid://bu0x34my0dxra" path="res://ASSETS/sound/freesound_community-breaker-switch-45684.mp3" id="7_um4mh"]
+[ext_resource type="Texture2D" uid="uid://cijgr5ho85gm7" path="res://ASSETS/Jagged Diagonal Claw Marks.png" id="8_2bok8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w4xli"]
 resource_name = "Material.001"
@@ -320,6 +321,13 @@ size = Vector3(2.0274658, 3.678772, 0.16897583)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ntu58"]
 size = Vector3(2.963379, 4.5154114, 6.0545654)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nkpy"]
+albedo_texture = ExtResource("8_2bok8")
+
+[sub_resource type="QuadMesh" id="QuadMesh_um4mh"]
+material = SubResource("StandardMaterial3D_0nkpy")
+size = Vector2(0.25, 0.35)
+
 [node name="door" unique_id=189284657 instance=ExtResource("1_kg27j")]
 script = ExtResource("2_ufcae")
 
@@ -373,6 +381,11 @@ outline_size = 0
 
 [node name="lockedosund" type="AudioStreamPlayer3D" parent="." index="10" unique_id=700965634]
 stream = ExtResource("7_um4mh")
+
+[node name="scratch" type="MeshInstance3D" parent="." index="11" unique_id=424197362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51171684, 0, 0.020406425)
+visible = false
+mesh = SubResource("QuadMesh_um4mh")
 
 [connection signal="body_entered" from="nearzone" to="." method="_on_nearzone_body_entered"]
 [connection signal="body_exited" from="nearzone" to="." method="_on_nearzone_body_exited"]
