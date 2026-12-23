@@ -319,6 +319,7 @@ size = Vector3(2.0274658, 3.678772, 0.16897583)
 size = Vector3(2.963379, 4.5154114, 6.0545654)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nkpy"]
+transparency = 1
 albedo_texture = ExtResource("8_2bok8")
 
 [sub_resource type="QuadMesh" id="QuadMesh_um4mh"]
@@ -379,7 +380,7 @@ outline_size = 0
 stream = ExtResource("7_um4mh")
 
 [node name="scratch" type="MeshInstance3D" parent="." index="11" unique_id=424197362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51171684, 0, 0.020406425)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.476218, -0.21930352, 0.020406425)
 visible = false
 mesh = SubResource("QuadMesh_um4mh")
 

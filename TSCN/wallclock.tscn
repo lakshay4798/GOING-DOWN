@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://d2hm0s0o1flwc"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xy4tq"]
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b4rk0"]
+albedo_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rbrjo"]
+top_radius = 0.43
+bottom_radius = 0.43
+height = 0.015
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ouk3n"]
+albedo_color = Color(0.84705883, 0.7882353, 0.65882355, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_do1gi"]
+size = Vector3(0.025, 0.2, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07j0o"]
+albedo_color = Color(0.12941177, 0.105882354, 0.09411765, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3y3w3"]
+size = Vector3(0.018, 0.29, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyk1r"]
+albedo_color = Color(0.12941177, 0.105882354, 0.09411765, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_4fkbw"]
+radius = 0.025
+height = 0.05
+radial_segments = 16
+rings = 8
+
+[node name="wallclock" type="Node3D" unique_id=1146637752]
+
+[node name="clockframe" type="MeshInstance3D" parent="." unique_id=1307944024]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_xy4tq")
+surface_material_override/0 = SubResource("StandardMaterial3D_b4rk0")
+
+[node name="clockface" type="MeshInstance3D" parent="." unique_id=648018582]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.055)
+mesh = SubResource("CylinderMesh_rbrjo")
+surface_material_override/0 = SubResource("StandardMaterial3D_ouk3n")
+
+[node name="hourhand" type="MeshInstance3D" parent="." unique_id=1567799354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.07)
+mesh = SubResource("BoxMesh_do1gi")
+surface_material_override/0 = SubResource("StandardMaterial3D_07j0o")
+
+[node name="minnutehand" type="MeshInstance3D" parent="." unique_id=1262466083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.145, -0.08)
+mesh = SubResource("BoxMesh_3y3w3")
+surface_material_override/0 = SubResource("StandardMaterial3D_iyk1r")
+
+[node name="centrepin" type="MeshInstance3D" parent="." unique_id=699076828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.09)
+mesh = SubResource("SphereMesh_4fkbw")
+
+[node name="numbers" type="Node3D" parent="." unique_id=1108295588]
+
+[node name="1" type="Label3D" parent="numbers" unique_id=456897841]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, 0.18, 0.31, -0.064)
+text = "1"
+outline_size = 0
+
+[node name="2" type="Label3D" parent="numbers" unique_id=774495433]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, 0.31, 0.18, -0.064)
+text = "2"
+outline_size = 0
+
+[node name="3" type="Label3D" parent="numbers" unique_id=1493906009]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, 0.362, 0, -0.064)
+text = "3"
+outline_size = 0
+
+[node name="4" type="Label3D" parent="numbers" unique_id=1214472852]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, 0.31, -0.18, -0.064)
+text = "4"
+outline_size = 0
+
+[node name="5" type="Label3D" parent="numbers" unique_id=313332273]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, 0.18, -0.31, -0.064)
+text = "5"
+outline_size = 0
+
+[node name="6" type="Label3D" parent="numbers" unique_id=786173382]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, 0, -0.362, -0.064)
+text = "6"
+outline_size = 0
+
+[node name="7" type="Label3D" parent="numbers" unique_id=1667819408]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, -0.18, -0.31, -0.064)
+text = "7
+"
+outline_size = 0
+
+[node name="8" type="Label3D" parent="numbers" unique_id=1859910433]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, -0.31, -0.18, -0.064)
+text = "8"
+outline_size = 0
+
+[node name="9" type="Label3D" parent="numbers" unique_id=1330640004]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, -0.362, 0, -0.064)
+text = "9
+"
+outline_size = 0
+
+[node name="10" type="Label3D" parent="numbers" unique_id=2064246318]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, -0.31, 0.18, -0.064)
+text = "10
+"
+outline_size = 0
+
+[node name="11" type="Label3D" parent="numbers" unique_id=1138932068]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, -0.18, 0.31, -0.064)
+text = "11
+"
+outline_size = 0
+
+[node name="12" type="Label3D" parent="numbers" unique_id=1892518107]
+transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, 0, 0.36204123, -0.06448473)
+text = "12"
+outline_size = 0
