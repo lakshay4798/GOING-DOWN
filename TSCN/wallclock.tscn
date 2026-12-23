@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d2hm0s0o1flwc"]
 
+[ext_resource type="Texture2D" uid="uid://k7og1h526lbj" path="res://ASSETS/wall.jpg" id="1_b4rk0"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_xy4tq"]
 height = 0.1
 
@@ -32,6 +34,22 @@ height = 0.05
 radial_segments = 16
 rings = 8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xy4tq"]
+transparency = 1
+blend_mode = 3
+albedo_texture = ExtResource("1_b4rk0")
+roughness = 0.15
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b4rk0"]
+material = SubResource("StandardMaterial3D_xy4tq")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.015
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rbrjo"]
+albedo_color = Color(0.55491, 0.40800023, 0.36474225, 1)
+albedo_texture = ExtResource("1_b4rk0")
+
 [node name="wallclock" type="Node3D" unique_id=1146637752]
 
 [node name="clockframe" type="MeshInstance3D" parent="." unique_id=1307944024]
@@ -45,12 +63,12 @@ mesh = SubResource("CylinderMesh_rbrjo")
 surface_material_override/0 = SubResource("StandardMaterial3D_ouk3n")
 
 [node name="hourhand" type="MeshInstance3D" parent="." unique_id=1567799354]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.07)
+transform = Transform3D(0.97087145, -0.2396011, 0, 0.2396011, 0.97087145, 0, 0, 0, 1, -0.024738632, 0.09698764, -0.07)
 mesh = SubResource("BoxMesh_do1gi")
 surface_material_override/0 = SubResource("StandardMaterial3D_07j0o")
 
 [node name="minnutehand" type="MeshInstance3D" parent="." unique_id=1262466083]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.145, -0.08)
+transform = Transform3D(0.07698001, -0.99703264, 0, 0.99703264, 0.07698001, 0, 0, 0, 1, -0.14940578, 0.013629878, -0.08)
 mesh = SubResource("BoxMesh_3y3w3")
 surface_material_override/0 = SubResource("StandardMaterial3D_iyk1r")
 
@@ -123,3 +141,20 @@ outline_size = 0
 transform = Transform3D(-0.5, 0, 4.371139e-08, 0, 0.5, 0, -4.371139e-08, 0, -0.5, 0, 0.36204123, -0.06448473)
 text = "12"
 outline_size = 0
+
+[node name="glass" type="MeshInstance3D" parent="." unique_id=1720810623]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 5.7346966e-10, -0.06811947)
+mesh = SubResource("CylinderMesh_b4rk0")
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="." unique_id=372706468]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.5315571, 2.32351e-08)
+visible = false
+inner_radius = 0.040539514
+outer_radius = 0.05810111
+sides = 64
+ring_sides = 64
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1524430720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44570538, 0.08580279)
+size = Vector3(0.22964478, 0.71484375, 0.07296753)
+material = SubResource("StandardMaterial3D_rbrjo")

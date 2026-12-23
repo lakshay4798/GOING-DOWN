@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bhx5f5sqlab74" path="res://ASSETS/PaintedPlaster014_1K-JPG_NormalGL.jpg" id="5_76lad"]
 [ext_resource type="Texture2D" uid="uid://cx0hl8w7w067m" path="res://ASSETS/PaintedPlaster014_1K-JPG_Roughness.jpg" id="6_sbt65"]
 [ext_resource type="PackedScene" uid="uid://chgvp2k6f4t0a" path="res://TSCN/door.tscn" id="7_76lad"]
+[ext_resource type="PackedScene" uid="uid://d2hm0s0o1flwc" path="res://TSCN/wallclock.tscn" id="8_sbt65"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hm81p"]
 albedo_color = Color(0.85348755, 0.85348773, 0.8534877, 1)
@@ -57,13 +58,13 @@ ao_enabled = true
 ao_texture = ExtResource("6_sbt65")
 uv1_scale = Vector3(0.3, 0.8, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_76lad"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rhixg"]
 albedo_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rhixg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75ean"]
 albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75ean"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6p24"]
 albedo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="floor12" type="Node3D" unique_id=865099373]
@@ -76,7 +77,7 @@ JUMP_VELOCITY = 5.0
 use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=190429018]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 0, 5.427601)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 0, 5.428)
 use_collision = true
 size = Vector3(124.58, 0.5, 16.268799)
 material = SubResource("StandardMaterial3D_hm81p")
@@ -91,10 +92,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.68921, 4.0429077, 14.04458
 size = Vector3(124.62158, 8.085815, 1)
 material = SubResource("StandardMaterial3D_t8ukw")
 
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D3" unique_id=229704259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01889801, -2.2659302, 0.21057129)
+operation = 2
+size = Vector3(2.0952911, 4.74646, 2.8815918)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D3" unique_id=1703954283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.015827, -2.2659302, 0.21057129)
+operation = 2
+size = Vector3(2.0952911, 4.74646, 2.8815918)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D3" unique_id=946858640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.966728, -2.2659302, 0.21057129)
+operation = 2
+size = Vector3(2.0952911, 4.74646, 2.8815918)
+
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=647521520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.433, 3.245, -2.19)
 size = Vector3(125.134766, 6.2299805, 1)
 material = SubResource("StandardMaterial3D_gu7ro")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D4" unique_id=1662819197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.271828, -1.8487701, 0.8159027)
+operation = 2
+size = Vector3(2.0952911, 5.58078, 2.8815918)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D4" unique_id=1516684437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2859993, -1.8622513, 0.8159027)
+operation = 2
+size = Vector3(2.0952911, 5.5538177, 2.8815918)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D4" unique_id=2131811608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.70568, -1.445776, 0.8159027)
+operation = 2
+size = Vector3(2.0952911, 4.69928, 2.8815918)
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2119159867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 2.972, 0.964)
@@ -109,37 +140,37 @@ material = SubResource("StandardMaterial3D_1k8dc")
 [node name="doors" type="Node3D" parent="." unique_id=348428555]
 
 [node name="door" parent="doors" unique_id=1906557473 instance=ExtResource("7_76lad")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0032725, 2.1155412, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.29, 2.116, -1.7717335)
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="door2" parent="doors" unique_id=189284657 instance=ExtResource("7_76lad")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.409534, 2.1155412, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.71, 2.116, 13.63)
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="door3" parent="doors" unique_id=897534800 instance=ExtResource("7_76lad")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.958042, 2.1155412, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 2.116, -1.772)
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="door4" parent="doors" unique_id=1289439199 instance=ExtResource("7_76lad")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.69313, 2.1155412, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 2.116, 13.63)
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="BODY" parent="doors/door4" index="0" unique_id=1289683229]
-surface_material_override/0 = SubResource("StandardMaterial3D_76lad")
-
-[node name="SHEET METAL" parent="doors/door4" index="1" unique_id=2091670790]
 surface_material_override/0 = SubResource("StandardMaterial3D_rhixg")
 
-[node name="Cubo" parent="doors/door4" index="2" unique_id=1851611257]
+[node name="SHEET METAL" parent="doors/door4" index="1" unique_id=2091670790]
 surface_material_override/0 = SubResource("StandardMaterial3D_75ean")
+
+[node name="Cubo" parent="doors/door4" index="2" unique_id=1851611257]
+surface_material_override/0 = SubResource("StandardMaterial3D_a6p24")
 
 [node name="Label3D" parent="doors/door4" index="9" unique_id=646459161]
 visible = false
@@ -148,21 +179,18 @@ visible = false
 visible = true
 
 [node name="door5" parent="doors" unique_id=186267038 instance=ExtResource("7_76lad")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.713943, 2.1155412, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.71, 2.116, -1.772)
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="door6" parent="doors" unique_id=603691683 instance=ExtResource("7_76lad")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.527718, 2.1155412, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.71, 2.116, 13.63)
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
-[node name="door7" parent="doors" unique_id=1416748654 instance=ExtResource("7_76lad")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7823958, 0)
-door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
-sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
-cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
+[node name="wallclock" parent="." unique_id=1146637752 instance=ExtResource("8_sbt65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.0235, 2.1543818, 2.6829686)
 
 [editable path="doors/door4"]
