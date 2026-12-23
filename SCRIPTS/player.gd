@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-
+@onready var Labelr = $CanvasLayer/Label
 @onready var camera = $Camera3D
 @onready var ray = $Camera3D/RayCast3D
 @onready var dot = $CanvasLayer/dot
@@ -23,7 +23,21 @@ func _ready() -> void:
 	var tween := create_tween()
 	tween.tween_property(faderect, "color:a" , 0.0 ,3.0 )
 	
-	var Labelr = $CanvasLayer/Label
+	
+	var scene_name = get_tree().current_scene.name.to_lower()
+	var floor_number = scene_name.trim_prefix("floor").to_int()
+	var suffix = "th"
+	
+	if floor_number %100 < 11 or floor_number %100 >13:
+		match floor_number % 10:
+			1:
+				suffix = "st"
+			2:
+				suffix = "nd"
+			3:
+				suffix = "rd"
+	Labelr.text = "YOU ARE AT %d%s FLOOR" %  [floor_number , suffix]
+	#var Labelr = $CanvasLayer/Label
 	Labelr.modulate.a = 0.0
 	var labeltween := create_tween()
 	labeltween.tween_property(Labelr, "modulate:a" , 1.0 , 1.5)

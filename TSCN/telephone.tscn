@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c5dd6wccko6n3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0qdmi"]
+size = Vector3(0.9, 0.25, 0.65)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fnl1d"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bibrm"]
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.05
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0qdmi"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.65
+
+[sub_resource type="SphereMesh" id="SphereMesh_fnl1d"]
+radius = 0.112
+height = 0.2
+
+[node name="telephone" type="StaticBody3D" unique_id=277603672]
+
+[node name="base" type="MeshInstance3D" parent="." unique_id=1408759046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("BoxMesh_0qdmi")
+
+[node name="dial" type="MeshInstance3D" parent="." unique_id=849347370]
+transform = Transform3D(1, 0, 0, 0, 0.9905334, -0.13727166, 0, 0.13727166, 0.9905334, 0, 0.28656653, 0)
+mesh = SubResource("CylinderMesh_fnl1d")
+
+[node name="dialcentre" type="MeshInstance3D" parent="." unique_id=731594991]
+transform = Transform3D(1, 0, 0, 0, 0.9811546, -0.19322412, 0, 0.19322412, 0.9811546, 0.0020655096, 0.3126626, 0.08501352)
+mesh = SubResource("CylinderMesh_bibrm")
+
+[node name="handset" type="MeshInstance3D" parent="." unique_id=116311295]
+transform = Transform3D(-0.06340022, -0.99798816, 0, 0.99798816, -0.06340022, 0, 0, 0, 1, 0, 0.5601048, 0)
+mesh = SubResource("CylinderMesh_0qdmi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="handset" unique_id=718660730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06545657, 0.3087709, 0)
+mesh = SubResource("SphereMesh_fnl1d")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="handset" unique_id=1940521734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06769538, -0.32284617, 0)
+mesh = SubResource("SphereMesh_fnl1d")
+
+[node name="left" type="MeshInstance3D" parent="." unique_id=1460072505]
+
+[node name="right" type="MeshInstance3D" parent="." unique_id=235385716]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=515179241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40790486, 0)
+radius = 0.009277344
+height = 0.2617798
+sides = 64
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="." unique_id=1476563115]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.56316274, 0)
+inner_radius = 0.043305494
+outer_radius = 0.059272718
+sides = 64
+ring_sides = 64

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://da70128scvnio" path="res://TSCN/elevatordoor.tscn" id="5_vot48"]
 [ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="5_wb4lc"]
 [ext_resource type="PackedScene" uid="uid://0wh6xe2riw0x" path="res://TSCN/lamp.tscn" id="7_6wiy0"]
+[ext_resource type="PackedScene" uid="uid://ca3ysfk0s2gd8" path="res://TSCN/oldbed.tscn" id="8_bm6fy"]
 
 [sub_resource type="Environment" id="Environment_wb4lc"]
 background_mode = 1
@@ -105,5 +106,8 @@ shadow_enabled = true
 
 [node name="lamp" parent="." unique_id=1430564039 instance=ExtResource("7_6wiy0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.854088, 2.18688, 0)
+
+[node name="oldbed" parent="." unique_id=716021345 instance=ExtResource("8_bm6fy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0629697, 0)
 
 [connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]

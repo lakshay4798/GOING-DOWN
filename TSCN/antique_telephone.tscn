@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ddudojxcvo6hr"]
+
+[ext_resource type="PackedScene" uid="uid://b75usw3yeu8io" path="res://ASSETS/Antique_Telephone.fbx" id="1_jttk1"]
+
+[node name="Antique_Telephone" unique_id=1811270596 instance=ExtResource("1_jttk1")]
+
+[node name="Environment" parent="." index="1" unique_id=1165178601]
+visible = false

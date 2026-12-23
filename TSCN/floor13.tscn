@@ -690,7 +690,7 @@ font = ExtResource("13_l8q7b")
 outline_size = 0
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="stairs/CSGCombiner3D2" unique_id=1011949820]
-transform = Transform3D(0.9935597, 0.01095897, -0.11277838, -0.11097174, 0.29525113, -0.9489531, 0.022898346, 0.95535684, 0.29456583, 0.45322037, 1.5174756, -2.7164764)
+transform = Transform3D(0.9935597, 0.01095897, -0.11277838, -0.11097174, 0.29525113, -0.9489531, 0.022898346, 0.95535684, 0.29456583, 0.45354542, 1.5262328, -2.6881402)
 use_collision = true
 size = Vector3(4, 0.15, 0.5)
 material = SubResource("StandardMaterial3D_4ymwb")
