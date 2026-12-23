@@ -1,8 +1,88 @@
 [gd_scene format=3 uid="uid://ddudojxcvo6hr"]
 
 [ext_resource type="PackedScene" uid="uid://b75usw3yeu8io" path="res://ASSETS/Antique_Telephone.fbx" id="1_jttk1"]
+[ext_resource type="Script" uid="uid://cdoj4t5m6co1v" path="res://SCRIPTS/antique_telephone.gd" id="2_wwwua"]
+[ext_resource type="AudioStream" uid="uid://dorte2rm5yj0q" path="res://ASSETS/sound/soundreality-telephone-ring-129620.mp3" id="3_ih2cu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ih2cu"]
+albedo_color = Color(0.6117647, 0.49019608, 0.27450982, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8d7e6"]
+albedo_color = Color(0.6117647, 0.49019608, 0.27450982, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x0hbc"]
+albedo_color = Color(0.6117647, 0.49019608, 0.27450982, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ltsl"]
+albedo_color = Color(0.6117647, 0.49019608, 0.27450982, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cv04y"]
+albedo_color = Color(0.6117647, 0.49019608, 0.27450982, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwwua"]
+albedo_color = Color(0.078431375, 0.078431375, 0.078431375, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k41c6"]
+albedo_color = Color(0.2901961, 0.17254902, 0.09411765, 1)
+roughness = 0.65
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wwwua"]
+size = Vector3(0.49450684, 0.50219727, 1)
 
 [node name="Antique_Telephone" unique_id=1811270596 instance=ExtResource("1_jttk1")]
+script = ExtResource("2_wwwua")
+
+[node name="Telephon2" parent="Telephon" parent_id_path=PackedInt32Array(1358436864) index="0" unique_id=498428469]
+surface_material_override/0 = SubResource("StandardMaterial3D_ih2cu")
+
+[node name="Disk" parent="Telephon" parent_id_path=PackedInt32Array(1358436864) index="1" unique_id=1357024772]
+surface_material_override/0 = SubResource("StandardMaterial3D_8d7e6")
+
+[node name="Stoika" parent="Telephon" parent_id_path=PackedInt32Array(1358436864) index="2" unique_id=442065056]
+surface_material_override/0 = SubResource("StandardMaterial3D_x0hbc")
+
+[node name="Handsent" parent="Telephon" parent_id_path=PackedInt32Array(1358436864) index="3" unique_id=380788608]
+surface_material_override/0 = SubResource("StandardMaterial3D_3ltsl")
+
+[node name="Podlojka" parent="Telephon" parent_id_path=PackedInt32Array(1358436864) index="4" unique_id=1466917631]
+surface_material_override/0 = SubResource("StandardMaterial3D_cv04y")
+
+[node name="Cord" parent="Telephon" parent_id_path=PackedInt32Array(1358436864) index="5" unique_id=1064725426]
+surface_material_override/0 = SubResource("StandardMaterial3D_wwwua")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Telephon" parent_id_path=PackedInt32Array(1358436864) index="6" unique_id=1789097980]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0, 0.22202076, 0.00069348514)
+radius = 0.021484375
+height = 0.070114136
+sides = 64
+material = SubResource("StandardMaterial3D_k41c6")
 
 [node name="Environment" parent="." index="1" unique_id=1165178601]
 visible = false
+
+[node name="Label3D" type="Label3D" parent="." index="3" unique_id=744312618]
+visible = false
+text = "press e "
+
+[node name="near" type="Area3D" parent="." index="4" unique_id=1308415450]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="near" index="0" unique_id=104471144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012817383, 0.13317871, 0)
+shape = SubResource("BoxShape3D_wwwua")
+
+[node name="ring" type="AudioStreamPlayer3D" parent="." index="5" unique_id=1764725114]
+stream = ExtResource("3_ih2cu")
+
+[connection signal="body_entered" from="near" to="." method="_on_near_body_entered"]
+[connection signal="body_exited" from="near" to="." method="_on_near_body_exited"]

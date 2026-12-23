@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="5_wb4lc"]
 [ext_resource type="PackedScene" uid="uid://0wh6xe2riw0x" path="res://TSCN/lamp.tscn" id="7_6wiy0"]
 [ext_resource type="PackedScene" uid="uid://ca3ysfk0s2gd8" path="res://TSCN/oldbed.tscn" id="8_bm6fy"]
+[ext_resource type="PackedScene" uid="uid://ddudojxcvo6hr" path="res://TSCN/antique_telephone.tscn" id="9_64g1q"]
+[ext_resource type="PackedScene" uid="uid://ckfqttjx3t3wu" path="res://TSCN/table.tscn" id="9_uf8ni"]
 
 [sub_resource type="Environment" id="Environment_wb4lc"]
 background_mode = 1
@@ -32,7 +34,7 @@ size = Vector3(3.8476563, 3.671997, 1)
 environment = SubResource("Environment_wb4lc")
 
 [node name="chair" parent="." unique_id=968613545 instance=ExtResource("4_wb4lc")]
-transform = Transform3D(-8.66974e-08, 0.25710657, 1.9834052, 1.1238485e-08, 1.9834052, -0.25710657, -2, 0, -8.742278e-08, 13.034178, 2.2978587, 0.0352211)
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 13.034178, 2.2978587, 0.0352211)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1091365055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.420893, 8.571954, -1.8996978)
@@ -109,5 +111,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.854088, 2.18688, 0)
 
 [node name="oldbed" parent="." unique_id=716021345 instance=ExtResource("8_bm6fy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0629697, 0)
+
+[node name="table" parent="." unique_id=611106183 instance=ExtResource("9_uf8ni")]
+transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2.8153737, 0)
+
+[node name="Antique_Telephone" parent="table" unique_id=1811270596 instance=ExtResource("9_64g1q")]
+transform = Transform3D(7.5000024, 0, -1.4210855e-13, 0, 3.000001, 7.1054274e-15, -1.4210855e-14, 3.5527137e-15, 3, 0.44949722, 0.08254123, -0.39648914)
 
 [connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]
