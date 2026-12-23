@@ -1,9 +1,11 @@
+@tool
 extends Node3D
 
 @onready var locked = $Label3D
 @onready var open = $open
 @onready var close = $close
 @export var allow_e : bool = true
+@export var door_color : Color = Color.BLACK
 @onready var lockedsound = $lockedosund
 
 var neardoor : bool = false
@@ -12,6 +14,13 @@ var isgateopen : bool = false
 
 func _ready() -> void:
 	locked.visible = false
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = door_color
+	$Cubo.set_surface_override_material(0 , mat)
+	$BODY.set_surface_override_material(0, mat)
+	var strip_mat := StandardMaterial3D.new()
+	strip_mat.albedo_color = door_color
+	$"SHEET METAL".set_surface_override_material(0, strip_mat)
 
 func _input(_event: InputEvent) -> void:
 	if neardoor and not isgateopen and Input.is_key_pressed(KEY_E):

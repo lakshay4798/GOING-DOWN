@@ -80,12 +80,12 @@ ao_texture = ExtResource("4_l8q7b")
 uv1_scale = Vector3(9, 0.3, 11)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fv63w"]
-roughness_texture = ExtResource("3_fv63w")
+roughness_texture = ExtResource("6_mhp4c")
 emission_texture = ExtResource("5_5pcn4")
 normal_enabled = true
 normal_texture = ExtResource("5_5pcn4")
 ao_enabled = true
-ao_texture = ExtResource("6_mhp4c")
+ao_texture = ExtResource("4_l8q7b")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5pcn4"]
 albedo_color = Color(0.34901962, 0.3764706, 0.34117648, 1)
@@ -112,9 +112,6 @@ ao_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2r1y6"]
 albedo_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtp5a"]
-albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4ggo"]
 albedo_texture = ExtResource("14_mhp4c")
@@ -258,7 +255,7 @@ material = SubResource("StandardMaterial3D_3x4co")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=651070353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.20145, 6.305, 5.7985725)
-size = Vector3(125, 0.5, 15.526855)
+size = Vector3(125, 0.5, 15.527)
 material = SubResource("StandardMaterial3D_xahgc")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1788737595]
@@ -401,7 +398,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -5.018402, -3.3659282, -1.895
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.142838, 2.2694979, -1.7085941)
 
 [node name="BODY" parent="door2" index="0" unique_id=1289683229]
-surface_material_override/0 = SubResource("StandardMaterial3D_dtp5a")
+surface_material_override/0 = null
 
 [node name="1302" type="Node3D" parent="door2" unique_id=657362915]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3, -2.269, 13.65)

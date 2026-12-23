@@ -51,9 +51,6 @@ shadow_mesh = SubResource("ArrayMesh_l56s1")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ufcae"]
 albedo_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lcyi"]
-albedo_color = Color(0, 0, 0, 1)
-
 [sub_resource type="Animation" id="Animation_ufcae"]
 length = 0.001
 tracks/0/type = "value"
@@ -341,7 +338,6 @@ transform = Transform3D(0.0972331, 0, 0, 0, 0.09723312, 0, 0, 0, 0.0972331, -0.7
 
 [node name="Cubo" parent="." index="2" unique_id=1851611257]
 transform = Transform3D(0.22721131, 0, 0, 0, 1.833198, 0, 0, 0, 0.019463366, 0, 0, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_8lcyi")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=753746439]
 libraries/ = SubResource("AnimationLibrary_uvgn3")
