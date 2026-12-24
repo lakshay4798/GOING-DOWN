@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c6hixuyum1x7p"]
+
+[ext_resource type="PackedScene" uid="uid://cwn3dedt118bd" path="res://ASSETS/wardrobe1_02.fbx" id="1_ih04i"]
+[ext_resource type="Texture2D" uid="uid://mtuasaaldaf7" path="res://ASSETS/wardrobe1_Textures/map_Wardrobe1_BaseColor.png" id="2_3624x"]
+[ext_resource type="Texture2D" uid="uid://ymq0ljvjnud8" path="res://ASSETS/wardrobe1_Textures/map_Wardrobe1_Metallic.png" id="3_lt15w"]
+[ext_resource type="Texture2D" uid="uid://nj7ndtwili7y" path="res://ASSETS/wardrobe1_Textures/map_Wardrobe1_Normal.png" id="4_d7obj"]
+[ext_resource type="Texture2D" uid="uid://b51fygh6hklrc" path="res://ASSETS/wardrobe1_Textures/map_Wardrobe1_Roughness.png" id="5_esnix"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ih04i"]
+albedo_texture = ExtResource("2_3624x")
+metallic = 1.0
+metallic_texture = ExtResource("3_lt15w")
+roughness_texture = ExtResource("5_esnix")
+normal_enabled = true
+normal_texture = ExtResource("4_d7obj")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3624x"]
+size = Vector3(1.3306885, 2.0551147, 0.9928894)
+
+[node name="wardrobe" unique_id=703919450 instance=ExtResource("1_ih04i")]
+
+[node name="wardrobe1" parent="." index="0" unique_id=1675749816]
+surface_material_override/0 = SubResource("StandardMaterial3D_ih04i")
+
+[node name="Area3D" type="StaticBody3D" parent="." index="1" unique_id=397094874]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1912520177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010070801, 1.0846252, 0.08378601)
+shape = SubResource("BoxShape3D_3624x")

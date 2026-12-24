@@ -22,6 +22,8 @@ height = 0.65
 radius = 0.112
 height = 0.2
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_0qdmi"]
+
 [node name="telephone" type="StaticBody3D" unique_id=277603672]
 
 [node name="base" type="MeshInstance3D" parent="." unique_id=1408759046]
@@ -64,3 +66,6 @@ inner_radius = 0.043305494
 outer_radius = 0.059272718
 sides = 64
 ring_sides = 64
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=903036651]
+shape = SubResource("BoxShape3D_0qdmi")
