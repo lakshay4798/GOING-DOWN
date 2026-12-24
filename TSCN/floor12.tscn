@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://cjtm08dwl33r" path="res://TSCN/light.tscn" id="12_a6p24"]
 [ext_resource type="PackedScene" uid="uid://dnriq1f1447ql" path="res://TSCN/chair.tscn" id="13_e2xtq"]
 [ext_resource type="AudioStream" uid="uid://dvkxnjkr4jk42" path="res://ASSETS/sound/universfield-intense-door-knocking-637240.mp3" id="15_plohd"]
+[ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="16_d6oms"]
+[ext_resource type="Script" uid="uid://dlg348r4ywio5" path="res://SCRIPTS/floor12loop.gd" id="17_wxo0f"]
+[ext_resource type="PackedScene" uid="uid://da70128scvnio" path="res://TSCN/elevatordoor.tscn" id="19_vqnrl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hm81p"]
 albedo_color = Color(0.85348755, 0.85348773, 0.8534877, 1)
@@ -24,7 +27,7 @@ uv1_scale = Vector3(6, 20, 4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3un6n"]
 albedo_color = Color(0.9368197, 0.9289457, 0.9154923, 1)
-albedo_texture = ExtResource("3_76lad")
+albedo_texture = ExtResource("2_gu7ro")
 uv1_scale = Vector3(1, 11, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8ukw"]
@@ -66,13 +69,28 @@ ao_enabled = true
 ao_texture = ExtResource("6_sbt65")
 uv1_scale = Vector3(0.3, 0.8, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6oms"]
-albedo_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nfnb4"]
+albedo_color = Color(0.599272, 0.5308359, 0.43834686, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wxo0f"]
-albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i12k5"]
+albedo_color = Color(0.7137255, 0.64705884, 0.5529412, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eq5w7"]
+albedo_color = Color(0.7137255, 0.64705884, 0.5529412, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8qgp7"]
+albedo_color = Color(0.7137255, 0.64705884, 0.5529412, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nxvre"]
+albedo_color = Color(0.6, 0.5294118, 0.4392157, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vqnrl"]
+albedo_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3poyd"]
+albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j852n"]
 albedo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6p24"]
@@ -91,35 +109,49 @@ albedo_color = Color(0.88453114, 0.88453114, 0.88453114, 1)
 albedo_texture = ExtResource("2_gu7ro")
 uv1_scale = Vector3(2, 4, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3poyd"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o1q55"]
 albedo_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j852n"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uhb8j"]
 albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o1q55"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2r3bw"]
 albedo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d6oms"]
 size = Vector3(2.133545, 3.6384277, 1.545044)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_51tcq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jmwi7"]
 albedo_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eyvyo"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iuiwc"]
 albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qrv4"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06ode"]
 albedo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ossn6"]
 albedo_color = Color(0.7313316, 0.7313315, 0.73133147, 1)
 albedo_texture = ExtResource("2_gu7ro")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_wxo0f"]
+size = Vector3(2.713379, 4.951172, 4.060791)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_51tcq"]
+albedo_texture = ExtResource("3_76lad")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eyvyo"]
+albedo_color = Color(0.380189, 0.38018903, 0.38018882, 1)
+albedo_texture = ExtResource("3_76lad")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6qrv4"]
+albedo_color = Color(0.38039216, 0.38039216, 0.38039216, 1)
+albedo_texture = ExtResource("3_76lad")
+
 [node name="floor12" type="Node3D" unique_id=865099373]
 
 [node name="player" parent="." unique_id=2103771185 instance=ExtResource("2_by6g2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9020543, 5.274283)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -17.62893, 1.9020543, 5.6480365)
 JUMP_VELOCITY = 5.0
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=733096719]
@@ -187,8 +219,9 @@ size = Vector3(1, 6.4555664, 26.379265)
 material = SubResource("StandardMaterial3D_1k8dc")
 
 [node name="des" type="CSGBox3D" parent="CSGCombiner3D" unique_id=528507490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.558422, 5.905855)
-size = Vector3(1, 1.2392578, 15.691162)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4116936, 5.905855)
+size = Vector3(1, 1.5327148, 15.691162)
+material = SubResource("StandardMaterial3D_nfnb4")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D/des" unique_id=2091530790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, -6.413279)
@@ -196,6 +229,7 @@ operation = 2
 radius = 1.079585
 radial_segments = 72
 rings = 35
+material = SubResource("StandardMaterial3D_i12k5")
 
 [node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGCombiner3D/des" unique_id=1860230360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, 6.394336)
@@ -203,14 +237,171 @@ operation = 2
 radius = 1.079585
 radial_segments = 72
 rings = 35
+material = SubResource("StandardMaterial3D_eq5w7")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D/des" unique_id=179252029]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15909576, -0.029646397)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45450592, -0.029646397)
 operation = 2
-size = Vector3(1, 1, 13.084106)
+size = Vector3(1, 1.5908203, 13.084106)
+material = SubResource("StandardMaterial3D_8qgp7")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/des" unique_id=339225542]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11746454, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, -7.8146496)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D/des" unique_id=840855210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, 7.7920437)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
+
+[node name="des2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=920124146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.707, 5.412, 5.906)
+size = Vector3(1, 1.5327148, 15.691162)
+material = SubResource("StandardMaterial3D_nfnb4")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D/des2" unique_id=1148501298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, -6.413279)
+operation = 2
+radius = 1.079585
+radial_segments = 72
+rings = 35
+material = SubResource("StandardMaterial3D_i12k5")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGCombiner3D/des2" unique_id=96722007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, 6.394336)
+operation = 2
+radius = 1.079585
+radial_segments = 72
+rings = 35
+material = SubResource("StandardMaterial3D_eq5w7")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D/des2" unique_id=671845554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45450592, -0.029646397)
+operation = 2
+size = Vector3(1, 1.5908203, 13.084106)
+material = SubResource("StandardMaterial3D_8qgp7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/des2" unique_id=431710465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, -7.8146496)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D/des2" unique_id=660391483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, 7.7920437)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
+
+[node name="des3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1021158369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.158, 5.412, 5.906)
+size = Vector3(1, 1.5327148, 15.691162)
+material = SubResource("StandardMaterial3D_nfnb4")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D/des3" unique_id=188557077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, -6.413279)
+operation = 2
+radius = 1.079585
+radial_segments = 72
+rings = 35
+material = SubResource("StandardMaterial3D_i12k5")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGCombiner3D/des3" unique_id=1819391092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, 6.394336)
+operation = 2
+radius = 1.079585
+radial_segments = 72
+rings = 35
+material = SubResource("StandardMaterial3D_eq5w7")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D/des3" unique_id=918679438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45450592, -0.029646397)
+operation = 2
+size = Vector3(1, 1.5908203, 13.084106)
+material = SubResource("StandardMaterial3D_8qgp7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/des3" unique_id=1380081276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, -7.8146496)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D/des3" unique_id=702324333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, 7.7920437)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
+
+[node name="des4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1220799217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.752, 5.412, 5.906)
+size = Vector3(1, 1.5327148, 15.691162)
+material = SubResource("StandardMaterial3D_nfnb4")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D/des4" unique_id=523926563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, -6.413279)
+operation = 2
+radius = 1.079585
+radial_segments = 72
+rings = 35
+material = SubResource("StandardMaterial3D_i12k5")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGCombiner3D/des4" unique_id=742798778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, 6.394336)
+operation = 2
+radius = 1.079585
+radial_segments = 72
+rings = 35
+material = SubResource("StandardMaterial3D_eq5w7")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D/des4" unique_id=1078885175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45450592, -0.029646397)
+operation = 2
+size = Vector3(1, 1.5908203, 13.084106)
+material = SubResource("StandardMaterial3D_8qgp7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/des4" unique_id=194087126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, -7.8146496)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D/des4" unique_id=1937876381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, 7.7920437)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
+
+[node name="des5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=668822395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.624, 5.412, 5.906)
+size = Vector3(1, 1.5327148, 15.691162)
+material = SubResource("StandardMaterial3D_nfnb4")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D/des5" unique_id=753651805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, -6.413279)
+operation = 2
+radius = 1.079585
+radial_segments = 72
+rings = 35
+material = SubResource("StandardMaterial3D_i12k5")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGCombiner3D/des5" unique_id=133411035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6092911, 6.394336)
+operation = 2
+radius = 1.079585
+radial_segments = 72
+rings = 35
+material = SubResource("StandardMaterial3D_eq5w7")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D/des5" unique_id=1467786435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45450592, -0.029646397)
+operation = 2
+size = Vector3(1, 1.5908203, 13.084106)
+material = SubResource("StandardMaterial3D_8qgp7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/des5" unique_id=1220267477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, -7.8146496)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D/des5" unique_id=1892609533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.8918786, 7.7920437)
+size = Vector3(1, 6.548828, 1)
+material = SubResource("StandardMaterial3D_nxvre")
 
 [node name="doors" type="Node3D" parent="." unique_id=348428555]
 
@@ -222,16 +413,13 @@ sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="BODY" parent="doors/door" index="0" unique_id=1289683229]
-surface_material_override/0 = SubResource("StandardMaterial3D_d6oms")
-
-[node name="SHEET METAL" parent="doors/door" index="1" unique_id=2091670790]
-surface_material_override/0 = SubResource("StandardMaterial3D_wxo0f")
-
-[node name="Cubo" parent="doors/door" index="2" unique_id=1851611257]
 surface_material_override/0 = SubResource("StandardMaterial3D_vqnrl")
 
-[node name="Label3D" parent="doors/door" index="9" unique_id=646459161]
-visible = false
+[node name="SHEET METAL" parent="doors/door" index="1" unique_id=2091670790]
+surface_material_override/0 = SubResource("StandardMaterial3D_3poyd")
+
+[node name="Cubo" parent="doors/door" index="2" unique_id=1851611257]
+surface_material_override/0 = SubResource("StandardMaterial3D_j852n")
 
 [node name="1201" type="Node3D" parent="doors/door" unique_id=1501976977]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3, -2.15, 13.645)
@@ -317,16 +505,13 @@ sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="BODY" parent="doors/door3" index="0" unique_id=1289683229]
-surface_material_override/0 = SubResource("StandardMaterial3D_3poyd")
-
-[node name="SHEET METAL" parent="doors/door3" index="1" unique_id=2091670790]
-surface_material_override/0 = SubResource("StandardMaterial3D_j852n")
-
-[node name="Cubo" parent="doors/door3" index="2" unique_id=1851611257]
 surface_material_override/0 = SubResource("StandardMaterial3D_o1q55")
 
-[node name="Label3D" parent="doors/door3" index="9" unique_id=646459161]
-visible = false
+[node name="SHEET METAL" parent="doors/door3" index="1" unique_id=2091670790]
+surface_material_override/0 = SubResource("StandardMaterial3D_uhb8j")
+
+[node name="Cubo" parent="doors/door3" index="2" unique_id=1851611257]
+surface_material_override/0 = SubResource("StandardMaterial3D_2r3bw")
 
 [node name="label3d2" parent="doors/door3" index="10" unique_id=883908401]
 visible = true
@@ -358,25 +543,18 @@ stream = ExtResource("15_plohd")
 
 [node name="door4" parent="doors" unique_id=1289439199 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 2.116, 13.63)
-allow_e = false
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="BODY" parent="doors/door4" index="0" unique_id=1289683229]
-surface_material_override/0 = SubResource("StandardMaterial3D_51tcq")
+surface_material_override/0 = SubResource("StandardMaterial3D_jmwi7")
 
 [node name="SHEET METAL" parent="doors/door4" index="1" unique_id=2091670790]
-surface_material_override/0 = SubResource("StandardMaterial3D_eyvyo")
+surface_material_override/0 = SubResource("StandardMaterial3D_iuiwc")
 
 [node name="Cubo" parent="doors/door4" index="2" unique_id=1851611257]
-surface_material_override/0 = SubResource("StandardMaterial3D_6qrv4")
-
-[node name="Label3D" parent="doors/door4" index="9" unique_id=646459161]
-visible = false
-
-[node name="scratch" parent="doors/door4" index="13" unique_id=424197362]
-visible = true
+surface_material_override/0 = SubResource("StandardMaterial3D_06ode")
 
 [node name="1204" type="Node3D" parent="doors/door4" unique_id=1761420350]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 79.3, -2.15, 13.447687)
@@ -392,6 +570,9 @@ text = "1204"
 font = ExtResource("9_rhixg")
 font_size = 45
 outline_size = 0
+
+[node name="stairs" parent="doors/door4" unique_id=377728222 instance=ExtResource("16_d6oms")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.18, -7.892, 14.912)
 
 [node name="door5" parent="doors" unique_id=186267038 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.71, 2.116, -1.772)
@@ -454,16 +635,64 @@ operation = 2
 size = Vector3(1.9952751, 4.588745, 8.619)
 material = SubResource("StandardMaterial3D_plohd")
 
+[node name="floor12loop" type="Area3D" parent="doors/door6" unique_id=903799354]
+script = ExtResource("17_wxo0f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="doors/door6/floor12loop" unique_id=1254435883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09643555, -0.03620529, 7.1575937)
+shape = SubResource("BoxShape3D_wxo0f")
+
 [node name="wallclock" parent="." unique_id=1146637752 instance=ExtResource("8_sbt65")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9604706, 2.3206787, 13.434572)
 
-[node name="Label3D" type="Label3D" parent="." unique_id=1590128078]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9277477, 3.6336331, -1.6870198)
+[node name="ElevatorDoors" parent="." unique_id=539890399 instance=ExtResource("19_vqnrl")]
+transform = Transform3D(-1.4999999, 0, -8.742278e-08, 0, 1.5, 0, 1.3113416e-07, 0, -1, 1.4672251, 2.3010616, 13.538186)
+visible = false
+notopenyet = true
+
+[node name="elevator" type="CSGCombiner3D" parent="ElevatorDoors" unique_id=201942348]
+transform = Transform3D(-0.66666675, 0, 5.8281852e-08, 0, 0.6666667, 0, -8.742278e-08, 0, -0.99999994, -12.65831, -1.5340412, 8.989787)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ElevatorDoors/elevator" unique_id=1423308476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.904993, 3.2529297, 11.293871)
+size = Vector3(5.031006, 6.102539, 4.586426)
+material = SubResource("StandardMaterial3D_51tcq")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ElevatorDoors/elevator/CSGBox3D" unique_id=1302176615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0758667, -1.2484741, -0.7442322)
+operation = 2
+size = Vector3(3.9996338, 3.4969482, 5.919739)
+material = SubResource("StandardMaterial3D_eyvyo")
+
+[node name="Label3D" type="Label3D" parent="ElevatorDoors/elevator/CSGBox3D/CSGBox3D" unique_id=1047549163]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.043310434, 0.61932325, 2.9568372)
+modulate = Color(0.33213586, 0.3321359, 0.3321359, 1)
+text = "THE LIFT
+STARTS FROM
+10TH FLOOR"
+font = ExtResource("9_rhixg")
+font_size = 45
+outline_size = 0
+uppercase = true
+line_spacing = 3.0
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="ElevatorDoors/elevator/CSGBox3D" unique_id=1119550632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0758667, -0.22033691, 0.0039749146)
+operation = 2
+size = Vector3(3.9996338, 5.7834473, 4.369339)
+material = SubResource("StandardMaterial3D_6qrv4")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=299539631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3529887, 3.8837972, -1.6709919)
+modulate = Color(0.07444575, 0.07444572, 0.07444573, 1)
 text = "12"
-font_size = 80
+font = ExtResource("9_rhixg")
+font_size = 250
 outline_size = 0
 
 [connection signal="body_entered" from="doors/door3/knockingsound" to="player" method="_on_knockingsound_body_entered"]
+[connection signal="body_entered" from="doors/door6/floor12loop" to="doors/door6/floor12loop" method="_on_body_entered"]
 
 [editable path="doors/door"]
 [editable path="doors/door2/light"]
