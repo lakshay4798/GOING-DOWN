@@ -15,9 +15,11 @@
 [ext_resource type="PackedScene" uid="uid://ca3ysfk0s2gd8" path="res://TSCN/oldbed.tscn" id="11_75ean"]
 [ext_resource type="PackedScene" uid="uid://cjtm08dwl33r" path="res://TSCN/light.tscn" id="12_a6p24"]
 [ext_resource type="PackedScene" uid="uid://dnriq1f1447ql" path="res://TSCN/chair.tscn" id="13_e2xtq"]
+[ext_resource type="AudioStream" uid="uid://gs1wqvi3pbe7" path="res://ASSETS/sound/chrysalyn-footsteps-and-knocking-with-mysterious-ambient-547384.mp3" id="15_eyvyo"]
 [ext_resource type="AudioStream" uid="uid://dvkxnjkr4jk42" path="res://ASSETS/sound/universfield-intense-door-knocking-637240.mp3" id="15_plohd"]
 [ext_resource type="PackedScene" uid="uid://ckfqttjx3t3wu" path="res://TSCN/table.tscn" id="16_3poyd"]
 [ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="16_d6oms"]
+[ext_resource type="PackedScene" uid="uid://cmtmax4ymdwsn" path="res://TSCN/exit.tscn" id="16_eyvyo"]
 [ext_resource type="PackedScene" uid="uid://ddudojxcvo6hr" path="res://TSCN/antique_telephone.tscn" id="17_j852n"]
 [ext_resource type="Texture2D" uid="uid://c3joywfi07ubm" path="res://ASSETS/wall3.jpg" id="17_ossn6"]
 [ext_resource type="Script" uid="uid://dlg348r4ywio5" path="res://SCRIPTS/floor12loop.gd" id="17_wxo0f"]
@@ -133,6 +135,9 @@ albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ifrx"]
 albedo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1vth"]
+albedo_texture = ExtResource("2_gu7ro")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f8heg"]
 albedo_color = Color(0.7683069, 0.7683071, 0.76830703, 1)
@@ -554,7 +559,7 @@ visible = true
 shadow_enabled = true
 
 [node name="chair" parent="doors/door2" unique_id=968613545 instance=ExtResource("13_e2xtq")]
-transform = Transform3D(0.19912852, 0, 0.9799734, 0, 1, 0, -0.9799734, 0, 0.19912852, -3.7568133, -1.4770161, 5.8093557)
+transform = Transform3D(0.19912852, 0, 0.9799734, 0, 1, 0, -0.9799734, 0, 0.19912852, -3.757, -1.477, 5.809)
 
 [node name="door3" parent="doors" unique_id=897534800 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 2.116, -1.772)
@@ -600,6 +605,9 @@ shape = SubResource("BoxShape3D_d6oms")
 [node name="knockingsound" type="AudioStreamPlayer3D" parent="doors/door3/knockingsound" unique_id=1528412161]
 stream = ExtResource("15_plohd")
 
+[node name="knockingsound2" type="AudioStreamPlayer3D" parent="doors/door3/knockingsound" unique_id=2028991716]
+stream = ExtResource("15_eyvyo")
+
 [node name="door4" parent="doors" unique_id=1289439199 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 2.116, 13.63)
 allow_e = false
@@ -633,6 +641,21 @@ outline_size = 0
 
 [node name="stairs" parent="doors/door4" unique_id=377728222 instance=ExtResource("16_d6oms")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.18, -7.892, 14.912)
+
+[node name="exit" parent="doors/door4/stairs" unique_id=1611989828 instance=ExtResource("16_eyvyo")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 3.5193634, 0.6947632, 2.99889)
+packedscene = ExtResource("8_sbt65")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="doors/door4" unique_id=904902422]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.7109258, -2.46465, 12.991132)
+use_collision = true
+size = Vector3(22.294067, 11.769531, 13.904694)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="doors/door4/CSGBox3D" unique_id=10197694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3798523, -0.35681152, -1.5799828)
+operation = 2
+size = Vector3(19.3861, 9.7248535, 6)
+material = SubResource("StandardMaterial3D_c1vth")
 
 [node name="door5" parent="doors" unique_id=186267038 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.71, 2.116, -1.772)
@@ -776,8 +799,17 @@ operation = 2
 size = Vector3(1.9952751, 4.588745, 8.619)
 material = SubResource("StandardMaterial3D_plohd")
 
-[node name="floor12loop" type="Area3D" parent="doors/door6" unique_id=903799354]
+[node name="floor12loop" type="Area3D" parent="doors/door6" unique_id=903799354 node_paths=PackedStringArray("door4", "chair", "bedroom_light", "door3_area", "door3_music1", "door3_music2")]
 script = ExtResource("17_wxo0f")
+start_position = Vector3(-17.629, 1.902, 5.648)
+door4 = NodePath("../../door4")
+chair = NodePath("../../door2/chair")
+chair_loop2_position = Vector3(-1.757, -1.477, 3.809)
+chair_loop3_position = Vector3(-3.757, -0.477, 0.809)
+bedroom_light = NodePath("../../door2/light")
+door3_area = NodePath("../../door3/knockingsound")
+door3_music1 = NodePath("../../door3/knockingsound/knockingsound")
+door3_music2 = NodePath("../../door3/knockingsound/knockingsound2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="doors/door6/floor12loop" unique_id=1254435883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09643555, -0.03620529, 7.1575937)

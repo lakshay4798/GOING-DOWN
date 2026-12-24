@@ -34,7 +34,7 @@ func _on_near_body_exited(body: Node3D) -> void:
 		#if not answered:
 		label.visible = false
 
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if player_near and not answered:
 		if Input.is_key_pressed(KEY_E):
 			answer_call()
