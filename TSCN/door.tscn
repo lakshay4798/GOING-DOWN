@@ -48,7 +48,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_l56s1")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ufcae"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2bok8"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7cms"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebjvc"]
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Animation" id="Animation_ufcae"]
@@ -332,13 +338,15 @@ script = ExtResource("2_ufcae")
 [node name="BODY" parent="." index="0" unique_id=1289683229]
 transform = Transform3D(1.0608703, 0, 0, 0, 2.0191157, 0, 0, 0, 0.08051295, 0, 0, 0)
 mesh = SubResource("ArrayMesh_ntiyx")
-surface_material_override/0 = SubResource("StandardMaterial3D_ufcae")
+surface_material_override/0 = SubResource("StandardMaterial3D_2bok8")
 
 [node name="SHEET METAL" parent="." index="1" unique_id=2091670790]
 transform = Transform3D(0.0972331, 0, 0, 0, 0.09723312, 0, 0, 0, 0.0972331, -0.78293014, 0, -0.13053212)
+surface_material_override/0 = SubResource("StandardMaterial3D_p7cms")
 
 [node name="Cubo" parent="." index="2" unique_id=1851611257]
 transform = Transform3D(0.22721131, 0, 0, 0, 1.833198, 0, 0, 0, 0.019463366, 0, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_ebjvc")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=753746439]
 libraries/ = SubResource("AnimationLibrary_uvgn3")
@@ -376,11 +384,29 @@ text = "LOCKED! NEED KEY"
 font = ExtResource("6_p6y8l")
 outline_size = 0
 
-[node name="lockedosund" type="AudioStreamPlayer3D" parent="." index="10" unique_id=700965634]
+[node name="label3d2" type="Label3D" parent="." index="10" unique_id=883908401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97577655, 0.024183393)
+visible = false
+modulate = Color(0.52906674, 0.5290667, 0.5290667, 1)
+text = "......"
+font = ExtResource("6_p6y8l")
+font_size = 50
+outline_size = 0
+
+[node name="label3d3" type="Label3D" parent="." index="11" unique_id=1465251902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97577655, 0.024183393)
+visible = false
+modulate = Color(0.52906674, 0.5290667, 0.5290667, 1)
+text = "LOCKEDD"
+font = ExtResource("6_p6y8l")
+font_size = 50
+outline_size = 0
+
+[node name="lockedosund" type="AudioStreamPlayer3D" parent="." index="12" unique_id=700965634]
 stream = ExtResource("7_um4mh")
 
-[node name="scratch" type="MeshInstance3D" parent="." index="11" unique_id=424197362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.476218, -0.21930352, 0.020406425)
+[node name="scratch" type="MeshInstance3D" parent="." index="13" unique_id=424197362]
+transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, -0.4589271, -0.45829928, -0.01261124)
 visible = false
 mesh = SubResource("QuadMesh_um4mh")
 

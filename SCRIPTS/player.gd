@@ -125,3 +125,8 @@ func _on_trialteleport_body_entered(body: Node3D) -> void:
 		await get_tree().create_timer(2.0).timeout
 		set_physics_process(true)
 		global_position = Vector3(10,20,20)
+
+
+func _on_knockingsound_body_entered(body: Node3D) -> void:
+	if body.name == "player":
+		$"../doors/door3/knockingsound/knockingsound".play()
