@@ -72,8 +72,11 @@ material = SubResource("StandardMaterial3D_k41c6")
 visible = false
 
 [node name="Label3D" type="Label3D" parent="." index="3" unique_id=744312618]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.3663714, 0)
 visible = false
 text = "press e "
+font_size = 12
+outline_size = 0
 
 [node name="near" type="Area3D" parent="." index="4" unique_id=1308415450]
 

@@ -11,6 +11,9 @@ func _ready() -> void:
 	await get_tree().create_timer(10.0).timeout
 	if not answered and ring.stream !=null:
 		ring.play()
+		#await get_tree().create_timer(10.0).timeout
+		#if not answered and ring.stream !=null:
+			#ring.play()
 
 #func _input(event: InputEvent) -> void:
 	#if player_near and Input.is_key_pressed(KEY_E):
@@ -19,7 +22,6 @@ func _ready() -> void:
 		#label.visible = true
 
 
-#shfbcfs
 func _on_near_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		player_near = true

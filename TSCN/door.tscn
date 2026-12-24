@@ -480,6 +480,7 @@ stream = ExtResource("7_um4mh")
 
 [node name="scratch" type="MeshInstance3D" parent="." index="13" unique_id=424197362]
 transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, -0.4589271, -0.45829928, -0.01261124)
+visible = false
 mesh = SubResource("QuadMesh_um4mh")
 
 [connection signal="body_entered" from="nearzone" to="." method="_on_nearzone_body_entered"]
