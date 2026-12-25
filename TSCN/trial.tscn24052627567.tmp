@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cbmum1idxns0m"]
+
+[ext_resource type="Texture2D" uid="uid://bla33yj7omknm" path="res://icon.svg" id="1_ni143"]
+[ext_resource type="PackedScene" uid="uid://e68w34770o1h" path="res://TSCN/player.tscn" id="1_qfhrx"]
+[ext_resource type="PackedScene" uid="uid://chgvp2k6f4t0a" path="res://TSCN/door.tscn" id="3_v6tjt"]
+[ext_resource type="PackedScene" uid="uid://dnriq1f1447ql" path="res://TSCN/chair.tscn" id="4_wb4lc"]
+[ext_resource type="PackedScene" uid="uid://da70128scvnio" path="res://TSCN/elevatordoor.tscn" id="5_vot48"]
+[ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="5_wb4lc"]
+[ext_resource type="PackedScene" uid="uid://0wh6xe2riw0x" path="res://TSCN/lamp.tscn" id="7_6wiy0"]
+[ext_resource type="PackedScene" uid="uid://ca3ysfk0s2gd8" path="res://TSCN/oldbed.tscn" id="8_bm6fy"]
+[ext_resource type="PackedScene" uid="uid://ddudojxcvo6hr" path="res://TSCN/antique_telephone.tscn" id="9_64g1q"]
+[ext_resource type="PackedScene" uid="uid://ckfqttjx3t3wu" path="res://TSCN/table.tscn" id="9_uf8ni"]
+[ext_resource type="PackedScene" uid="uid://lsbcgcu8o0x5" path="res://TSCN/fuse.tscn" id="11_qb0ox"]
+
+[sub_resource type="Environment" id="Environment_wb4lc"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vot48"]
+albedo_texture = ExtResource("1_ni143")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfhrx"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_my7d7"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v6tjt"]
+size = Vector3(3.8476563, 3.671997, 1)
+
+[node name="trial" type="Node3D" unique_id=1648813218]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1200286742]
+environment = SubResource("Environment_wb4lc")
+
+[node name="chair" parent="." unique_id=968613545 instance=ExtResource("4_wb4lc")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 13.034178, 2.2978587, 0.0352211)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1091365055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.420893, 8.571954, -1.8996978)
+material_override = SubResource("StandardMaterial3D_vot48")
+use_collision = true
+size = Vector3(50, 15, 50)
+material = SubResource("StandardMaterial3D_qfhrx")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=434454413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8092041, -0.37051105, -2)
+operation = 2
+size = Vector3(33.38159, 13.25898, 45)
+material = SubResource("StandardMaterial3D_my7d7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=784215243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.653759, -2.3042603, -0.15951538)
+operation = 2
+size = Vector3(14.997192, 12.453247, 11.069641)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=801834544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5049329, -6.9385195, -22.36021)
+size = Vector3(1, 1, 4.9172363)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGBox3D" unique_id=1628031184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2006612, -6.538021, -22.36021)
+size = Vector3(1, 1.1806641, 4.9172363)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGBox3D" unique_id=1276197487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2796857, -6.274288, -22.36021)
+size = Vector3(1, 1.7081299, 4.9172363)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGBox3D" unique_id=951406525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4854765, -6.1424522, -22.36021)
+size = Vector3(1, 1.9718018, 4.9172363)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGBox3D" unique_id=1649136169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87109375, -7.4843025, -0.3088379)
+operation = 2
+size = Vector3(2.7421875, 1, 1.6176758)
+
+[node name="player" parent="." unique_id=2103771185 instance=ExtResource("1_qfhrx")]
+transform = Transform3D(-0.43998617, 0, -0.89800453, 0, 1, 0, 0.89800453, 0, -0.43998617, 0.20171356, 5.2227907, 6.6803727)
+speed = 5.0
+JUMP_VELOCITY = 4.0
+
+[node name="door" parent="." unique_id=189284657 instance=ExtResource("3_v6tjt")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 16.357254, 3.5100904, -4.0034504)
+
+[node name="trialteleport" type="Area3D" parent="." unique_id=350877665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26.27396)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="trialteleport" unique_id=1103415213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4238281, 1.3359985, 0)
+shape = SubResource("BoxShape3D_v6tjt")
+
+[node name="ElevatorDoors" parent="." unique_id=200291863 instance=ExtResource("5_vot48")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1927166, 3.2374387, 0)
+
+[node name="stairs" parent="." unique_id=377728222 instance=ExtResource("5_wb4lc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.132184, 6.100297, -13.461293)
+
+[node name="stairs2" parent="." unique_id=1450747932 instance=ExtResource("5_wb4lc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.0771, 0.53578186, -13.461293)
+
+[node name="stairs3" parent="." unique_id=1198218513 instance=ExtResource("5_wb4lc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.4, 33.516838, -4.3141165, -4.110837)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2068241905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -1)
+shadow_enabled = true
+
+[node name="lamp" parent="." unique_id=1430564039 instance=ExtResource("7_6wiy0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.854088, 2.18688, 0)
+
+[node name="oldbed" parent="." unique_id=716021345 instance=ExtResource("8_bm6fy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0629697, 0)
+
+[node name="table" parent="." unique_id=611106183 instance=ExtResource("9_uf8ni")]
+transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2.8153737, 0)
+
+[node name="Antique_Telephone" parent="table" unique_id=1811270596 instance=ExtResource("9_64g1q")]
+transform = Transform3D(7.5, 6.731603e-30, 5.6843365e-15, 0, 3, -3.552712e-15, -1.4210841e-14, 3.552712e-15, 3, 0.44949722, 0.08254123, -0.39648914)
+
+[node name="fuse" parent="." unique_id=886616501 groups=["interactable"] instance=ExtResource("11_qb0ox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49286157, 2.737029, -0.27842984)
+
+[connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]

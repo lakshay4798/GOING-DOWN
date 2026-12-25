@@ -63,12 +63,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
-	if ray.is_colliding() and ray.get_collider().is_in_group("interactable"):
+	var target = ray.get_collider() if ray.is_colliding() else null
+	
+	if is_instance_valid(target) and target.is_in_group("interactable"):
 		dot.visible = true
 	else:
 		dot.visible = false
-		pass
-
 
 
 func _input(_event: InputEvent) -> void:
@@ -80,8 +80,11 @@ func _input(_event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 	if _event is InputEventMouseButton and _event.button_index == MOUSE_BUTTON_LEFT and _event.pressed:
-		if ray.is_colliding() and ray.get_collider().is_in_group("interactable") :
-			var target = ray.get_collider()
+		var target = ray.get_collider() if ray.is_colliding() else null
+		if not is_instance_valid(target):
+			return
+			
+		if target.is_in_group("interactable"):
 			if target.has_method("interact"):
 				target.interact()
 			elif target.get_parent() and target.get_parent().has_method("interact"):

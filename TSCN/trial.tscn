@@ -119,7 +119,7 @@ transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2.8153737, 0)
 [node name="Antique_Telephone" parent="table" unique_id=1811270596 instance=ExtResource("9_64g1q")]
 transform = Transform3D(7.5, 6.731603e-30, 5.6843365e-15, 0, 3, -3.552712e-15, -1.4210841e-14, 3.552712e-15, 3, 0.44949722, 0.08254123, -0.39648914)
 
-[node name="fuse" parent="." unique_id=886616501 instance=ExtResource("11_qb0ox")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49286157, 2.737029, -0.27842984)
+[node name="fuse2" parent="." unique_id=886616501 instance=ExtResource("11_qb0ox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48487484, 2.7506099, 0)
 
 [connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]

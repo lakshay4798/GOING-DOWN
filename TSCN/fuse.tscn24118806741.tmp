@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://lsbcgcu8o0x5"]
+
+[ext_resource type="Script" uid="uid://cavtlm7sv4pr4" path="res://SCRIPTS/fuse.gd" id="1_l6b3q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ccdlk"]
+albedo_color = Color(0.84705883, 0.8156863, 0.72156864, 1)
+roughness = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l6b3q"]
+material = SubResource("StandardMaterial3D_ccdlk")
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.22
+radial_segments = 32
+rings = 68
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5db1"]
+albedo_color = Color(0.52156866, 0.52156866, 0.52156866, 1)
+metallic = 1.0
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r7uy4"]
+material = SubResource("StandardMaterial3D_j5db1")
+top_radius = 0.047
+bottom_radius = 0.047
+height = 0.025
+radial_segments = 32
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vh32n"]
+radius = 0.09
+height = 0.6
+
+[node name="fuse" type="Area3D" unique_id=886616501 groups=["interactable"]]
+script = ExtResource("1_l6b3q")
+
+[node name="body" type="MeshInstance3D" parent="." unique_id=74303880]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_l6b3q")
+
+[node name="leftcap" type="MeshInstance3D" parent="." unique_id=1023370185]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.118)
+mesh = SubResource("CylinderMesh_r7uy4")
+
+[node name="rightcap" type="MeshInstance3D" parent="." unique_id=518234871]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.118)
+mesh = SubResource("CylinderMesh_r7uy4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=875883058]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_vh32n")
