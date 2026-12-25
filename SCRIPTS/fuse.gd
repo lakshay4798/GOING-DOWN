@@ -1,5 +1,6 @@
 extends Area3D
 
+
 var collected := false
 
 

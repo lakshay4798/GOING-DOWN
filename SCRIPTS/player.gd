@@ -141,3 +141,6 @@ func add_fuse() -> void:
 	fuse_label.visible = true
 	fuse_label.text = "FUSES: %d/3" % fuse_collected
 	print("fuses collected" , fuse_collected)
+	var panel = get_tree().current_scene.find_child("fusepanel" , true , false)
+	if panel and panel.has_method("show_next_fuse"):
+		panel.show_next_fuse()

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cpldqqohgi03n" path="res://SCRIPTS/fusepanel.gd" id="1_i7a1u"]
 [ext_resource type="FontFile" uid="uid://cucvm3cl3vq3k" path="res://ASSETS/Square-Black.ttf" id="2_ami1p"]
 [ext_resource type="PackedScene" uid="uid://lsbcgcu8o0x5" path="res://TSCN/fuse.tscn" id="3_6tg0i"]
+[ext_resource type="AudioStream" uid="uid://bu0x34my0dxra" path="res://ASSETS/sound/freesound_community-breaker-switch-45684.mp3" id="4_6tg0i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i6pfv"]
 albedo_color = Color(0.16862746, 0.19607843, 0.21960784, 1)
@@ -16,6 +17,10 @@ size = Vector3(1.2, 1.1, 0.18)
 [sub_resource type="BoxMesh" id="BoxMesh_t6v4n"]
 material = SubResource("StandardMaterial3D_i6pfv")
 size = Vector3(1.2, 1.1, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6tg0i"]
+material = SubResource("StandardMaterial3D_i6pfv")
+size = Vector3(0.2, 1.1, 0.06)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7a1u"]
 albedo_color = Color(0.37413922, 0.37413928, 0.37413913, 1)
@@ -31,6 +36,69 @@ height = 0.06
 
 [sub_resource type="SphereMesh" id="SphereMesh_6tg0i"]
 
+[sub_resource type="Animation" id="Animation_t6v4n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("panelbdoy2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0.21288925)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("panelbdoy2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8h517"]
+resource_name = "electrical"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("panelbdoy2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0.21288925), Vector3(-0.52775097, 0, 0.63789344)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("panelbdoy2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.4835298, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s8nhv"]
+_data = {
+&"RESET": SubResource("Animation_t6v4n"),
+&"electrical": SubResource("Animation_8h517")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6tg0i"]
+
 [node name="fusepanel" type="Node3D" unique_id=1406311527]
 script = ExtResource("1_i7a1u")
 
@@ -38,8 +106,24 @@ script = ExtResource("1_i7a1u")
 mesh = SubResource("BoxMesh_82v4d")
 
 [node name="panelbdoy2" type="MeshInstance3D" parent="." unique_id=1598160983]
-transform = Transform3D(-0.19334403, 0, 0.981131, 0, 1, 0, -0.981131, 0, -0.19334403, -0.4949776, 0, 0.49893996)
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0.21288925)
 mesh = SubResource("BoxMesh_t6v4n")
+
+[node name="panelbdoy3" type="MeshInstance3D" parent="." unique_id=717024457]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -0.5708544, 0, 0.15606184)
+mesh = SubResource("BoxMesh_6tg0i")
+
+[node name="panelbdoy5" type="MeshInstance3D" parent="." unique_id=2003605544]
+transform = Transform3D(-4.3711385e-08, 1, -4.3711385e-08, 0, -4.371139e-08, -0.99999994, -0.99999994, -4.371139e-08, 1.9106853e-15, 0.004335232, -0.51380247, 0.15606181)
+mesh = SubResource("BoxMesh_6tg0i")
+
+[node name="panelbdoy6" type="MeshInstance3D" parent="." unique_id=1255549064]
+transform = Transform3D(-4.3711385e-08, 1, -4.3711385e-08, 0, -4.371139e-08, -0.99999994, -0.99999994, -4.371139e-08, 1.9106853e-15, 0.0043352772, 0.5189181, 0.15606181)
+mesh = SubResource("BoxMesh_6tg0i")
+
+[node name="panelbdoy4" type="MeshInstance3D" parent="." unique_id=1477235679]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 0.5689585, 0, 0.1560618)
+mesh = SubResource("BoxMesh_6tg0i")
 
 [node name="frontplate" type="MeshInstance3D" parent="." unique_id=1545762295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.11)
@@ -75,10 +159,36 @@ outline_size = 0
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.321, 0, 0.148)
 visible = false
 
+[node name="CollisionShape3D" parent="fuse" index="3" unique_id=875883058]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -171.01598, -2.8386754e-10, 0.0064941347)
+
 [node name="fuse2" parent="." unique_id=1720191055 instance=ExtResource("3_6tg0i")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0034291744, 8.515801e-09, 0.16155347)
 visible = false
 
+[node name="CollisionShape3D" parent="fuse2" index="3" unique_id=875883058]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -194.64737, -2.8386754e-10, 0.0064941347)
+
 [node name="fuse3" parent="." unique_id=1914694439 instance=ExtResource("3_6tg0i")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.32201427, 8.515801e-09, 0.16155347)
 visible = false
+
+[node name="CollisionShape3D" parent="fuse3" index="3" unique_id=875883058]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -178.68938, -2.8386754e-10, 0.0064941347)
+
+[node name="fuse_sound" type="AudioStreamPlayer3D" parent="." unique_id=1312425540]
+stream = ExtResource("4_6tg0i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1089306643]
+libraries/ = SubResource("AnimationLibrary_s8nhv")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=449798831]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1464867513]
+shape = SubResource("BoxShape3D_6tg0i")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+
+[editable path="fuse"]
+[editable path="fuse2"]
+[editable path="fuse3"]
