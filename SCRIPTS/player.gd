@@ -10,11 +10,11 @@ extends CharacterBody3D
 @export var normal_angle_camera : float = 0 
 @export var speed = 0.0
 @export var JUMP_VELOCITY = 0.0
-
+@onready var fuse_label = $CanvasLayer/fuse_label
 
 var has_key: bool = false
 var mouse = 0.003
-
+var fuse_collected : int = 0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -42,6 +42,8 @@ func _ready() -> void:
 	var labeltween := create_tween()
 	labeltween.tween_property(Labelr, "modulate:a" , 1.0 , 1.5)
 	labeltween.tween_property(Labelr , "modulate:a" , 0.0 , 3.0)
+	
+	fuse_label.visible = false
 	
 	#for camera top start skow motionsss
 	#rotation_degrees.x = start_angle_camera
@@ -130,3 +132,9 @@ func _on_trialteleport_body_entered(body: Node3D) -> void:
 func _on_knockingsound_body_entered(body: Node3D) -> void:
 	if body.name == "player":
 		$"../doors/door3/knockingsound/knockingsound".play()
+
+func add_fuse() -> void:
+	fuse_collected += 1
+	fuse_label.visible = true
+	fuse_label.text = "FUSES: %d/3" % fuse_collected
+	print("fuses collected" , fuse_collected)

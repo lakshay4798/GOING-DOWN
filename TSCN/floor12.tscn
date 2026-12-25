@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://c3joywfi07ubm" path="res://ASSETS/wall3.jpg" id="17_ossn6"]
 [ext_resource type="Script" uid="uid://dlg348r4ywio5" path="res://SCRIPTS/floor12loop.gd" id="17_wxo0f"]
 [ext_resource type="Texture2D" uid="uid://cptc81u3pnuv4" path="res://ASSETS/papertext.jpg" id="18_o1q55"]
+[ext_resource type="PackedScene" uid="uid://cfu3vukchqaie" path="res://TSCN/floor11.tscn" id="19_uhb8j"]
 [ext_resource type="PackedScene" uid="uid://da70128scvnio" path="res://TSCN/elevatordoor.tscn" id="19_vqnrl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hm81p"]
@@ -660,7 +661,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.1
 
 [node name="exit" parent="doors/door4/stairs" unique_id=1611989828 instance=ExtResource("16_eyvyo")]
 transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 3.5193634, 0.6947632, 2.99889)
-packedscene = ExtResource("8_sbt65")
+packedscene = ExtResource("19_uhb8j")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="doors/door4" unique_id=904902422]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.7109258, -2.46465, 12.991132)

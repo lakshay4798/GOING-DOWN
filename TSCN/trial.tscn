@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ca3ysfk0s2gd8" path="res://TSCN/oldbed.tscn" id="8_bm6fy"]
 [ext_resource type="PackedScene" uid="uid://ddudojxcvo6hr" path="res://TSCN/antique_telephone.tscn" id="9_64g1q"]
 [ext_resource type="PackedScene" uid="uid://ckfqttjx3t3wu" path="res://TSCN/table.tscn" id="9_uf8ni"]
+[ext_resource type="PackedScene" uid="uid://lsbcgcu8o0x5" path="res://TSCN/fuse.tscn" id="11_qb0ox"]
 
 [sub_resource type="Environment" id="Environment_wb4lc"]
 background_mode = 1
@@ -117,5 +118,8 @@ transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2.8153737, 0)
 
 [node name="Antique_Telephone" parent="table" unique_id=1811270596 instance=ExtResource("9_64g1q")]
 transform = Transform3D(7.5, 6.731603e-30, 5.6843365e-15, 0, 3, -3.552712e-15, -1.4210841e-14, 3.552712e-15, 3, 0.44949722, 0.08254123, -0.39648914)
+
+[node name="fuse" parent="." unique_id=886616501 instance=ExtResource("11_qb0ox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49286157, 2.737029, -0.27842984)
 
 [connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]
