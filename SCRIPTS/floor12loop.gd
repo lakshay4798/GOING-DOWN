@@ -9,6 +9,9 @@ extends Area3D
 @export var door3_area: Area3D
 @export var door3_music1: AudioStreamPlayer3D
 @export var door3_music2: AudioStreamPlayer3D
+@export var hourhand : MeshInstance3D
+@export var minnutehand : MeshInstance3D
+
 
 var loop_count: int = 1
 @warning_ignore("shadowed_variable_base_class")
@@ -16,6 +19,13 @@ var is_processing :bool = false
 
 func _ready() -> void:
 	print("loop 1 started")
+	if door3_area == null:
+		push_error("door 3 area is not assigned!")
+		return
+	if not door3_area.body_entered.is_connected(_on_knockingsound_body_entered):
+		door3_area.body_entered.connect(_on_knockingsound_body_entered)
+	print("door 3 signal connected")
+	
 
 func _on_body_entered(body: Node3D) -> void:
 	#if body is CharacterBody3D:
@@ -28,17 +38,18 @@ func _on_body_entered(body: Node3D) -> void:
 	if loop_count < 3:
 		loop_count += 1
 	print("current loop: " , loop_count)
-	#update_door3_music()
+
 	if loop_count == 3:
 		door4.set("allow_e" , true)
 		print("door 4 unlocked")
 		
-		#room 1202
 	if loop_count == 2:
 		chair.global_position = chair_loop2_position
+		hourhand.rotation_degrees = Vector3(0,0,200)
+		#minnutehand.rotation_degrees = Vector3(0,0,0)
 	if loop_count ==3:
 		chair.global_position = chair_loop3_position
-		
+		hourhand.rotation_degrees = Vector3(0,0,20)
 	#if loop_count == 2:
 		#bedroom_light.light_energy = 0.2
 		#print("Bedroom light dimmed")
@@ -54,21 +65,9 @@ func _on_body_entered(body: Node3D) -> void:
 	await  get_tree().create_timer(1.0).timeout
 	is_processing = false
 
-#func update_door3_music() -> void:
-	#door3_music1.stop()
-	#door3_music2.stop()
-	#
-	#match loop_count:
-		#1:
-			#door3_music1.play()
-		#2:
-			#door3_music2.play()
-		#3:
-			#pass
-
 func _on_knockingsound_body_entered(body:Node3D) -> void:
 	print("DOOR 3 AREA ENTERED")
-	if not body.is_in_group("player"):
+	if not body is CharacterBody3D:
 		print("Player group not detected")
 		return
 	
@@ -84,4 +83,3 @@ func _on_knockingsound_body_entered(body:Node3D) -> void:
 			print("music 2")
 		3:
 			pass
-	

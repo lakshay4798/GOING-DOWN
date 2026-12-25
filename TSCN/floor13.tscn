@@ -113,6 +113,12 @@ ao_enabled = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2r1y6"]
 albedo_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtp5a"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xdsh"]
+albedo_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4ggo"]
 albedo_texture = ExtResource("14_mhp4c")
 
@@ -399,6 +405,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.142838, 2.2694979, -1.7085
 
 [node name="BODY" parent="door2" index="0" unique_id=1289683229]
 surface_material_override/0 = null
+
+[node name="SHEET METAL" parent="door2" index="1" unique_id=2091670790]
+surface_material_override/0 = SubResource("StandardMaterial3D_dtp5a")
+
+[node name="Cubo" parent="door2" index="2" unique_id=1851611257]
+surface_material_override/0 = SubResource("StandardMaterial3D_3xdsh")
 
 [node name="1302" type="Node3D" parent="door2" unique_id=657362915]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3, -2.269, 13.65)
