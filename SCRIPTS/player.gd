@@ -12,6 +12,7 @@ extends CharacterBody3D
 @export var JUMP_VELOCITY = 0.0
 @onready var fuse_label = $CanvasLayer/fuse_label
 
+var fuses_held: int = 0
 var has_key: bool = false
 var mouse = 0.003
 var fuse_collected : int = 0
@@ -92,7 +93,6 @@ func _input(_event: InputEvent) -> void:
 					target.get_parent().interact(target)
 				else:
 					target.get_parent().interact()
-					
 
 
 func _physics_process(delta: float) -> void:

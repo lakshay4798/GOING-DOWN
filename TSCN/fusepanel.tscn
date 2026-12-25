@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://8us77756i8kf"]
+
+[ext_resource type="Script" uid="uid://cpldqqohgi03n" path="res://SCRIPTS/fusepanel.gd" id="1_i7a1u"]
+[ext_resource type="FontFile" uid="uid://cucvm3cl3vq3k" path="res://ASSETS/Square-Black.ttf" id="2_ami1p"]
+[ext_resource type="PackedScene" uid="uid://lsbcgcu8o0x5" path="res://TSCN/fuse.tscn" id="3_6tg0i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i6pfv"]
+albedo_color = Color(0.16862746, 0.19607843, 0.21960784, 1)
+metallic = 0.75
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_82v4d"]
+material = SubResource("StandardMaterial3D_i6pfv")
+size = Vector3(1.2, 1.1, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t6v4n"]
+material = SubResource("StandardMaterial3D_i6pfv")
+size = Vector3(1.2, 1.1, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7a1u"]
+albedo_color = Color(0.37413922, 0.37413928, 0.37413913, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i6pfv"]
+material = SubResource("StandardMaterial3D_i7a1u")
+size = Vector3(1.1, 1, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ami1p"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.06
+
+[sub_resource type="SphereMesh" id="SphereMesh_6tg0i"]
+
+[node name="fusepanel" type="Node3D" unique_id=1406311527]
+script = ExtResource("1_i7a1u")
+
+[node name="panelbdoy" type="MeshInstance3D" parent="." unique_id=1118728373]
+mesh = SubResource("BoxMesh_82v4d")
+
+[node name="panelbdoy2" type="MeshInstance3D" parent="." unique_id=1598160983]
+transform = Transform3D(-0.19334403, 0, 0.981131, 0, 1, 0, -0.981131, 0, -0.19334403, -0.4949776, 0, 0.49893996)
+mesh = SubResource("BoxMesh_t6v4n")
+
+[node name="frontplate" type="MeshInstance3D" parent="." unique_id=1545762295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.11)
+mesh = SubResource("BoxMesh_i6pfv")
+
+[node name="holder" type="MeshInstance3D" parent="." unique_id=1879661206]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.32, 0, 0.15)
+mesh = SubResource("CylinderMesh_ami1p")
+
+[node name="holder2" type="MeshInstance3D" parent="." unique_id=268231615]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.15)
+mesh = SubResource("CylinderMesh_ami1p")
+
+[node name="holder3" type="MeshInstance3D" parent="." unique_id=598313857]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.32, 0, 0.15)
+mesh = SubResource("CylinderMesh_ami1p")
+
+[node name="powerlight" type="MeshInstance3D" parent="." unique_id=1200395343]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, -0.36, 0.16)
+visible = false
+mesh = SubResource("SphereMesh_6tg0i")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=394495031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3627373, 0.12624949)
+pixel_size = 0.0015
+text = "YOU NEED TO
+FIND 3 FUSE
+INSIDE FLOOR"
+font = ExtResource("2_ami1p")
+outline_size = 0
+
+[node name="fuse" parent="." unique_id=886616501 instance=ExtResource("3_6tg0i")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.321, 0, 0.148)
+visible = false
+
+[node name="fuse2" parent="." unique_id=1720191055 instance=ExtResource("3_6tg0i")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0034291744, 8.515801e-09, 0.16155347)
+visible = false
+
+[node name="fuse3" parent="." unique_id=1914694439 instance=ExtResource("3_6tg0i")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.32201427, 8.515801e-09, 0.16155347)
+visible = false

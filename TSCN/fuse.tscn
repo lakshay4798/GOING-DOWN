@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://lsbcgcu8o0x5"]
 
 [ext_resource type="Script" uid="uid://cavtlm7sv4pr4" path="res://SCRIPTS/fuse.gd" id="1_l6b3q"]
+[ext_resource type="Texture2D" uid="uid://cptc81u3pnuv4" path="res://ASSETS/papertext.jpg" id="2_j5db1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ccdlk"]
 albedo_color = Color(0.84705883, 0.8156863, 0.72156864, 1)
+albedo_texture = ExtResource("2_j5db1")
 roughness = 0.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_l6b3q"]
@@ -28,7 +30,7 @@ radial_segments = 32
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vh32n"]
 radius = 0.09
-height = 0.6
+height = 0.35283202
 
 [node name="fuse" type="Area3D" unique_id=886616501 groups=["interactable"]]
 script = ExtResource("1_l6b3q")
@@ -46,5 +48,5 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 mesh = SubResource("CylinderMesh_r7uy4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=875883058]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -2.8386754e-10, 0.0064941347)
 shape = SubResource("CapsuleShape3D_vh32n")

@@ -2,6 +2,7 @@ extends Area3D
 
 var collected := false
 
+
 func interact() -> void:
 	print("FUSE INTERACT CALLED")
 	if collected:
