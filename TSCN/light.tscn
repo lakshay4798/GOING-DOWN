@@ -34,3 +34,55 @@ material = SubResource("StandardMaterial3D_84ie5")
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1347159141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009605885, 1.005637, 0.019604184)
 size = Vector3(3.6781845, 0.12109375, 0.095336914)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=1790269542]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.0152789, 13.851654)
+radius = 0.10644531
+height = 3.6210938
+sides = 55
+material = SubResource("StandardMaterial3D_ji12q")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCylinder3D2" unique_id=619729398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31974077, -1.3976312e-08, 0)
+radius = 0.10644531
+height = 3.6210938
+sides = 55
+material = SubResource("StandardMaterial3D_ji12q")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCylinder3D2/CSGCylinder3D3" unique_id=355069356]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.206, 0.4, 0.511)
+visible = false
+light_color = Color(0.65882355, 0.11764706, 0.11764706, 1)
+light_energy = 4.601
+omni_range = 7.847
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCylinder3D2" unique_id=1738009271]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.206, 0.4, 0.511)
+visible = false
+light_color = Color(0.65882355, 0.11764706, 0.11764706, 1)
+light_energy = 4.601
+omni_range = 7.847
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCylinder3D2" unique_id=2146753586]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.33997846, 1.5516605e-08, -0.09000015)
+size = Vector3(4, 1.001957, 0.024)
+material = SubResource("StandardMaterial3D_84ie5")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCylinder3D2" unique_id=975361710]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.015, 0, -0.09)
+size = Vector3(4, 0.292, 0.024)
+material = SubResource("StandardMaterial3D_84ie5")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGCylinder3D2" unique_id=1576462990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64467645, -2.8179706e-08, 0)
+radius = 0.10644531
+height = 3.6210938
+sides = 55
+material = SubResource("StandardMaterial3D_ji12q")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCylinder3D2/CSGCylinder3D4" unique_id=282972181]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.206, 0.4, 0.511)
+visible = false
+light_color = Color(0.65882355, 0.11764706, 0.11764706, 1)
+light_energy = 4.601
+omni_range = 7.847

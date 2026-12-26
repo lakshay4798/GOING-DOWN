@@ -12,7 +12,6 @@ extends Area3D
 @export var hourhand : MeshInstance3D
 @export var minnutehand : MeshInstance3D
 
-
 var loop_count: int = 1
 @warning_ignore("shadowed_variable_base_class")
 var is_processing :bool = false
@@ -52,11 +51,10 @@ func _on_body_entered(body: Node3D) -> void:
 		hourhand.rotation_degrees = Vector3(0,0,20)
 	#if loop_count == 2:
 		#bedroom_light.light_energy = 0.2
-		#print("Bedroom light dimmed")
+		#print("bedroomm light dimmed")
 	#if loop_count == 3:
-		#bedroom_light.light_energy = 0.0
-		#print("Bedroom light switched off")
-		
+		#bedroom_light.light_eneregy = 0.0
+		#print("bedroom light off")
 	
 	var player = body as CharacterBody3D
 	player.global_position = start_position
