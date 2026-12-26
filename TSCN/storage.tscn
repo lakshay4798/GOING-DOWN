@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://c3t3wrugsf4nc"]
 
+[ext_resource type="Texture2D" uid="uid://vhjg3icl008o" path="res://ASSETS/floor3.jpg" id="1_ti8ci"]
 [ext_resource type="Texture2D" uid="uid://cptc81u3pnuv4" path="res://ASSETS/papertext.jpg" id="1_w0uuv"]
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_f1fc2"]
-albedo_color = Color(0.27058825, 0.27058825, 0.25490198, 1)
+albedo_texture = ExtResource("1_ti8ci")
+uv1_scale = Vector3(0.1, 1, 0)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ti8ci"]
 albedo_color = Color(0.75686276, 0.6392157, 0.48235294, 1)
@@ -86,6 +88,11 @@ size = Vector3(0.74694824, 0.4616089, 0.79956055)
 [node name="CSGBox3D18" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=2071964122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7316679, 2.3709605, -0.0009987354)
 size = Vector3(0.74694824, 0.4616089, 0.79956055)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D2/CSGBox3D18" unique_id=1833455590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011230469, 0.061299324, 0.10422242)
+operation = 2
+size = Vector3(0.62109375, 0.19396973, 0.75683594)
 
 [node name="CSGBox3D19" type="CSGBox3D" parent="CSGCombiner3D2" unique_id=615091963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5254353, 0.2118702, -0.0009987354)
