@@ -19,7 +19,6 @@ size = Vector3(6, 0.2, 4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ft7cc"]
 albedo_color = Color(0.33333334, 0.35686275, 0.3372549, 1)
-metallic = 0.3
 
 [sub_resource type="BoxMesh" id="BoxMesh_ntbyv"]
 material = SubResource("StandardMaterial3D_ft7cc")
@@ -44,7 +43,7 @@ material = SubResource("StandardMaterial3D_owfi0")
 size = Vector3(0.2, 3.2, 4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ntbyv"]
-albedo_color = Color(0.14622876, 0.14622876, 0.14622873, 1)
+albedo_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_x4o8w"]
 material = SubResource("StandardMaterial3D_ntbyv")
@@ -58,16 +57,17 @@ material = SubResource("StandardMaterial3D_jstay")
 size = Vector3(0.12, 1.6, 0.8)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6oibx"]
-albedo_color = Color(0.3470683, 0.3470683, 0.3470683, 1)
+albedo_color = Color(0.30544624, 0.3054462, 0.3054462, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_tsb14"]
 material = SubResource("StandardMaterial3D_6oibx")
 top_radius = 0.055
 bottom_radius = 0.055
+height = 0.3
 rings = 100
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_65wie"]
-albedo_color = Color(0.20942885, 0.20942888, 0.20942888, 1)
+albedo_color = Color(0.22382358, 0.22382358, 0.22382355, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_86ci0"]
 material = SubResource("StandardMaterial3D_65wie")
@@ -98,7 +98,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 1.6, 0)
 mesh = SubResource("BoxMesh_co3rm")
 
 [node name="floordisplay" type="MeshInstance3D" parent="." unique_id=894851563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.78, 2.6766064, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7296615, 2.6766064, 0.5)
 mesh = SubResource("BoxMesh_x4o8w")
 
 [node name="Label3D" type="Label3D" parent="floordisplay" unique_id=1912695699]
@@ -118,131 +118,131 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.78, 1.6, 0.5)
 mesh = SubResource("BoxMesh_7ltd4")
 
 [node name="13" type="MeshInstance3D" parent="controlpanel" unique_id=1048073380]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.8937211, 0.57000005, -0.19999999)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.045322895, 0.57, -0.19999999)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/13" unique_id=1573723060]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.00036, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057168007, 0.1519618, 0.0040694475)
 text = "13"
 font_size = 15
 outline_size = 0
 
 [node name="12" type="MeshInstance3D" parent="controlpanel" unique_id=1498576027]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.8937211, 0.3969711, -0.19999999)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.044536352, 0.39697108, -0.19999999)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/12" unique_id=2068319625]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0023868, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057166815, 0.15320206, 0.0040694475)
 text = "12"
 font_size = 15
 outline_size = 0
 
 [node name="11" type="MeshInstance3D" parent="controlpanel" unique_id=279057610]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.8937211, 0.2231394, -0.19999999)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.044386864, 0.22313938, -0.19999999)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/11" unique_id=627204621]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0014601, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057165623, 0.15212584, 0.0040694475)
 text = "11"
 font_size = 15
 outline_size = 0
 
 [node name="10" type="MeshInstance3D" parent="controlpanel" unique_id=1054832640]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.8937211, 0.01741016, -0.19999999)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.043709278, 0.017410122, -0.19999999)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/10" unique_id=1707654012]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0017011, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057165623, 0.15168929, 0.0040694475)
 text = "10"
 font_size = 15
 outline_size = 0
 
 [node name="9" type="MeshInstance3D" parent="controlpanel" unique_id=2129747486]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.89372116, -0.1997863, -0.19999999)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.04507047, -0.19978634, -0.19999999)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/9" unique_id=1262938178]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0020239, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057165623, 0.15337324, 0.0040694475)
 text = "9"
 font_size = 15
 outline_size = 0
 
 [node name="8" type="MeshInstance3D" parent="controlpanel" unique_id=713209872]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.894, -0.43, -0.2)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.04231757, -0.43000004, -0.2)
 mesh = SubResource("CylinderMesh_tsb14")
 
-[node name="Label3D" type="Label3D" parent="controlpanel/8" unique_id=951755388]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0022476, 0.0040694415)
+[node name="Label3D2" type="Label3D" parent="controlpanel/8" unique_id=951755388]
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057166815, 0.15056515, 0.0040694475)
 text = "8"
 font_size = 15
 outline_size = 0
 
 [node name="7" type="MeshInstance3D" parent="controlpanel" unique_id=402638055]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.8937211, 0.57000005, 0.18130118)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.045712948, 0.57, 0.18130118)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/7" unique_id=110029739]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.000922, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057168007, 0.15291381, 0.0040694475)
 text = "7"
 font_size = 15
 outline_size = 0
 
 [node name="6" type="MeshInstance3D" parent="controlpanel" unique_id=1090226860]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.8937211, 0.39675677, 0.18130118)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.052479982, 0.39675674, 0.18130118)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/6" unique_id=930020791]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0008118, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057166815, 0.1595707, 0.0040694475)
 text = "6"
 font_size = 15
 outline_size = 0
 
 [node name="5" type="MeshInstance3D" parent="controlpanel" unique_id=1852586840]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.8937211, 0.19964707, 0.18130118)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.047727585, 0.19964704, 0.18130118)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/5" unique_id=790132720]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0003719, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057165623, 0.15437841, 0.0040694475)
 text = "5"
 font_size = 15
 outline_size = 0
 
 [node name="4" type="MeshInstance3D" parent="controlpanel" unique_id=1275411528]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.8937211, -0.004022956, 0.18130118)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.04591632, -0.004022993, 0.18130118)
 mesh = SubResource("CylinderMesh_tsb14")
 
-[node name="Label3D" type="Label3D" parent="controlpanel/4" unique_id=1028929625]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0004954, 0.0040694415)
+[node name="Label3D2" type="Label3D" parent="controlpanel/4" unique_id=1028929625]
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057165623, 0.15269065, 0.0040694475)
 text = "4"
 font_size = 15
 outline_size = 0
 
 [node name="3" type="MeshInstance3D" parent="controlpanel" unique_id=208971600]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.89372116, -0.22596252, 0.18130118)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.044125378, -0.22596255, 0.18130118)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/3" unique_id=1699916392]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0006802, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057165623, 0.15108442, 0.0040694475)
 text = "3"
 font_size = 15
 outline_size = 0
 
 [node name="2" type="MeshInstance3D" parent="controlpanel" unique_id=1576602243]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.894, -0.43, 0.181)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.04582876, -0.43000004, 0.181)
 mesh = SubResource("CylinderMesh_tsb14")
 
-[node name="Label3D" type="Label3D" parent="controlpanel/2" unique_id=825291294]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0011477, 0.0040694415)
+[node name="Label3D2" type="Label3D" parent="controlpanel/2" unique_id=825291294]
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.0057166815, 0.15297651, 0.0040694475)
 text = "2"
 font_size = 15
 outline_size = 0
 
 [node name="1" type="MeshInstance3D" parent="controlpanel" unique_id=1841372247]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.894, -0.64297026, 0.181)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.045945585, -0.6429703, 0.181)
 mesh = SubResource("CylinderMesh_tsb14")
 
 [node name="Label3D" type="Label3D" parent="controlpanel/1" unique_id=2097152690]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716564, 1.0017169, 0.0040694415)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.005716622, 0.15366244, 0.0040694475)
 text = "1"
 font_size = 15
 outline_size = 0
