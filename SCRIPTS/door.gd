@@ -5,6 +5,7 @@ extends Node3D
 @onready var open = $open
 @onready var close = $close
 @export var allow_e : bool = true
+@export var requires_fuses: bool = false
 @export var door_color : Color = Color.BLACK
 @export var sheet_color : Color = Color.BLACK
 @export var cubo_color : Color = Color.BLACK
@@ -34,6 +35,14 @@ func _input(_event: InputEvent) -> void:
 		var player = get_tree().current_scene.find_child("player" , true , false)
 		if player == null:
 			return
+		
+		if requires_fuses:
+			if player.fuse_collected >= 3:
+				allow_e = true
+			else:
+				show_locked_message()
+				lockedsound.play()
+				return
 		
 		if allow_e or player.has_key:
 			if player.has_key and not allow_e:

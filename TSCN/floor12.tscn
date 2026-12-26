@@ -98,9 +98,12 @@ albedo_color = Color(0.7137255, 0.64705884, 0.5529412, 1)
 albedo_color = Color(0.6, 0.5294118, 0.4392157, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uhb8j"]
-albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
+albedo_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2r3bw"]
+albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jmwi7"]
 albedo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6p24"]
@@ -119,19 +122,25 @@ albedo_color = Color(0.88453114, 0.88453114, 0.88453114, 1)
 albedo_texture = ExtResource("2_gu7ro")
 uv1_scale = Vector3(2, 4, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jmwi7"]
-albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iuiwc"]
-albedo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_d6oms"]
-size = Vector3(2.133545, 3.6384277, 1.545044)
+albedo_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06ode"]
 albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16kmg"]
+albedo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6oms"]
+size = Vector3(2.133545, 3.6384277, 1.545044)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cmf0m"]
+albedo_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aafqs"]
+albedo_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ueu3"]
 albedo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1vth"]
@@ -486,18 +495,22 @@ material = SubResource("StandardMaterial3D_nxvre")
 [node name="door" parent="doors" unique_id=1906557473 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.29, 2.116, -1.7717335)
 allow_e = false
+requires_fuses = false
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="BODY" parent="doors/door" index="0" unique_id=1289683229]
-surface_material_override/0 = null
-
-[node name="SHEET METAL" parent="doors/door" index="1" unique_id=2091670790]
 surface_material_override/0 = SubResource("StandardMaterial3D_uhb8j")
 
-[node name="Cubo" parent="doors/door" index="2" unique_id=1851611257]
+[node name="SHEET METAL" parent="doors/door" index="1" unique_id=2091670790]
 surface_material_override/0 = SubResource("StandardMaterial3D_2r3bw")
+
+[node name="Cubo" parent="doors/door" index="2" unique_id=1851611257]
+surface_material_override/0 = SubResource("StandardMaterial3D_jmwi7")
+
+[node name="Label3D" parent="doors/door" index="9" unique_id=646459161]
+visible = false
 
 [node name="1201" type="Node3D" parent="doors/door" unique_id=1501976977]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3, -2.15, 13.645)
@@ -516,6 +529,7 @@ outline_size = 0
 
 [node name="door2" parent="doors" unique_id=189284657 instance=ExtResource("7_76lad")]
 transform = Transform3D(0.8614431, 0, 0.50785416, 0, 1, 0, -0.50785416, 0, 0.8614431, 17.08929, 2.116, 14.4534025)
+requires_fuses = false
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
@@ -578,18 +592,22 @@ transform = Transform3D(0.19912852, 0, 0.9799734, 0, 1, 0, -0.9799734, 0, 0.1991
 [node name="door3" parent="doors" unique_id=897534800 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 2.116, -1.772)
 allow_e = false
+requires_fuses = false
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="BODY" parent="doors/door3" index="0" unique_id=1289683229]
-surface_material_override/0 = null
+surface_material_override/0 = SubResource("StandardMaterial3D_iuiwc")
 
 [node name="SHEET METAL" parent="doors/door3" index="1" unique_id=2091670790]
-surface_material_override/0 = SubResource("StandardMaterial3D_jmwi7")
+surface_material_override/0 = SubResource("StandardMaterial3D_06ode")
 
 [node name="Cubo" parent="doors/door3" index="2" unique_id=1851611257]
-surface_material_override/0 = SubResource("StandardMaterial3D_iuiwc")
+surface_material_override/0 = SubResource("StandardMaterial3D_16kmg")
+
+[node name="Label3D" parent="doors/door3" index="9" unique_id=646459161]
+visible = false
 
 [node name="label3d2" parent="doors/door3" index="10" unique_id=883908401]
 visible = true
@@ -625,18 +643,22 @@ stream = ExtResource("15_eyvyo")
 [node name="door4" parent="doors" unique_id=1289439199 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 2.116, 13.63)
 allow_e = false
+requires_fuses = false
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
 
 [node name="BODY" parent="doors/door4" index="0" unique_id=1289683229]
-surface_material_override/0 = null
+surface_material_override/0 = SubResource("StandardMaterial3D_cmf0m")
 
 [node name="SHEET METAL" parent="doors/door4" index="1" unique_id=2091670790]
-surface_material_override/0 = SubResource("StandardMaterial3D_06ode")
+surface_material_override/0 = SubResource("StandardMaterial3D_aafqs")
 
 [node name="Cubo" parent="doors/door4" index="2" unique_id=1851611257]
-surface_material_override/0 = SubResource("StandardMaterial3D_16kmg")
+surface_material_override/0 = SubResource("StandardMaterial3D_6ueu3")
+
+[node name="Label3D" parent="doors/door4" index="9" unique_id=646459161]
+visible = false
 
 [node name="scratch" parent="doors/door4" index="13" unique_id=424197362]
 visible = true
@@ -663,12 +685,12 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.1
 transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 3.5193634, 0.6947632, 2.99889)
 packedscene = ExtResource("19_uhb8j")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="doors/door4" unique_id=904902422]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.7109258, -2.46465, 12.991132)
+[node name="CSGBox3D" type="CSGBox3D" parent="doors/door4/stairs" unique_id=904902422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8107605, 5.42735, 1.5309258)
 use_collision = true
 size = Vector3(22.294067, 11.769531, 13.904694)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="doors/door4/CSGBox3D" unique_id=10197694]
+[node name="CSGBox3D" type="CSGBox3D" parent="doors/door4/stairs/CSGBox3D" unique_id=10197694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3798523, -0.35681152, -1.5799828)
 operation = 2
 size = Vector3(19.3861, 9.7248535, 6)
@@ -676,6 +698,7 @@ material = SubResource("StandardMaterial3D_c1vth")
 
 [node name="door5" parent="doors" unique_id=186267038 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.71, 2.116, -1.772)
+requires_fuses = false
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)
@@ -779,6 +802,7 @@ transform = Transform3D(-2.6226834e-08, 0, 0.6, 0, 0.6, 0, -0.6, 0, -2.6226834e-
 
 [node name="door6" parent="doors" unique_id=603691683 instance=ExtResource("7_76lad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.71, 2.116, 13.63)
+requires_fuses = false
 door_color = Color(0.28627452, 0.16078432, 0.13725491, 1)
 sheet_color = Color(0.4745098, 0.3882353, 0.2784314, 1)
 cubo_color = Color(0.14509805, 0.105882354, 0.09803922, 1)

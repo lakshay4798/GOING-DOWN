@@ -406,6 +406,7 @@ size = Vector2(0.25, 0.35)
 
 [node name="door" unique_id=189284657 instance=ExtResource("1_kg27j")]
 script = ExtResource("2_ufcae")
+requires_fuses = null
 
 [node name="BODY" parent="." index="0" unique_id=1289683229]
 transform = Transform3D(1.0608703, 0, 0, 0, 2.0191157, 0, 0, 0, 0.08051295, 0, 0, 0)
@@ -451,9 +452,8 @@ pitch_scale = 0.4
 
 [node name="Label3D" type="Label3D" parent="." index="9" unique_id=646459161]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.97577655, -0.022159636)
-visible = false
 modulate = Color(0.52906674, 0.5290667, 0.5290667, 1)
-text = "LOCKED! NEED KEY"
+text = "LOCKED!"
 font = ExtResource("6_p6y8l")
 outline_size = 0
 
