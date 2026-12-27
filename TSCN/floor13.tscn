@@ -355,6 +355,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.01591, 1.7284338, 29.30202
 
 [node name="door" parent="." unique_id=189284657 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 37.61823, 2.2694979, 13.645862)
+requires_fuses = false
 
 [node name="1303" type="Node3D" parent="door" unique_id=1576567806]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3, -2.269, 13.645)
@@ -402,6 +403,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -5.018402, -3.3659282, -1.895
 
 [node name="door2" parent="." unique_id=1522640393 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.142838, 2.2694979, -1.7085941)
+requires_fuses = false
 
 [node name="BODY" parent="door2" index="0" unique_id=1289683229]
 surface_material_override/0 = null
@@ -411,6 +413,9 @@ surface_material_override/0 = SubResource("StandardMaterial3D_dtp5a")
 
 [node name="Cubo" parent="door2" index="2" unique_id=1851611257]
 surface_material_override/0 = SubResource("StandardMaterial3D_3xdsh")
+
+[node name="Label3D" parent="door2" index="9" unique_id=646459161]
+visible = false
 
 [node name="1302" type="Node3D" parent="door2" unique_id=657362915]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.3, -2.269, 13.65)
@@ -462,6 +467,7 @@ FOR 20 SECONDS"
 
 [node name="door3" parent="." unique_id=1163072777 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 79.33, 2.269, 13.628)
+requires_fuses = false
 
 [node name="1301" type="Node3D" parent="door3" unique_id=788403605]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 79.29, -1.7, 18.344362)
@@ -719,6 +725,7 @@ material = SubResource("StandardMaterial3D_7ekro")
 [node name="door" parent="stairs" unique_id=1441194857 instance=ExtResource("6_tq4lx")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.3674307, 2.9239657, -0.042029254)
 allow_e = false
+requires_fuses = false
 
 [node name="CSGBox3D" type="CSGBox3D" parent="stairs" unique_id=1896303884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.617504, 6.378167, 0.26467133)

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bsar40rn7gcp3"]
 
+[ext_resource type="Texture2D" uid="uid://domlx6b0g2qv8" path="res://ASSETS/PaintedPlaster014_1K-JPG_Color.jpg" id="1_rqgsr"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ol1t2"]
 albedo_color = Color(0.20392157, 0.21176471, 0.21960784, 1)
 metallic = 0.5
@@ -11,8 +13,12 @@ albedo_color = Color(0.09019608, 0.09803922, 0.101960786, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ls5p7"]
 albedo_color = Color(0.03529412, 0.03529412, 0.03529412, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p36r0"]
+albedo_texture = ExtResource("1_rqgsr")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_03q5p"]
 albedo_color = Color(0.46666667, 0.46666667, 0.46666667, 1)
+albedo_texture = ExtResource("1_rqgsr")
 
 [node name="wallspeaker" type="Node3D" unique_id=1085735266]
 
@@ -38,6 +44,7 @@ material = SubResource("StandardMaterial3D_ls5p7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0002593994, 0, -0.12016134)
 operation = 2
 size = Vector3(0.22451782, 1, 0.010009766)
+material = SubResource("StandardMaterial3D_p36r0")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="innearspeaker" unique_id=58592605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008583069, 0, -0.020161577)

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ckfqttjx3t3wu" path="res://TSCN/table.tscn" id="9_uf8ni"]
 [ext_resource type="PackedScene" uid="uid://lsbcgcu8o0x5" path="res://TSCN/fuse.tscn" id="11_qb0ox"]
 [ext_resource type="PackedScene" uid="uid://8us77756i8kf" path="res://TSCN/fusepanel.tscn" id="12_pevth"]
+[ext_resource type="PackedScene" uid="uid://tnkaobv3xwex" path="res://oldtv.tscn" id="13_rbes4"]
 
 [sub_resource type="Environment" id="Environment_wb4lc"]
 background_mode = 1
@@ -84,6 +85,7 @@ JUMP_VELOCITY = 4.0
 
 [node name="door" parent="." unique_id=189284657 instance=ExtResource("3_v6tjt")]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 16.357254, 3.5100904, -4.0034504)
+requires_fuses = false
 
 [node name="trialteleport" type="Area3D" parent="." unique_id=350877665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26.27396)
@@ -131,5 +133,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41406357, 2.7506099, 0)
 
 [node name="fusepanel" parent="." unique_id=1406311527 instance=ExtResource("12_pevth")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.4628105, 3.3109484, 2.5875292)
+
+[node name="oldtv" parent="." unique_id=1791403333 instance=ExtResource("13_rbes4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.184287, 2.1512022, 0)
 
 [connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]

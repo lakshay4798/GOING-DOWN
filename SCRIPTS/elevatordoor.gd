@@ -19,7 +19,7 @@ var player_entered := false
 func _ready() -> void:
 	if autoopen:
 		autoopen = true
-		await get_tree().create_timer(2.0).timeout
+		await get_tree().create_timer(1.5).timeout
 		elevatoropen()
 
 func _input(_event: InputEvent) -> void:
