@@ -57,7 +57,6 @@ func _input(_event: InputEvent) -> void:
 			show_locked_message()
 			lockedsound.play()
 
-
 func show_locked_message():
 	locked.visible = true
 	await get_tree().create_timer(3.0).timeout

@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://v7mnp8aswhvg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u6dxh"]
+albedo_color = Color(0.20392157, 0.21176471, 0.21960784, 1)
+metallic = 0.65
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_enshu"]
+albedo_color = Color(0.20392157, 0.21176471, 0.21960784, 1)
+metallic = 0.65
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_swvvd"]
+albedo_color = Color(0.09019608, 0.09803922, 0.101960786, 1)
+metallic = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ey0dd"]
+albedo_color = Color(0.09019608, 0.09803922, 0.101960786, 1)
+metallic = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2o6rr"]
+albedo_color = Color(0.09019608, 0.09803922, 0.101960786, 1)
+metallic = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uoof8"]
+albedo_color = Color(0.09019608, 0.09803922, 0.101960786, 1)
+metallic = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yprbq"]
+albedo_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+metallic = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3td1u"]
+albedo_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+metallic = 0.65
+
+[node name="bench" type="Node3D" unique_id=187152566]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1899445791]
+use_collision = true
+
+[node name="seat" type="CSGBox3D" parent="CSGCombiner3D" unique_id=84244270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+size = Vector3(2.4, 0.12, 0.55)
+material = SubResource("StandardMaterial3D_u6dxh")
+
+[node name="backrest" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1991015675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.22)
+size = Vector3(2.4, 0.45, 0.12)
+material = SubResource("StandardMaterial3D_enshu")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D/backrest" unique_id=1679146275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17819381, -0.077742934)
+operation = 2
+size = Vector3(2.25, 0.025, 0.28105468)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/backrest" unique_id=262909524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07217765, -0.077742934)
+operation = 2
+size = Vector3(2.25, 0.025, 0.28105468)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D/backrest" unique_id=1557641910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0050524473, -0.077742934)
+operation = 2
+size = Vector3(2.25, 0.025, 0.28105468)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D/backrest" unique_id=1174930543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.057448864, -0.077742934)
+operation = 2
+size = Vector3(2.25, 0.025, 0.28105468)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D/backrest" unique_id=471019742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12865329, -0.077742934)
+operation = 2
+size = Vector3(2.25, 0.025, 0.28105468)
+
+[node name="legleft" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1034355774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.22, 0)
+size = Vector3(0.12, 0.45, 0.12)
+material = SubResource("StandardMaterial3D_swvvd")
+
+[node name="legright" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2086283390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.2, 0)
+size = Vector3(0.12, 0.45, 0.12)
+material = SubResource("StandardMaterial3D_ey0dd")
+
+[node name="supportleft" type="CSGBox3D" parent="CSGCombiner3D" unique_id=383360827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.4, -0.18)
+size = Vector3(0.12, 0.8, 0.12)
+material = SubResource("StandardMaterial3D_2o6rr")
+
+[node name="supportright" type="CSGBox3D" parent="CSGCombiner3D" unique_id=703323110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.4, -0.18)
+size = Vector3(0.12, 0.8, 0.12)
+material = SubResource("StandardMaterial3D_uoof8")
+
+[node name="armleft" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1270696180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0026131, 0.65, 0)
+size = Vector3(0.12, 0.12, 0.65)
+material = SubResource("StandardMaterial3D_yprbq")
+
+[node name="armright" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1310812168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.003, 0.65, 0)
+size = Vector3(0.12, 0.12, 0.65)
+material = SubResource("StandardMaterial3D_3td1u")
