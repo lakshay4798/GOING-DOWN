@@ -160,7 +160,7 @@ albedo_texture = ExtResource("24_kdils")
 
 [sub_resource type="Environment" id="Environment_rsy31"]
 background_mode = 1
-background_color = Color(1, 1, 1, 1)
+background_color = Color(0.13755062, 0.13755065, 0.13755062, 1)
 
 [node name="floor11" type="Node3D" unique_id=710687206]
 

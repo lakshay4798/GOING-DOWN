@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bsar40rn7gcp3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ol1t2"]
+albedo_color = Color(0.20392157, 0.21176471, 0.21960784, 1)
+metallic = 0.5
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rqgsr"]
+albedo_color = Color(0.09019608, 0.09803922, 0.101960786, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ls5p7"]
+albedo_color = Color(0.03529412, 0.03529412, 0.03529412, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_03q5p"]
+albedo_color = Color(0.46666667, 0.46666667, 0.46666667, 1)
+
+[node name="wallspeaker" type="Node3D" unique_id=1085735266]
+
+[node name="body" type="CSGBox3D" parent="." unique_id=102165516]
+size = Vector3(0.65, 0.85, 0.2)
+material = SubResource("StandardMaterial3D_ol1t2")
+
+[node name="speakergrille" type="CSGCylinder3D" parent="." unique_id=536526922]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -4.1287684e-09, 0.09445521)
+radius = 0.25
+height = 0.035
+sides = 49
+material = SubResource("StandardMaterial3D_rqgsr")
+
+[node name="innearspeaker" type="CSGCylinder3D" parent="." unique_id=1550891726]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -1.4657118e-09, 0.10353158)
+radius = 0.17
+height = 0.04
+sides = 49
+material = SubResource("StandardMaterial3D_ls5p7")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="innearspeaker" unique_id=1158057675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0002593994, 0, -0.12016134)
+operation = 2
+size = Vector3(0.22451782, 1, 0.010009766)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="innearspeaker" unique_id=58592605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008583069, 0, -0.020161577)
+operation = 2
+size = Vector3(0.33029938, 1, 0.010009766)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="innearspeaker" unique_id=1084319300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008583069, 0, -0.04152926)
+operation = 2
+size = Vector3(0.33029938, 1, 0.010009766)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="innearspeaker" unique_id=677923196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003083229, 0, -0.062117822)
+operation = 2
+size = Vector3(0.31890297, 1, 0.010009766)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="innearspeaker" unique_id=1009246525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020525455, 0, -0.083387084)
+operation = 2
+size = Vector3(0.30164957, 1, 0.010009766)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="innearspeaker" unique_id=1992708610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020525455, 0, -0.101640776)
+operation = 2
+size = Vector3(0.30164957, 1, 0.010009766)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="innearspeaker" unique_id=1568642482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.003046602, 0.076814875)
+operation = 2
+radius = 0.032
+height = 0.11
+sides = 64
+
+[node name="screw" type="CSGCylinder3D" parent="." unique_id=765711544]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.27, 0.36, 0.09473362)
+radius = 0.025
+height = 0.025
+sides = 64
+material = SubResource("StandardMaterial3D_03q5p")
+
+[node name="screw2" type="CSGCylinder3D" parent="." unique_id=1774015141]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.2778612, 0.36, 0.09473362)
+radius = 0.025
+height = 0.025
+sides = 64
+material = SubResource("StandardMaterial3D_03q5p")
+
+[node name="screw3" type="CSGCylinder3D" parent="." unique_id=2143971111]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.2778612, -0.36039996, 0.09473359)
+radius = 0.025
+height = 0.025
+sides = 64
+material = SubResource("StandardMaterial3D_03q5p")
+
+[node name="screw4" type="CSGCylinder3D" parent="." unique_id=1252221560]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.27275923, -0.36039996, 0.09473359)
+radius = 0.025
+height = 0.025
+sides = 64
+material = SubResource("StandardMaterial3D_03q5p")

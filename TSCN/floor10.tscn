@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://b14vfoi70rdmk" path="res://TSCN/dustbins.tscn" id="12_wd37o"]
 [ext_resource type="FontFile" uid="uid://cb5j7dbljmqqo" path="res://ASSETS/Pikselator Wide.ttf" id="14_35ebb"]
 [ext_resource type="PackedScene" uid="uid://cmtmax4ymdwsn" path="res://TSCN/exit.tscn" id="15_ldlo6"]
+[ext_resource type="PackedScene" uid="uid://dkwlngl0ooq7" path="res://TSCN/floor9.tscn" id="16_brhaq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gamit"]
 albedo_texture = ExtResource("1_70mtm")
@@ -93,6 +94,11 @@ uv1_scale = Vector3(3, 1, 1)
 
 [node name="floor10" type="Node3D" unique_id=465013856]
 
+[node name="exit" parent="." unique_id=1611989828 instance=ExtResource("15_ldlo6")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 50.98639, 1.2436287, -4.094862)
+packedscene = ExtResource("16_brhaq")
+floor10 = true
+
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2132974534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 0, 5.428)
 use_collision = true
@@ -154,7 +160,7 @@ size = Vector3(1, 6.4555664, 26.379265)
 material = SubResource("StandardMaterial3D_m87m5")
 
 [node name="player" parent="." unique_id=2103771185 instance=ExtResource("4_miggy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.922187, 6.7407007, 26.511055)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.922187, 4.4639072, 5.71237)
 JUMP_VELOCITY = 5.0
 
 [node name="ElevatorDoors" parent="." unique_id=539890399 instance=ExtResource("6_m87m5")]
@@ -217,6 +223,9 @@ shape = SubResource("BoxShape3D_4snji")
 [node name="ElevatorDoors3" parent="." unique_id=548731839 instance=ExtResource("6_m87m5")]
 transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 27.53, 2.225, -1.706)
 elevator_type = "Closing"
+
+[node name="Label3D" parent="ElevatorDoors3" index="8" unique_id=1777847617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2103145, 0.91041577)
 
 [node name="elevatorinterior" parent="ElevatorDoors3" unique_id=439590681 instance=ExtResource("7_4snji")]
 transform = Transform3D(0.48, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, -1.4906716, -1.9590516)
@@ -443,11 +452,8 @@ font = ExtResource("14_35ebb")
 font_size = 250
 outline_size = 0
 
-[node name="exit" parent="." unique_id=1611989828 instance=ExtResource("15_ldlo6")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 50.98639, 1.2436287, -4.4703026)
-floor10 = true
-
 [connection signal="body_entered" from="ElevatorDoors3/entryarea" to="ElevatorDoors3" method="_on_entryarea_body_entered"]
 
 [editable path="ElevatorDoors/elevatorinterior"]
+[editable path="ElevatorDoors3"]
 [editable path="ElevatorDoors4/elevatorinterior"]

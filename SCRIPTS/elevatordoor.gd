@@ -4,25 +4,30 @@ extends Node3D
 @onready var sound = $sound
 @onready var sound2 = $sound2
 @onready var sound3 = $sound3
-#@onready var 
+@export var autoopen : bool = false
 @onready var label = $Label3D
 @export var notopenyet : bool = false
 @export var fake : bool = false
 @export_enum("Dead", "FalseResponse", "Closing", "Knocking", "RealExit")
 var elevator_type: String = "Dead"
 
+
 var nearelevatordoor : bool = false
 var isgate :bool = false
 var player_entered := false
 
 func _ready() -> void:
-	pass
+	if autoopen:
+		autoopen = true
+		await get_tree().create_timer(2.0).timeout
+		elevatoropen()
 
 func _input(_event: InputEvent) -> void:
 	if nearelevatordoor and not isgate and Input.is_key_pressed(KEY_Q):
 		elevatoropen()
 
 func interact() -> void:
+		
 	if notopenyet:
 		label.visible = true
 		await get_tree().create_timer(5.0).timeout
@@ -49,10 +54,11 @@ func interact() -> void:
 			await get_tree().create_timer(3.0).timeout
 			label.visible = false
 			
-		"Knocking":
-			sound3.play()
+		"Knocking": 
+			$sound4.play()
 		"RealExit":
 			elevatoropen()
+
 
 func falseelvator():
 	$AnimationPlayer.play("DoorOpen")

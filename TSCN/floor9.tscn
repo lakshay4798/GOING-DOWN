@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://dkwlngl0ooq7"]
+
+[ext_resource type="Texture2D" uid="uid://dkghu7ntx1tpi" path="res://ASSETS/floor5.png" id="1_kr8pj"]
+[ext_resource type="Texture2D" uid="uid://domlx6b0g2qv8" path="res://ASSETS/PaintedPlaster014_1K-JPG_Color.jpg" id="2_ac0bs"]
+[ext_resource type="Texture2D" uid="uid://drg6kvcex77eu" path="res://ASSETS/PaintedPlaster014_1K-JPG_AmbientOcclusion.jpg" id="3_housh"]
+[ext_resource type="Texture2D" uid="uid://bhx5f5sqlab74" path="res://ASSETS/PaintedPlaster014_1K-JPG_NormalGL.jpg" id="4_qtprn"]
+[ext_resource type="Texture2D" uid="uid://cx0hl8w7w067m" path="res://ASSETS/PaintedPlaster014_1K-JPG_Roughness.jpg" id="5_1tonf"]
+[ext_resource type="PackedScene" uid="uid://e68w34770o1h" path="res://TSCN/player.tscn" id="6_ac0bs"]
+[ext_resource type="PackedScene" uid="uid://bsar40rn7gcp3" path="res://TSCN/wallspeaker.tscn" id="7_housh"]
+[ext_resource type="PackedScene" uid="uid://da70128scvnio" path="res://TSCN/elevatordoor.tscn" id="8_1tonf"]
+[ext_resource type="PackedScene" uid="uid://yap2yxtq68p" path="res://TSCN/elevatorinterior.tscn" id="9_wgeoi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wgeoi"]
+albedo_color = Color(0.85348755, 0.85348773, 0.8534877, 1)
+albedo_texture = ExtResource("1_kr8pj")
+uv1_scale = Vector3(6, 26, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3co81"]
+albedo_color = Color(0.5568628, 0.54901963, 0.53333336, 1)
+albedo_texture = ExtResource("2_ac0bs")
+roughness_texture = ExtResource("5_1tonf")
+normal_enabled = true
+normal_texture = ExtResource("4_qtprn")
+ao_enabled = true
+ao_texture = ExtResource("3_housh")
+uv1_scale = Vector3(2, 11, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y0v74"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.7137255, 0.64705884, 0.5529412, 1)
+roughness_texture = ExtResource("5_1tonf")
+normal_enabled = true
+normal_texture = ExtResource("4_qtprn")
+ao_enabled = true
+ao_texture = ExtResource("3_housh")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7qya8"]
+albedo_color = Color(0.7137255, 0.64705884, 0.5529412, 1)
+roughness_texture = ExtResource("5_1tonf")
+normal_enabled = true
+normal_texture = ExtResource("4_qtprn")
+ao_enabled = true
+ao_texture = ExtResource("3_housh")
+uv1_scale = Vector3(-11, 0.6, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1tonf"]
+albedo_color = Color(0.7137255, 0.64705884, 0.5529412, 1)
+roughness_texture = ExtResource("5_1tonf")
+emission_texture = ExtResource("4_qtprn")
+normal_enabled = true
+normal_texture = ExtResource("4_qtprn")
+ao_enabled = true
+ao_texture = ExtResource("3_housh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p8m8c"]
+albedo_color = Color(0.7137255, 0.64705884, 0.5529412, 1)
+roughness_texture = ExtResource("5_1tonf")
+emission_texture = ExtResource("4_qtprn")
+normal_enabled = true
+normal_texture = ExtResource("4_qtprn")
+ao_enabled = true
+ao_texture = ExtResource("5_1tonf")
+uv1_scale = Vector3(0.3, 0.8, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j24r4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p8m8c"]
+size = Vector3(2.6958008, 0.29125977, 3.0262146)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ix0oi"]
+size = Vector3(0.22351074, 3.5214233, 4.0089264)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dh4t7"]
+size = Vector3(2.9156494, 0.15820313, 4.0078125)
+
+[node name="floor9" type="Node3D" unique_id=1675317589]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1776950855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 0, 5.428)
+use_collision = true
+size = Vector3(124.58, 0.5, 16.268799)
+material = SubResource("StandardMaterial3D_wgeoi")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=463295478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.20145, 6.305, 5.7985725)
+use_collision = true
+size = Vector3(125, 0.5, 15.527)
+material = SubResource("StandardMaterial3D_3co81")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1486768137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.68921, 4.0429077, 14.044584)
+use_collision = true
+size = Vector3(124.62158, 8.085815, 1)
+material = SubResource("StandardMaterial3D_y0v74")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1194146262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.433, 3.245, -2.19)
+use_collision = true
+size = Vector3(125.134766, 6.2299805, 1)
+material = SubResource("StandardMaterial3D_7qya8")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D4" unique_id=1320169418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.716049, -1.3199272, 0.29052734)
+operation = 2
+size = Vector3(2.8833618, 4.0221024, 1.5810547)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=7289339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 2.972, 0.964)
+use_collision = true
+size = Vector3(1, 6.4555664, 26.379265)
+material = SubResource("StandardMaterial3D_1tonf")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=2127709696]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 99.57, 2.972, 5.95575)
+use_collision = true
+size = Vector3(1, 6.4555664, 15.309848)
+material = SubResource("StandardMaterial3D_p8m8c")
+
+[node name="player" parent="." unique_id=2103771185 instance=ExtResource("6_ac0bs")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 51.25392, 2.1781943, -4.442331)
+
+[node name="wallspeaker" parent="." unique_id=1085735266 instance=ExtResource("7_housh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4078715, 2.4593542, -1.7765571)
+
+[node name="ElevatorDoors" parent="." unique_id=539890399 instance=ExtResource("8_1tonf")]
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 51.147, 2.225, -1.706)
+autoopen = true
+elevator_type = "RealExit"
+
+[node name="elevatorinterior" parent="ElevatorDoors" unique_id=400198312 instance=ExtResource("9_wgeoi")]
+transform = Transform3D(0.48, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, -1.4906716, -1.9590516)
+
+[node name="floordisplay" parent="ElevatorDoors/elevatorinterior" index="5" unique_id=894851563]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, 2.6888251, 2.677, 0.5)
+
+[node name="Label3D" parent="ElevatorDoors/elevatorinterior/floordisplay" index="0" unique_id=1912695699]
+text = "9"
+
+[node name="Label3D2" parent="ElevatorDoors/elevatorinterior/floordisplay" index="1" unique_id=1643699857]
+text = "9"
+
+[node name="9" parent="ElevatorDoors/elevatorinterior/controlpanel" parent_id_path=PackedInt32Array(400198312, 1791549362) index="4" unique_id=2129747486]
+surface_material_override/0 = SubResource("StandardMaterial3D_j24r4")
+
+[node name="Label3D" parent="ElevatorDoors/elevatorinterior/controlpanel/9" index="0" unique_id=1262938178]
+modulate = Color(0, 0, 0, 1)
+
+[node name="elevatorcollision" type="StaticBody3D" parent="ElevatorDoors" unique_id=2006526508]
+
+[node name="back" type="CollisionShape3D" parent="ElevatorDoors/elevatorcollision" unique_id=432346907]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.00024414063, -0.19548011, -3.848184)
+shape = SubResource("BoxShape3D_p8m8c")
+
+[node name="right" type="CollisionShape3D" parent="ElevatorDoors/elevatorcollision" unique_id=905661857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3574018, -0.417511, -1.9757457)
+shape = SubResource("BoxShape3D_ix0oi")
+
+[node name="left" type="CollisionShape3D" parent="ElevatorDoors/elevatorcollision" unique_id=1882811266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3676927, -0.417511, -1.9289393)
+shape = SubResource("BoxShape3D_ix0oi")
+
+[node name="ceiling" type="CollisionShape3D" parent="ElevatorDoors/elevatorcollision" unique_id=1924484535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0095825195, 1.1977904, -1.9238281)
+shape = SubResource("BoxShape3D_dh4t7")
+
+[node name="floor" type="CollisionShape3D" parent="ElevatorDoors/elevatorcollision" unique_id=272376741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0095825195, -1.471745, -1.9238281)
+shape = SubResource("BoxShape3D_dh4t7")
+
+[editable path="ElevatorDoors/elevatorinterior"]
