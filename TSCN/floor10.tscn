@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cjtm08dwl33r" path="res://TSCN/light.tscn" id="12_nv6rb"]
 [ext_resource type="PackedScene" uid="uid://b14vfoi70rdmk" path="res://TSCN/dustbins.tscn" id="12_wd37o"]
 [ext_resource type="FontFile" uid="uid://cb5j7dbljmqqo" path="res://ASSETS/Pikselator Wide.ttf" id="14_35ebb"]
+[ext_resource type="PackedScene" uid="uid://cmtmax4ymdwsn" path="res://TSCN/exit.tscn" id="15_ldlo6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gamit"]
 albedo_texture = ExtResource("1_70mtm")
@@ -61,6 +62,11 @@ size = Vector3(0.22351074, 3.5214233, 4.0089264)
 [sub_resource type="BoxShape3D" id="BoxShape3D_4snji"]
 size = Vector3(2.9156494, 0.15820313, 4.0078125)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_35ebb"]
+size = Vector3(3.2681885, 1, 1.2602539)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ldlo6"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4snji"]
 albedo_color = Color(0.7137255, 0.64705884, 0.5529412, 1)
 roughness_texture = ExtResource("3_ws3xm")
@@ -76,7 +82,7 @@ albedo_texture = ExtResource("10_s3nff")
 
 [sub_resource type="Environment" id="Environment_s3nff"]
 background_mode = 1
-background_color = Color(1, 1, 1, 1)
+background_color = Color(0.14911404, 0.14911404, 0.14911404, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wd37o"]
 albedo_color = Color(0.51955754, 0.51955754, 0.51955754, 1)
@@ -153,7 +159,6 @@ JUMP_VELOCITY = 5.0
 
 [node name="ElevatorDoors" parent="." unique_id=539890399 instance=ExtResource("6_m87m5")]
 transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 0, 2.225, -1.706)
-notopenyet = true
 
 [node name="elevatorinterior" parent="ElevatorDoors" unique_id=400198312 instance=ExtResource("7_4snji")]
 transform = Transform3D(0.48, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, -1.4906716, -1.9590516)
@@ -182,7 +187,6 @@ shape = SubResource("BoxShape3D_4snji")
 
 [node name="ElevatorDoors2" parent="." unique_id=1956523342 instance=ExtResource("6_m87m5")]
 transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 12.021, 2.225, -1.706)
-notopenyet = true
 elevator_type = "FalseResponse"
 
 [node name="elevatorinterior" parent="ElevatorDoors2" unique_id=139653712 instance=ExtResource("7_4snji")]
@@ -212,7 +216,6 @@ shape = SubResource("BoxShape3D_4snji")
 
 [node name="ElevatorDoors3" parent="." unique_id=548731839 instance=ExtResource("6_m87m5")]
 transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 27.53, 2.225, -1.706)
-notopenyet = true
 elevator_type = "Closing"
 
 [node name="elevatorinterior" parent="ElevatorDoors3" unique_id=439590681 instance=ExtResource("7_4snji")]
@@ -240,6 +243,12 @@ shape = SubResource("BoxShape3D_4snji")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0095825195, -1.471745, -1.9238281)
 shape = SubResource("BoxShape3D_4snji")
 
+[node name="entryarea" type="Area3D" parent="ElevatorDoors3" unique_id=1355090943]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ElevatorDoors3/entryarea" unique_id=455302967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0960083, -1.043912, -2.9790301)
+shape = SubResource("BoxShape3D_35ebb")
+
 [node name="ElevatorDoors4" parent="." unique_id=1815536005 instance=ExtResource("6_m87m5")]
 transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 51.147, 2.225, -1.706)
 elevator_type = "RealExit"
@@ -249,6 +258,12 @@ transform = Transform3D(0.48, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, -1.4906716, -1.959051
 
 [node name="floordisplay" parent="ElevatorDoors4/elevatorinterior" index="5" unique_id=894851563]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, 2.6888251, 2.677, 0.5)
+
+[node name="9" parent="ElevatorDoors4/elevatorinterior/controlpanel" parent_id_path=PackedInt32Array(1010899279, 1791549362) index="4" unique_id=2129747486]
+surface_material_override/0 = SubResource("StandardMaterial3D_ldlo6")
+
+[node name="Label3D" parent="ElevatorDoors4/elevatorinterior/controlpanel/9" index="0" unique_id=1262938178]
+modulate = Color(0, 0, 0, 1)
 
 [node name="elevatorcollision" type="StaticBody3D" parent="ElevatorDoors4" unique_id=1493938239]
 
@@ -274,7 +289,6 @@ shape = SubResource("BoxShape3D_4snji")
 
 [node name="ElevatorDoors5" parent="." unique_id=210377504 instance=ExtResource("6_m87m5")]
 transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 78.418, 2.225, -1.706)
-notopenyet = true
 elevator_type = "Knocking"
 
 [node name="elevatorinterior" parent="ElevatorDoors5" unique_id=1439349078 instance=ExtResource("7_4snji")]
@@ -428,6 +442,12 @@ text = "10"
 font = ExtResource("14_35ebb")
 font_size = 250
 outline_size = 0
+
+[node name="exit" parent="." unique_id=1611989828 instance=ExtResource("15_ldlo6")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 50.98639, 1.2436287, -4.4703026)
+floor10 = true
+
+[connection signal="body_entered" from="ElevatorDoors3/entryarea" to="ElevatorDoors3" method="_on_entryarea_body_entered"]
 
 [editable path="ElevatorDoors/elevatorinterior"]
 [editable path="ElevatorDoors4/elevatorinterior"]

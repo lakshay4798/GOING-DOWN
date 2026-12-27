@@ -116,12 +116,19 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
-	#
-	#if "floor13" in get_tree().current_scene.name.to_lower():
-		#if Input.is_key_pressed(KEY_P):
-			#has_key = true
-			#if has_node("keynode/key"):
-				#$keynode/key.visible = true
+
+func screen_shake(strength:float = 0.08, duration:float = 0.5) -> void:
+	var original_position = camera.position
+	var elapsed := 0.0
+	while elapsed < duration:
+		camera.position = original_position + Vector3(
+			randf_range(-strength , strength),
+			randf_range(-strength , strength),
+			0
+		)
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+	camera.position = original_position
 
 
 func _on_trialteleport_body_entered(body: Node3D) -> void:
