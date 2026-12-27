@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://v7mnp8aswhvg" path="res://TSCN/bench.tscn" id="9_s3nff"]
 [ext_resource type="Texture2D" uid="uid://dkghu7ntx1tpi" path="res://ASSETS/floor5.png" id="10_s3nff"]
 [ext_resource type="PackedScene" uid="uid://cjtm08dwl33r" path="res://TSCN/light.tscn" id="12_nv6rb"]
+[ext_resource type="PackedScene" uid="uid://b14vfoi70rdmk" path="res://TSCN/dustbins.tscn" id="12_wd37o"]
+[ext_resource type="FontFile" uid="uid://cb5j7dbljmqqo" path="res://ASSETS/Pikselator Wide.ttf" id="14_35ebb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gamit"]
 albedo_texture = ExtResource("1_70mtm")
@@ -119,6 +121,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.432777, -3.7864952, -2.67
 operation = 2
 size = Vector3(2.8856049, 8.958092, 7.09375)
 
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D4" unique_id=701592778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.405235, -3.7864952, -2.674693)
+operation = 2
+size = Vector3(2.8856049, 8.958092, 7.09375)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D4" unique_id=525817527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8975935, -3.7864952, -2.674693)
+operation = 2
+size = Vector3(2.8856049, 8.958092, 7.09375)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGBox3D4" unique_id=1286310749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.725392, -3.7864952, -2.674693)
+operation = 2
+size = Vector3(2.8856049, 8.958092, 7.09375)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGBox3D4" unique_id=1451599315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.986897, -3.7864952, -2.674693)
+operation = 2
+size = Vector3(2.8856049, 8.958092, 7.09375)
+
 [node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1767270920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 2.972, 0.964)
 use_collision = true
@@ -126,11 +148,12 @@ size = Vector3(1, 6.4555664, 26.379265)
 material = SubResource("StandardMaterial3D_m87m5")
 
 [node name="player" parent="." unique_id=2103771185 instance=ExtResource("4_miggy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.922186, 1.8442202, 6.1834526)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.922187, 6.7407007, 26.511055)
 JUMP_VELOCITY = 5.0
 
 [node name="ElevatorDoors" parent="." unique_id=539890399 instance=ExtResource("6_m87m5")]
-transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 0, 2.2238834, -1.7064772)
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 0, 2.225, -1.706)
+notopenyet = true
 
 [node name="elevatorinterior" parent="ElevatorDoors" unique_id=400198312 instance=ExtResource("7_4snji")]
 transform = Transform3D(0.48, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, -1.4906716, -1.9590516)
@@ -158,7 +181,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0095825195, -1.471745, -1.9
 shape = SubResource("BoxShape3D_4snji")
 
 [node name="ElevatorDoors2" parent="." unique_id=1956523342 instance=ExtResource("6_m87m5")]
-transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 12.0211525, 2.2238834, -1.7064772)
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 12.021, 2.225, -1.706)
+notopenyet = true
+elevator_type = "FalseResponse"
 
 [node name="elevatorinterior" parent="ElevatorDoors2" unique_id=139653712 instance=ExtResource("7_4snji")]
 transform = Transform3D(0.48, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, -1.4906716, -1.9590516)
@@ -186,7 +211,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0095825195, -1.471745, -1.9
 shape = SubResource("BoxShape3D_4snji")
 
 [node name="ElevatorDoors3" parent="." unique_id=548731839 instance=ExtResource("6_m87m5")]
-transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 27.53041, 2.2238834, -1.7064772)
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 27.53, 2.225, -1.706)
+notopenyet = true
+elevator_type = "Closing"
 
 [node name="elevatorinterior" parent="ElevatorDoors3" unique_id=439590681 instance=ExtResource("7_4snji")]
 transform = Transform3D(0.48, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, -1.4906716, -1.9590516)
@@ -214,10 +241,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0095825195, -1.471745, -1.9
 shape = SubResource("BoxShape3D_4snji")
 
 [node name="ElevatorDoors4" parent="." unique_id=1815536005 instance=ExtResource("6_m87m5")]
-transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 51.147274, 2.2238834, -1.7064772)
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 51.147, 2.225, -1.706)
+elevator_type = "RealExit"
 
 [node name="elevatorinterior" parent="ElevatorDoors4" unique_id=1010899279 instance=ExtResource("7_4snji")]
 transform = Transform3D(0.48, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, -1.4906716, -1.9590516)
+
+[node name="floordisplay" parent="ElevatorDoors4/elevatorinterior" index="5" unique_id=894851563]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, 2.6888251, 2.677, 0.5)
 
 [node name="elevatorcollision" type="StaticBody3D" parent="ElevatorDoors4" unique_id=1493938239]
 
@@ -242,7 +273,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0095825195, -1.471745, -1.9
 shape = SubResource("BoxShape3D_4snji")
 
 [node name="ElevatorDoors5" parent="." unique_id=210377504 instance=ExtResource("6_m87m5")]
-transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 78.41763, 2.2238834, -1.7064772)
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 1, 78.418, 2.225, -1.706)
+notopenyet = true
+elevator_type = "Knocking"
 
 [node name="elevatorinterior" parent="ElevatorDoors5" unique_id=1439349078 instance=ExtResource("7_4snji")]
 transform = Transform3D(0.48, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, -1.4906716, -1.9590516)
@@ -300,11 +333,20 @@ transform = Transform3D(1.5, 0, 0, 0, 1.4999999, 0, 0, 0, 1.5, -4.485838, 0.2717
 [node name="bench2" parent="benches" unique_id=1876305764 instance=ExtResource("9_s3nff")]
 transform = Transform3D(1.5, 0, 0, 0, 1.4999999, 0, 0, 0, 1.5, 22.5935, 0.27175057, -0.63448334)
 
+[node name="dustbins" parent="benches/bench2" unique_id=718244973 instance=ExtResource("12_wd37o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7899073, 0, -0.094683334)
+
 [node name="bench6" parent="benches" unique_id=1133079992 instance=ExtResource("9_s3nff")]
 transform = Transform3D(1.5, 0, 0, 0, 1.4999999, 0, 0, 0, 1.5, 65.69881, 0.27175057, -0.63448334)
 
+[node name="dustbins" parent="benches/bench6" unique_id=496434679 instance=ExtResource("12_wd37o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6307241, 0, -0.094683334)
+
 [node name="bench3" parent="benches" unique_id=1090920091 instance=ExtResource("9_s3nff")]
 transform = Transform3D(-1.5, 0, 1.3113416e-07, 0, 1.4999999, 0, -1.3113416e-07, 0, -1.5, 11.729085, 0.27175057, 12.777786)
+
+[node name="dustbins" parent="benches/bench3" unique_id=1498829355 instance=ExtResource("12_wd37o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5528991, 0, -0.094683334)
 
 [node name="bench4" parent="benches" unique_id=1847348700 instance=ExtResource("9_s3nff")]
 transform = Transform3D(-1.5, 0, 1.3113416e-07, 0, 1.4999999, 0, -1.3113416e-07, 0, -1.5, 43.908512, 0.27175057, 12.777789)
@@ -370,3 +412,22 @@ transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -
 
 [node name="light7" parent="lights" unique_id=2008754665 instance=ExtResource("12_nv6rb")]
 transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -15, 5.946, 5.19)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1442260934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5387113, 3.41395, -1.6709919)
+modulate = Color(0.07444575, 0.07444572, 0.07444573, 1)
+text = "10"
+font = ExtResource("14_35ebb")
+font_size = 250
+outline_size = 0
+
+[node name="Label3D2" type="Label3D" parent="." unique_id=309537191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.967055, 5.2041974, 14.572651)
+modulate = Color(0.07444575, 0.07444572, 0.07444573, 1)
+text = "10"
+font = ExtResource("14_35ebb")
+font_size = 250
+outline_size = 0
+
+[editable path="ElevatorDoors/elevatorinterior"]
+[editable path="ElevatorDoors4/elevatorinterior"]

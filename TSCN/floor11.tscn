@@ -80,10 +80,10 @@ ao_enabled = true
 ao_texture = ExtResource("7_v183t")
 uv1_scale = Vector3(0.3, 0.8, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lnh5d"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11kf5"]
 albedo_color = Color(0.5834499, 0.5834499, 0.5834499, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seu0m"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4h5m4"]
 albedo_color = Color(0.27058825, 0.27058825, 0.25490198, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v183t"]
@@ -138,10 +138,10 @@ albedo_color = Color(0.23137255, 0.23137255, 0.23137255, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rsy31"]
 albedo_color = Color(0.27058825, 0.27058825, 0.25490198, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11kf5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkbgr"]
 albedo_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4h5m4"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fuky5"]
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_67mi7"]
@@ -160,7 +160,7 @@ albedo_texture = ExtResource("24_kdils")
 
 [sub_resource type="Environment" id="Environment_rsy31"]
 background_mode = 1
-background_color = Color(0.12005126, 0.12005126, 0.12005126, 1)
+background_color = Color(1, 1, 1, 1)
 
 [node name="floor11" type="Node3D" unique_id=710687206]
 
@@ -241,10 +241,10 @@ cubo_color = Color(0.27058825, 0.27058825, 0.25490198, 1)
 surface_material_override/0 = null
 
 [node name="SHEET METAL" parent="door" index="1" unique_id=2091670790]
-surface_material_override/0 = SubResource("StandardMaterial3D_lnh5d")
+surface_material_override/0 = SubResource("StandardMaterial3D_11kf5")
 
 [node name="Cubo" parent="door" index="2" unique_id=1851611257]
-surface_material_override/0 = SubResource("StandardMaterial3D_seu0m")
+surface_material_override/0 = SubResource("StandardMaterial3D_4h5m4")
 
 [node name="Label3D" parent="door" index="9" unique_id=646459161]
 visible = false
@@ -545,10 +545,10 @@ requires_fuses = true
 surface_material_override/0 = null
 
 [node name="SHEET METAL" parent="door4" index="1" unique_id=2091670790]
-surface_material_override/0 = SubResource("StandardMaterial3D_11kf5")
+surface_material_override/0 = SubResource("StandardMaterial3D_qkbgr")
 
 [node name="Cubo" parent="door4" index="2" unique_id=1851611257]
-surface_material_override/0 = SubResource("StandardMaterial3D_4h5m4")
+surface_material_override/0 = SubResource("StandardMaterial3D_fuky5")
 
 [node name="Label3D" parent="door4" index="9" unique_id=646459161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.104531e-08, 0.97577655, 0.021190584)
@@ -611,6 +611,14 @@ material = SubResource("StandardMaterial3D_l834w")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=568751451]
 environment = SubResource("Environment_rsy31")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=596072801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7986951, 3.8837972, -1.6709919)
+modulate = Color(0.07444575, 0.07444572, 0.07444573, 1)
+text = "11"
+font = ExtResource("10_ptmhl")
+font_size = 250
+outline_size = 0
 
 [editable path="door"]
 [editable path="door3/room/lamp"]

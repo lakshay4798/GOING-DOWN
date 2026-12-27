@@ -1,6 +1,7 @@
 @tool
 extends Node3D
 
+
 @onready var locked = $Label3D
 @onready var open = $open
 @onready var close = $close

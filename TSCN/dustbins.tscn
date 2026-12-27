@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b14vfoi70rdmk"]
+
+[ext_resource type="Texture2D" uid="uid://bcq7dwfo2vywl" path="res://ASSETS/floor.jpg" id="1_whmgd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kvdmc"]
+albedo_texture = ExtResource("1_whmgd")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jhhrg"]
+albedo_color = Color(0.29072073, 0.29072073, 0.29072067, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4aab3"]
+albedo_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0diio"]
+albedo_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+
+[node name="dustbins" type="Node3D" unique_id=718244973]
+
+[node name="body" type="CSGCylinder3D" parent="." unique_id=1784508383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+use_collision = true
+radius = 0.2
+height = 0.55
+sides = 64
+material = SubResource("StandardMaterial3D_kvdmc")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="body" unique_id=1764683673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1461389, 0)
+operation = 2
+radius = 0.18
+height = 0.9161377
+sides = 64
+material = SubResource("StandardMaterial3D_jhhrg")
+
+[node name="bottom" type="CSGCylinder3D" parent="." unique_id=191137231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+use_collision = true
+radius = 0.2
+height = 0.04
+sides = 64
+material = SubResource("StandardMaterial3D_4aab3")
+
+[node name="rim" type="CSGCylinder3D" parent="." unique_id=1588280883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
+use_collision = true
+radius = 0.21
+height = 0.06
+sides = 64
+material = SubResource("StandardMaterial3D_0diio")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="rim" unique_id=1842737937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9557278, 0)
+operation = 2
+radius = 0.1
+sides = 54
+material = SubResource("StandardMaterial3D_jhhrg")
