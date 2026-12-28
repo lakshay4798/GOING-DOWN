@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var screen = $CSGCombiner3D/screen
 @onready var screen2 = $CSGCombiner3D/screen2
+@onready var sound = $sound
 
 @export var floor9: bool = false
 
@@ -26,6 +27,9 @@ func inter() -> void:
 	if floor9:
 		screen.visible = false
 		screen2.visible = true
+		sound.play()
+		#await get_tree().create_timer(5.0).time
+		#
 	screen.material.albedo_color = Color.DARK_ORANGE
 	print("TV TURNED ON")
 

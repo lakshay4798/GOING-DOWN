@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bvp1ngfdyhaqx" path="res://SCRIPTS/oldtv.gd" id="1_wf0l5"]
 [ext_resource type="Shader" uid="uid://pac1of3h2st8" path="res://SCRIPTS/oldtv.gdshader" id="2_y8c5a"]
+[ext_resource type="AudioStream" uid="uid://ct4n7hrh7qdcv" path="res://ASSETS/sound/yourugor-tv-static-noise-291374.mp3" id="3_y8c5a"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t48b8"]
 albedo_color = Color(0.14333999, 0.14333999, 0.14333999, 1)
@@ -26,10 +27,10 @@ albedo_color = Color(0, 1, 1, 1)
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhi2n"]
-albedo_color = Color(0.06469653, 0.06469653, 0.06469653, 1)
+albedo_color = Color(0.44313726, 0.44313726, 0.44313726, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgdo7"]
-albedo_color = Color(0.06469653, 0.06469653, 0.06469653, 1)
+albedo_color = Color(0.44445667, 0.44445667, 0.44445664, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4nfnx"]
 albedo_color = Color(0.7279856, 0.7279857, 0.7279856, 1)
@@ -100,6 +101,9 @@ material = SubResource("StandardMaterial3D_4nfnx")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1037508495]
 transform = Transform3D(0.98768836, 0.15643448, -6.837968e-09, 0, -4.371139e-08, -1, -0.15643448, 0.98768836, -4.317323e-08, -0.49028802, 0.7091977, -0.5724077)
 shape = SubResource("CylinderShape3D_hlbnn")
+
+[node name="sound" type="AudioStreamPlayer3D" parent="." unique_id=1909429960]
+stream = ExtResource("3_y8c5a")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
