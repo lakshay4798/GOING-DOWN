@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bo51a70mg5qt8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6k60g"]
+albedo_color = Color(0.27058825, 0.2784314, 0.26666668, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mx4qh"]
+albedo_color = Color(0.27058825, 0.2784314, 0.26666668, 1)
+
+[node name="trolley" type="Node3D" unique_id=916095602]
+
+[node name="frame" type="Node3D" parent="." unique_id=324172915]
+
+[node name="bottomframe" type="CSGBox3D" parent="frame" unique_id=508763952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+size = Vector3(1.2, 0.08, 0.65)
+material = SubResource("StandardMaterial3D_6k60g")
+
+[node name="topframe" type="CSGBox3D" parent="frame" unique_id=113406757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+size = Vector3(1.2, 0.08, 0.65)
+material = SubResource("StandardMaterial3D_mx4qh")
+
+[node name="topframe2" type="CSGBox3D" parent="frame" unique_id=187021818]
+transform = Transform3D(0.024344975, -0.99970365, 0, 0.99970365, 0.024344975, 0, 0, 0, 1, -0.5993178, 1.0394858, 0)
+size = Vector3(0.9789063, 0.08, 0.65)
+material = SubResource("StandardMaterial3D_mx4qh")
+
+[node name="leftsupport" type="CSGBox3D" parent="frame" unique_id=1396417045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0.85, -0.27)
+size = Vector3(0.045, 0.65, 0.045)
+
+[node name="right" type="CSGBox3D" parent="frame" unique_id=1237940932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.85, -0.27)
+size = Vector3(0.045, 0.65, 0.045)
+
+[node name="back" type="CSGBox3D" parent="frame" unique_id=154865202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0.85, 0.27)
+size = Vector3(0.045, 0.65, 0.045)
+
+[node name="back2" type="CSGBox3D" parent="frame" unique_id=153480961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.85, 0.27)
+size = Vector3(0.045, 0.65, 0.045)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="frame" unique_id=1444476364]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.5, 0.4368626, -0.3)
+radius = 0.09
+height = 0.07
+sides = 52
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="frame" unique_id=551769186]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.5, 0.437, 0.3)
+radius = 0.09
+height = 0.07
+sides = 52
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="frame" unique_id=1582381341]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.5, 0.437, -0.3)
+radius = 0.09
+height = 0.07
+sides = 52
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="frame" unique_id=1424046833]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.5, 0.437, 0.3)
+radius = 0.09
+height = 0.07
+sides = 52

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://lsbcgcu8o0x5" path="res://TSCN/fuse.tscn" id="11_qb0ox"]
 [ext_resource type="PackedScene" uid="uid://8us77756i8kf" path="res://TSCN/fusepanel.tscn" id="12_pevth"]
 [ext_resource type="PackedScene" uid="uid://tnkaobv3xwex" path="res://TSCN/oldtv.tscn" id="13_rbes4"]
+[ext_resource type="PackedScene" uid="uid://bo51a70mg5qt8" path="res://TSCN/trolley.tscn" id="14_k23im"]
 
 [sub_resource type="Environment" id="Environment_wb4lc"]
 background_mode = 1
@@ -85,7 +86,6 @@ JUMP_VELOCITY = 4.0
 
 [node name="door" parent="." unique_id=189284657 instance=ExtResource("3_v6tjt")]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 16.357254, 3.5100904, -4.0034504)
-requires_fuses = false
 
 [node name="trialteleport" type="Area3D" parent="." unique_id=350877665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26.27396)
@@ -136,5 +136,8 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.
 
 [node name="oldtv" parent="." unique_id=1791403333 instance=ExtResource("13_rbes4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63984466, 2.1512022, 9.702741)
+
+[node name="trolley" parent="." unique_id=916095602 instance=ExtResource("14_k23im")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -5.065023, 1.058157, 12.395394)
 
 [connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]

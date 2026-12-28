@@ -9,6 +9,7 @@ extends Node3D
 @export var notopenyet : bool = false
 @export var fake : bool = false
 @export_enum("Dead", "FalseResponse", "Closing", "Knocking", "RealExit")
+
 var elevator_type: String = "Dead"
 
 

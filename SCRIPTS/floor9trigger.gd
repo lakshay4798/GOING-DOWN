@@ -21,8 +21,12 @@ func _on_body_entered(body: Node3D) -> void:
 	
 	event_started = true
 	animation.play("room903_event")
+	
+	await get_tree().create_timer(11.0).timeout
+	
 	sound.play()
 	door.visible =  true
 	wall.visible = true
 	wallgreen.visible = true
+	
 	print("room 903 evnt start")
