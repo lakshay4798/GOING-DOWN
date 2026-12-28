@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://yap2yxtq68p"]
+[gd_scene format=4 uid="uid://yap2yxtq68p"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tsb14"]
 albedo_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
@@ -75,6 +75,76 @@ top_radius = 0.035
 bottom_radius = 0.035
 height = 5.5
 rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hx8gi"]
+resource_name = "Mirror"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+metallic = 1.0
+roughness = 0.05
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgotj"]
+resource_name = "ElevatorMetal"
+cull_mode = 2
+albedo_color = Color(0.68665975, 0.68665975, 0.68665975, 1)
+metallic = 1.0
+roughness = 0.3
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_t747r"]
+_surfaces = [{
+"aabb": AABB(-1.0153477, -1.3321152, -0.5510919, 1e-05, 2.35659, 1.1021838),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mirror",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAD/////AAAAAAAAAAAAAAAAAAD//wAAAAD//wAAAAA=")
+}, {
+"aabb": AABB(-1.0478294, -1.3321152, -0.5510919, 0.03248167, 2.35659, 1.1021838),
+"format": 34896613377,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAACAAMABAAAAAIAAQAFAAMABgAAAAQABwAFAAEABwAGAAUAAAAHAAEABgAHAAAA"),
+"name": "ElevatorMetal",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD//wAAAAAAAAAA//8AAAAAAAAAAAAA//8AAAAAAAD/////AAAAAP//AAD//wAA////////AAAAAP////8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_tsb14"]
+resource_name = "Elevator_Cube_005"
+_surfaces = [{
+"aabb": AABB(-1.0153477, -1.3321152, -0.5510919, 1e-05, 2.35659, 1.1021838),
+"attribute_data": PackedByteArray("95j///9f/7//XwAA95j/vw=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_hx8gi"),
+"name": "Mirror",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAD/////qioAAAAAAACqKgAAAAD//3XjAAD//wAAqiqqKqoqqiqqKswbGTKqKqoq")
+}, {
+"aabb": AABB(-1.0478294, -1.3321152, -0.5510919, 0.03248167, 2.35659, 1.1021838),
+"attribute_data": PackedByteArray("95j/v/9fAAD/X/+/95j///9fAAD/X/+//1//v/9fAAD3mP+//1//v/9f/7/3mP+/95j///9fAAD/XwAA95j///eY///3mP+/95j/v/eY//8="),
+"format": 34896613399,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
+"material": SubResource("StandardMaterial3D_rgotj"),
+"name": "ElevatorMetal",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("AAD//wAA7PEAAAAA///s8QAAAAAAAKoqAAD/////7PEAAAAA////v///AAAAAP+/AAAAAAAA/7///wAA////v/////8AAP//AAAAAAAA/////wAAAAD//wAA//8AAP//AAD//////n///wAA///+fwAAAAD///5//////////n//////////vwAA//8AAP+//////wAA/78AAP//////v7/xHse/8R7HVNVU1b/xHscAAP9/AAD/fwAA/38AAP9/////f////3////9/////f/9/////f////3////9///////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_t747r")
 
 [node name="elevatorinterior" type="Node3D" unique_id=400198312]
 
@@ -250,3 +320,7 @@ outline_size = 0
 [node name="handrail" type="MeshInstance3D" parent="." unique_id=791354339]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1, -1.72)
 mesh = SubResource("CylinderMesh_86ci0")
+
+[node name="Mirror" type="MeshInstance3D" parent="." unique_id=270545935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.729705, 1.8237876, 0.2817393)
+mesh = SubResource("ArrayMesh_tsb14")

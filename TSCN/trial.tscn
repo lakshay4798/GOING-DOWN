@@ -135,6 +135,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41406357, 2.7506099, 0)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.4628105, 3.3109484, 2.5875292)
 
 [node name="oldtv" parent="." unique_id=1791403333 instance=ExtResource("13_rbes4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.184287, 2.1512022, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63984466, 2.1512022, 9.702741)
 
 [connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]

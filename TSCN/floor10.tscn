@@ -160,7 +160,7 @@ size = Vector3(1, 6.4555664, 26.379265)
 material = SubResource("StandardMaterial3D_m87m5")
 
 [node name="player" parent="." unique_id=2103771185 instance=ExtResource("4_miggy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.922187, 4.4639072, 5.71237)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.922187, 6.9146056, 26.089777)
 JUMP_VELOCITY = 5.0
 
 [node name="ElevatorDoors" parent="." unique_id=539890399 instance=ExtResource("6_m87m5")]
