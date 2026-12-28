@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ckfqttjx3t3wu" path="res://TSCN/table.tscn" id="9_uf8ni"]
 [ext_resource type="PackedScene" uid="uid://lsbcgcu8o0x5" path="res://TSCN/fuse.tscn" id="11_qb0ox"]
 [ext_resource type="PackedScene" uid="uid://8us77756i8kf" path="res://TSCN/fusepanel.tscn" id="12_pevth"]
-[ext_resource type="PackedScene" uid="uid://tnkaobv3xwex" path="res://oldtv.tscn" id="13_rbes4"]
+[ext_resource type="PackedScene" uid="uid://tnkaobv3xwex" path="res://TSCN/oldtv.tscn" id="13_rbes4"]
 
 [sub_resource type="Environment" id="Environment_wb4lc"]
 background_mode = 1

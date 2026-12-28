@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://tnkaobv3xwex"]
 
+[ext_resource type="Script" uid="uid://bvp1ngfdyhaqx" path="res://SCRIPTS/oldtv.gd" id="1_wf0l5"]
+[ext_resource type="Shader" uid="uid://pac1of3h2st8" path="res://SCRIPTS/oldtv.gdshader" id="2_y8c5a"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t48b8"]
 albedo_color = Color(0.14333999, 0.14333999, 0.14333999, 1)
 
@@ -8,7 +11,13 @@ albedo_color = Color(0.3083999, 0.3083999, 0.3083999, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hlbnn"]
 transparency = 1
-albedo_color = Color(0.7548252, 0.7548252, 0.7548251, 1)
+albedo_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qd6hr"]
+render_priority = 0
+shader = ExtResource("2_y8c5a")
+shader_parameter/noise_strength = 0.18
+shader_parameter/flicker_speed = 12.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4cvo8"]
 albedo_color = Color(0, 1, 1, 1)
@@ -25,7 +34,12 @@ albedo_color = Color(0.06469653, 0.06469653, 0.06469653, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4nfnx"]
 albedo_color = Color(0.7279856, 0.7279857, 0.7279856, 1)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hlbnn"]
+height = 0.8768921
+radius = 0.12207031
+
 [node name="oldtv" type="Node3D" unique_id=1791403333]
+script = ExtResource("1_wf0l5")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=714216407]
 use_collision = true
@@ -44,6 +58,11 @@ material = SubResource("StandardMaterial3D_3ojs1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.48, -0.415)
 size = Vector3(0.72, 0.52, 0.025)
 material = SubResource("StandardMaterial3D_hlbnn")
+
+[node name="screen2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1691298323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.48, -0.415)
+size = Vector3(0.72, 0.52, 0.025)
+material = SubResource("ShaderMaterial_qd6hr")
 
 [node name="button" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=719726435]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.45251995, 0.6841341, -0.3445763)
@@ -75,3 +94,12 @@ material = SubResource("StandardMaterial3D_rgdo7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45327464, 0.24121067, -0.25685233)
 size = Vector3(0.20727539, 0.043945313, 0.18261719)
 material = SubResource("StandardMaterial3D_4nfnx")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1432127025]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1037508495]
+transform = Transform3D(0.98768836, 0.15643448, -6.837968e-09, 0, -4.371139e-08, -1, -0.15643448, 0.98768836, -4.317323e-08, -0.49028802, 0.7091977, -0.5724077)
+shape = SubResource("CylinderShape3D_hlbnn")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
