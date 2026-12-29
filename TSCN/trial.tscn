@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://8us77756i8kf" path="res://TSCN/fusepanel.tscn" id="12_pevth"]
 [ext_resource type="PackedScene" uid="uid://tnkaobv3xwex" path="res://TSCN/oldtv.tscn" id="13_rbes4"]
 [ext_resource type="PackedScene" uid="uid://bo51a70mg5qt8" path="res://TSCN/trolley.tscn" id="14_k23im"]
+[ext_resource type="PackedScene" uid="uid://beuepsjnkerkd" path="res://TSCN/cctv.tscn" id="15_gtq2n"]
 
 [sub_resource type="Environment" id="Environment_wb4lc"]
 background_mode = 1
@@ -138,6 +139,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63984466, 2.1512022, 9.702741)
 
 [node name="trolley" parent="." unique_id=916095602 instance=ExtResource("14_k23im")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -5.065023, 1.058157, 12.395394)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -3.2484488, 1.058157, -6.946025)
+
+[node name="cctv" parent="." unique_id=1577412849 instance=ExtResource("15_gtq2n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.3560486, 0)
 
 [connection signal="body_entered" from="trialteleport" to="player" method="_on_trialteleport_body_entered"]

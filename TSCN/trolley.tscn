@@ -8,7 +8,8 @@ albedo_color = Color(0.27058825, 0.2784314, 0.26666668, 1)
 
 [node name="trolley" type="Node3D" unique_id=916095602]
 
-[node name="frame" type="Node3D" parent="." unique_id=324172915]
+[node name="frame" type="CSGCombiner3D" parent="." unique_id=371971823]
+use_collision = true
 
 [node name="bottomframe" type="CSGBox3D" parent="frame" unique_id=508763952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
@@ -20,9 +21,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 size = Vector3(1.2, 0.08, 0.65)
 material = SubResource("StandardMaterial3D_mx4qh")
 
-[node name="topframe2" type="CSGBox3D" parent="frame" unique_id=187021818]
+[node name="backframe" type="CSGBox3D" parent="frame" unique_id=187021818]
 transform = Transform3D(0.024344975, -0.99970365, 0, 0.99970365, 0.024344975, 0, 0, 0, 1, -0.5993178, 1.0394858, 0)
 size = Vector3(0.9789063, 0.08, 0.65)
+material = SubResource("StandardMaterial3D_mx4qh")
+
+[node name="side" type="CSGBox3D" parent="frame" unique_id=1724023568]
+transform = Transform3D(-0.99999994, -8.742277e-08, 3.821371e-15, 0, -4.3711385e-08, -1, 8.742277e-08, -0.99999994, 4.371139e-08, 0.0070111966, 1.1959674, -0.29340884)
+size = Vector3(1.1697754, 0.054160155, 0.18154296)
+material = SubResource("StandardMaterial3D_mx4qh")
+
+[node name="side2" type="CSGBox3D" parent="frame" unique_id=203796858]
+transform = Transform3D(-0.99999994, -8.742277e-08, 3.821371e-15, 0, -4.3711385e-08, -1, 8.742277e-08, -0.99999994, 4.371139e-08, 0.007, 1.196, 0.293)
+size = Vector3(1.1697754, 0.054160155, 0.18154296)
 material = SubResource("StandardMaterial3D_mx4qh")
 
 [node name="leftsupport" type="CSGBox3D" parent="frame" unique_id=1396417045]

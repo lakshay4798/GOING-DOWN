@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://ofek7ek1wfek"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0iqdk"]
+albedo_color = Color(0.20392157, 0.21176471, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8bqcv"]
+albedo_color = Color(0.46666667, 0.4627451, 0.41960785, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afale"]
+albedo_color = Color(1, 0.8980392, 0.68235296, 1)
+emission_enabled = true
+emission = Color(1, 0.8352941, 0.5411765, 1)
+emission_energy_multiplier = 1.2
+
+[node name="cagedlight" type="Node3D" unique_id=963424437]
+
+[node name="backpalte" type="CSGBox3D" parent="." unique_id=1004089847]
+size = Vector3(0.42, 0.65, 0.06)
+material = SubResource("StandardMaterial3D_0iqdk")
+
+[node name="lightbody" type="CSGBox3D" parent="." unique_id=1904575615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09)
+size = Vector3(0.34, 0.55, 0.12)
+material = SubResource("StandardMaterial3D_8bqcv")
+
+[node name="glass" type="CSGBox3D" parent="." unique_id=1799159175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.16)
+size = Vector3(0.29, 0.48, 0.12)
+material = SubResource("StandardMaterial3D_afale")
+
+[node name="top" type="CSGBox3D" parent="." unique_id=754669799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.2)
+size = Vector3(0.4, 0.035, 0.035)
+
+[node name="bottom" type="CSGBox3D" parent="." unique_id=1911292588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.2)
+size = Vector3(0.4, 0.035, 0.035)
+
+[node name="left" type="CSGBox3D" parent="." unique_id=1529905166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0, 0.2)
+size = Vector3(0.035, 0.6, 0.035)
+
+[node name="right" type="CSGBox3D" parent="." unique_id=1404214933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0, 0.2)
+size = Vector3(0.035, 0.6, 0.035)
+
+[node name="bar" type="CSGBox3D" parent="." unique_id=1453224508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0, 0.23)
+size = Vector3(0.025, 0.52, 0.035)
+
+[node name="bar2" type="CSGBox3D" parent="." unique_id=1989365989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0, 0.23)
+size = Vector3(0.025, 0.52, 0.035)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1619849349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+light_color = Color(0.5705783, 0.57057834, 0.57057834, 1)
+light_energy = 0.5
+omni_range = 3.0
