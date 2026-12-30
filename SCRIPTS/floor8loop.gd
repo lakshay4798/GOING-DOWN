@@ -15,7 +15,7 @@ func _on_body_entered(body: Node3D) -> void:
 		$"../trolley/sound".stop()
 		await get_tree().create_timer(3.0).timeout
 		$"../trolley/AnimationPlayer".play("circleloop")
-		await get_tree().create_timer(10.0).timeout
+		await get_tree().create_timer(100.0).timeout
 		$"../trolley/AnimationPlayer".stop()
 
 func _on_circleloop_body_entered(_body: Node3D) -> void:
