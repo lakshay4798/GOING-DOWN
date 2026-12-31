@@ -18,5 +18,6 @@ func _on_body_entered(body: Node3D) -> void:
 		await get_tree().create_timer(100.0).timeout
 		$"../trolley/AnimationPlayer".stop()
 
+
 func _on_circleloop_body_entered(_body: Node3D) -> void:
 	pass # Replace with function body.
