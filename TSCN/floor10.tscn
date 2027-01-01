@@ -353,6 +353,9 @@ environment = SubResource("Environment_s3nff")
 [node name="bench" parent="benches" unique_id=187152566 instance=ExtResource("9_s3nff")]
 transform = Transform3D(1.5, 0, 0, 0, 1.4999999, 0, 0, 0, 1.5, -4.485838, 0.27175057, -0.63448334)
 
+[node name="bench7" parent="benches" unique_id=1493628542 instance=ExtResource("9_s3nff")]
+transform = Transform3D(1.5, 0, 0, 0, 1.4999999, 0, 0, 0, 1.5, 95.41157, 0.27175057, -0.63448334)
+
 [node name="bench2" parent="benches" unique_id=1876305764 instance=ExtResource("9_s3nff")]
 transform = Transform3D(1.5, 0, 0, 0, 1.4999999, 0, 0, 0, 1.5, 22.5935, 0.27175057, -0.63448334)
 

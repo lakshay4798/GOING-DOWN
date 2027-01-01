@@ -247,12 +247,12 @@ uv1_scale = Vector3(3, 4, 1)
 
 [sub_resource type="Gradient" id="Gradient_l0bkq"]
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_73787"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cryfd"]
 gradient = SubResource("Gradient_l0bkq")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t123d"]
 albedo_color = Color(0.5058824, 0.4745098, 0.40392157, 1)
-albedo_texture = SubResource("GradientTexture2D_73787")
+albedo_texture = SubResource("GradientTexture2D_cryfd")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3hvck"]
 albedo_texture = ExtResource("4_scb4s")
