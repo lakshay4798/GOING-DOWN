@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cx0hl8w7w067m" path="res://ASSETS/PaintedPlaster014_1K-JPG_Roughness.jpg" id="6_0lwhh"]
 [ext_resource type="Shader" uid="uid://dogyohbbcc3as" path="res://SCRIPTS/water.gdshader" id="7_0lwhh"]
 [ext_resource type="PackedScene" uid="uid://chgvp2k6f4t0a" path="res://TSCN/door.tscn" id="7_gr4xc"]
+[ext_resource type="Script" uid="uid://dqqhwn0g0gf1h" path="res://SCRIPTS/wheel.gd" id="7_sc6bd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tq46n"]
 albedo_color = Color(0.85348755, 0.85348773, 0.8534877, 1)
@@ -71,6 +72,8 @@ normal_texture = ExtResource("5_gr4xc")
 ao_enabled = true
 ao_texture = ExtResource("4_2kmo1")
 uv1_scale = Vector3(1.2, 4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sc6bd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sc6bd"]
 render_priority = 0
@@ -160,7 +163,7 @@ size = Vector3(1, 3.5844452, 16.710909)
 material = SubResource("StandardMaterial3D_xd7qk")
 
 [node name="valvewheel" type="CSGCombiner3D" parent="." unique_id=797042833]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.356005)
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 2.728355, 14.29031)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="valvewheel" unique_id=686331061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83447266, 0)
@@ -192,6 +195,13 @@ transform = Transform3D(0.6128324, -0.78602314, -0.08126642, 0.784264, 0.6175892
 radius = 0.0390625
 height = 0.3709755
 sides = 36
+
+[node name="wheel" type="Area3D" parent="valvewheel" unique_id=13786176]
+script = ExtResource("7_sc6bd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="valvewheel/wheel" unique_id=1358127547]
+transform = Transform3D(2, 0, 0, 0, 1.9999999, 0, 0, 0, 1.9999999, 0, 1.0310097, -0.6784916)
+shape = SubResource("BoxShape3D_sc6bd")
 
 [node name="floordrain" type="CSGCombiner3D" parent="." unique_id=238664543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.183878, 0, 6.2577467)
@@ -275,3 +285,6 @@ environment = SubResource("Environment_2kmo1")
 [node name="door" parent="." unique_id=189284657 instance=ExtResource("7_gr4xc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.793601, 2.179799, -1.7452245)
 door_color = Color(0.3172787, 0.31727865, 0.31727865, 1)
+
+[connection signal="body_entered" from="valvewheel/wheel" to="valvewheel/wheel" method="_on_body_entered"]
+[connection signal="body_exited" from="valvewheel/wheel" to="valvewheel/wheel" method="_on_body_exited"]
