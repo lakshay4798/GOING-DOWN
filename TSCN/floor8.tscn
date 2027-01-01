@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cjtm08dwl33r" path="res://TSCN/light.tscn" id="15_njb6n"]
 [ext_resource type="PackedScene" uid="uid://0wh6xe2riw0x" path="res://TSCN/lamp.tscn" id="16_l0bkq"]
 [ext_resource type="FontFile" uid="uid://cb5j7dbljmqqo" path="res://ASSETS/Pikselator Wide.ttf" id="16_uqtk3"]
+[ext_resource type="PackedScene" uid="uid://hpe488ncokb5" path="res://TSCN/floor7.tscn" id="17_cryfd"]
 [ext_resource type="PackedScene" uid="uid://cmtmax4ymdwsn" path="res://TSCN/exit.tscn" id="17_njb6n"]
 [ext_resource type="PackedScene" uid="uid://ckfqttjx3t3wu" path="res://TSCN/table.tscn" id="18_njb6n"]
 [ext_resource type="Texture2D" uid="uid://cptc81u3pnuv4" path="res://ASSETS/papertext.jpg" id="19_sja0k"]
@@ -223,13 +224,13 @@ uv1_scale = Vector3(0.2, 4, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nv6rb"]
 albedo_texture = ExtResource("3_on7ey")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6arue"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2kcm4"]
 albedo_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sja0k"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_esmjq"]
 albedo_color = Color(0.87093, 0.85249597, 0.8109098, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fjjdm"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1be8b"]
 albedo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyvdh"]
@@ -257,18 +258,6 @@ albedo_texture = SubResource("GradientTexture2D_njb6n")
 albedo_texture = ExtResource("4_scb4s")
 metallic = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2kcm4"]
-albedo_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_esmjq"]
-albedo_color = Color(0.87093, 0.85249597, 0.8109098, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1be8b"]
-albedo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73787"]
-albedo_texture = ExtResource("19_sja0k")
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ns0um"]
 albedo_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
 
@@ -276,6 +265,18 @@ albedo_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
 albedo_color = Color(0.87093, 0.85249597, 0.8109098, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8yako"]
+albedo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73787"]
+albedo_texture = ExtResource("19_sja0k")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yt657"]
+albedo_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1rb3u"]
+albedo_color = Color(0.87093, 0.85249597, 0.8109098, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xinu7"]
 albedo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bpcgm"]
@@ -510,13 +511,13 @@ sheet_color = Color(0.87093, 0.85249597, 0.8109098, 1)
 cubo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
 
 [node name="BODY" parent="door" index="0" unique_id=1735278748]
-surface_material_override/0 = SubResource("StandardMaterial3D_6arue")
+surface_material_override/0 = SubResource("StandardMaterial3D_2kcm4")
 
 [node name="SHEET METAL" parent="door" index="1" unique_id=1731073966]
-surface_material_override/0 = SubResource("StandardMaterial3D_sja0k")
+surface_material_override/0 = SubResource("StandardMaterial3D_esmjq")
 
 [node name="Cubo" parent="door" index="2" unique_id=1438269171]
-surface_material_override/0 = SubResource("StandardMaterial3D_fjjdm")
+surface_material_override/0 = SubResource("StandardMaterial3D_1be8b")
 
 [node name="room" type="CSGCombiner3D" parent="door" unique_id=1747304809]
 use_collision = true
@@ -591,6 +592,7 @@ visible = true
 
 [node name="exit" parent="door/room" unique_id=1611989828 instance=ExtResource("17_njb6n")]
 transform = Transform3D(12, 0, 0, 0, 12, 0, 0, 0, 12, 2.407648, -1.9819329, -4.8202953)
+packedscene = ExtResource("17_cryfd")
 
 [node name="801" type="Node3D" parent="door" unique_id=947492323]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 23.295403, -2.15, 13.447696)
@@ -615,13 +617,13 @@ sheet_color = Color(0.87093, 0.85249597, 0.8109098, 1)
 cubo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
 
 [node name="BODY" parent="door2" index="0" unique_id=1735278748]
-surface_material_override/0 = SubResource("StandardMaterial3D_2kcm4")
+surface_material_override/0 = SubResource("StandardMaterial3D_ns0um")
 
 [node name="SHEET METAL" parent="door2" index="1" unique_id=1731073966]
-surface_material_override/0 = SubResource("StandardMaterial3D_esmjq")
+surface_material_override/0 = SubResource("StandardMaterial3D_xxyqn")
 
 [node name="Cubo" parent="door2" index="2" unique_id=1438269171]
-surface_material_override/0 = SubResource("StandardMaterial3D_1be8b")
+surface_material_override/0 = SubResource("StandardMaterial3D_8yako")
 
 [node name="room" type="CSGCombiner3D" parent="door2" unique_id=1315015035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.329485, 0, -9.536743e-07)
@@ -759,13 +761,13 @@ sheet_color = Color(0.87093, 0.85249597, 0.8109098, 1)
 cubo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
 
 [node name="BODY" parent="door3" index="0" unique_id=1735278748]
-surface_material_override/0 = SubResource("StandardMaterial3D_ns0um")
+surface_material_override/0 = SubResource("StandardMaterial3D_yt657")
 
 [node name="SHEET METAL" parent="door3" index="1" unique_id=1731073966]
-surface_material_override/0 = SubResource("StandardMaterial3D_xxyqn")
+surface_material_override/0 = SubResource("StandardMaterial3D_1rb3u")
 
 [node name="Cubo" parent="door3" index="2" unique_id=1438269171]
-surface_material_override/0 = SubResource("StandardMaterial3D_8yako")
+surface_material_override/0 = SubResource("StandardMaterial3D_xinu7")
 
 [node name="room" type="CSGCombiner3D" parent="door3" unique_id=38758549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.329485, 0, -9.536743e-07)
