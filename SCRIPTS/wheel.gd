@@ -14,7 +14,9 @@ var water_draining:bool = false
 @export var total_rotation : float = 360.0
 @onready var water = $"../../water"
 @onready var wheel = $".."
-
+@onready var doorexit = $"../../door4"
+@onready var soundwheel = $"../soundwheel"
+@onready var drainsound = $"../waterdrain"
 
 func _ready() -> void:
 	pass
@@ -30,7 +32,13 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if nearwheel and not rotation_complete:
 		if Input.is_key_pressed(KEY_E):
+			if not soundwheel.playing:
+				soundwheel.play()
 			wheelrevolve(_delta)
+		else:
+			soundwheel.stop()
+	else:
+		soundwheel.stop()
 
 func _on_body_entered(_body: Node3D) -> void:
 	if _body.name == "player":
@@ -57,12 +65,16 @@ func wheelrevolve(_delta:float) -> void:
 			#rise_tween.kill()
 		valve_completed.emit()
 		start_water_draining()
+		doorexit.allow_e = true
+		print("Water draining start!")
 
 func start_water_draining() -> void:
 	if water_draining:
 		return
 	water_draining = true
+	drainsound.play(5)
 	var tween = create_tween()
-	tween.tween_property(water, "position:y", -2.0, 15.0)
+	tween.tween_property(water, "position:y", -6.0, 20.0)
 	await tween.finished
-	print("Water completely drained!")
+	#await get_tree().create
+	drainsound.stop()

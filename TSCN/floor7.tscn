@@ -9,13 +9,19 @@
 [ext_resource type="Shader" uid="uid://dogyohbbcc3as" path="res://SCRIPTS/water.gdshader" id="7_0lwhh"]
 [ext_resource type="PackedScene" uid="uid://chgvp2k6f4t0a" path="res://TSCN/door.tscn" id="7_gr4xc"]
 [ext_resource type="Script" uid="uid://dqqhwn0g0gf1h" path="res://SCRIPTS/wheel.gd" id="7_sc6bd"]
+[ext_resource type="AudioStream" uid="uid://wo5ohq80kug3" path="res://ASSETS/sound/freesound_community-bicycle-103280.mp3" id="8_qe2lm"]
+[ext_resource type="AudioStream" uid="uid://bw23brqmp4q6t" path="res://ASSETS/sound/soundreality-draining-water-sink-451243.mp3" id="9_i7f8d"]
 [ext_resource type="PackedScene" uid="uid://cjtm08dwl33r" path="res://TSCN/light.tscn" id="10_lhds1"]
 [ext_resource type="PackedScene" uid="uid://0wh6xe2riw0x" path="res://TSCN/lamp.tscn" id="11_qw4xg"]
 [ext_resource type="PackedScene" uid="uid://cmtmax4ymdwsn" path="res://TSCN/exit.tscn" id="12_1y770"]
 [ext_resource type="FontFile" uid="uid://cb5j7dbljmqqo" path="res://ASSETS/Pikselator Wide.ttf" id="13_2ut1l"]
+[ext_resource type="PackedScene" uid="uid://c3t3wrugsf4nc" path="res://TSCN/storage.tscn" id="13_qw4xg"]
+[ext_resource type="PackedScene" uid="uid://c307xp3g1ftwu" path="res://fan.tscn" id="14_1y770"]
+[ext_resource type="PackedScene" uid="uid://d2hm0s0o1flwc" path="res://TSCN/wallclock.tscn" id="14_2ut1l"]
 [ext_resource type="Texture2D" uid="uid://c3joywfi07ubm" path="res://ASSETS/wall3.jpg" id="14_fitqv"]
 [ext_resource type="PackedScene" uid="uid://ca3ysfk0s2gd8" path="res://TSCN/oldbed.tscn" id="15_6lx0p"]
 [ext_resource type="PackedScene" uid="uid://b14vfoi70rdmk" path="res://TSCN/dustbins.tscn" id="16_lhds1"]
+[ext_resource type="Texture2D" uid="uid://cptc81u3pnuv4" path="res://ASSETS/papertext.jpg" id="17_odj81"]
 [ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="17_qw4xg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tq46n"]
@@ -101,7 +107,7 @@ subdivide_depth = 30
 
 [sub_resource type="Environment" id="Environment_2kmo1"]
 background_mode = 1
-background_color = Color(1, 1, 1, 1)
+background_color = Color(0.14333999, 0.14333999, 0.14333999, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6lx0p"]
 albedo_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
@@ -133,9 +139,28 @@ gradient = SubResource("Gradient_4p0dx")
 albedo_color = Color(0.5058824, 0.4745098, 0.40392157, 1)
 albedo_texture = SubResource("GradientTexture2D_njb6n")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o2w6w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yvtu5"]
+albedo_color = Color(0.6321235, 0.6321235, 0.6321234, 1)
+albedo_texture = ExtResource("17_odj81")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i7f8d"]
+material = SubResource("StandardMaterial3D_yvtu5")
+size = Vector2(2, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qh2mo"]
 albedo_texture = ExtResource("3_tq46n")
 metallic = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ek2a2"]
+albedo_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4p0dx"]
+albedo_color = Color(0.87093, 0.85249597, 0.8109098, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rs5gh"]
+albedo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1y770"]
 albedo_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
@@ -289,7 +314,7 @@ size = Vector3(1, 3.5844452, 16.710909)
 material = SubResource("StandardMaterial3D_xd7qk")
 
 [node name="valvewheel" type="CSGCombiner3D" parent="." unique_id=797042833]
-transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 2.728355, 14.29031)
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 2.1149414, 14.29031)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="valvewheel" unique_id=686331061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83447266, 0)
@@ -328,6 +353,13 @@ script = ExtResource("7_sc6bd")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="valvewheel/wheel" unique_id=1358127547]
 transform = Transform3D(2, 0, 0, 0, 1.9999999, 0, 0, 0, 1.9999999, 0, 1.0310097, -0.6784916)
 shape = SubResource("BoxShape3D_sc6bd")
+
+[node name="soundwheel" type="AudioStreamPlayer3D" parent="valvewheel" unique_id=1651740851]
+stream = ExtResource("8_qe2lm")
+
+[node name="waterdrain" type="AudioStreamPlayer3D" parent="valvewheel" unique_id=1870545978]
+stream = ExtResource("9_i7f8d")
+volume_db = -25.0
 
 [node name="floordrain" type="CSGCombiner3D" parent="." unique_id=238664543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.183878, -1.322708, 6.2577467)
@@ -484,21 +516,112 @@ visible = false
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.0585532, 1.2683456, -4.640048)
 visible = true
 
-[node name="exit" parent="door/room" unique_id=1611989828 instance=ExtResource("12_1y770")]
-transform = Transform3D(12, 0, 0, 0, 12, 0, 0, 0, 12, 2.407648, -1.9819329, -4.8202953)
+[node name="CSGSphere3D" parent="door/room/lamp/csglamp2" index="1" unique_id=2134856933]
+material_override = SubResource("StandardMaterial3D_o2w6w")
 
-[node name="801" type="Node3D" parent="door" unique_id=1090416443]
+[node name="storage" parent="door/room" unique_id=727536033 instance=ExtResource("13_qw4xg")]
+transform = Transform3D(0.9972657, 0.07389963, 0, -0.07389963, 0.9972657, 0, 0, 0, 1, 0, -2.6201873, -6.2525387)
+
+[node name="CSGBox3D9" parent="door/room/storage/CSGCombiner3D2" parent_id_path=PackedInt32Array(727536033, 1228420632) index="0" unique_id=280388976]
+visible = false
+
+[node name="CSGBox3D12" parent="door/room/storage/CSGCombiner3D2" parent_id_path=PackedInt32Array(727536033, 1228420632) index="1" unique_id=177772761]
+visible = false
+
+[node name="CSGBox3D" parent="door/room/storage/CSGCombiner3D2/CSGBox3D12" index="0" unique_id=1268705361]
+visible = false
+
+[node name="CSGBox3D14" parent="door/room/storage/CSGCombiner3D2" parent_id_path=PackedInt32Array(727536033, 1228420632) index="3" unique_id=1513684769]
+visible = false
+
+[node name="CSGBox3D15" parent="door/room/storage/CSGCombiner3D2" parent_id_path=PackedInt32Array(727536033, 1228420632) index="4" unique_id=826086396]
+visible = false
+
+[node name="CSGBox3D16" parent="door/room/storage/CSGCombiner3D2" parent_id_path=PackedInt32Array(727536033, 1228420632) index="5" unique_id=1885451710]
+visible = false
+
+[node name="CSGBox3D18" parent="door/room/storage/CSGCombiner3D2" parent_id_path=PackedInt32Array(727536033, 1228420632) index="7" unique_id=2071964122]
+visible = false
+
+[node name="CSGBox3D19" parent="door/room/storage/CSGCombiner3D2" parent_id_path=PackedInt32Array(727536033, 1228420632) index="8" unique_id=615091963]
+visible = false
+
+[node name="FAN" parent="door/room" unique_id=2096727351 instance=ExtResource("14_1y770")]
+transform = Transform3D(-0.05442732, 0, 0.99851775, 0, 1, 0, -0.99851775, 0, -0.05442732, -3.8788202, -1.15705, -2.7137802)
+
+[node name="wallclock" parent="door/room" unique_id=1146637752 instance=ExtResource("14_2ut1l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.207572, 15.029535)
+
+[node name="wallclock2" parent="door/room" unique_id=941373278 instance=ExtResource("14_2ut1l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.48528, 1.207572, 15.029535)
+
+[node name="wallclock3" parent="door/room" unique_id=925296100 instance=ExtResource("14_2ut1l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 76.68923, 1.207572, 0.12869239)
+
+[node name="wallclock4" parent="door/room" unique_id=323053871 instance=ExtResource("14_2ut1l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 53.396366, 1.207572, 0.12869239)
+
+[node name="wallclock5" parent="door/room" unique_id=1015968141 instance=ExtResource("14_2ut1l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.33612, 1.207572, 0.12869239)
+
+[node name="note" type="MeshInstance3D" parent="door/room" unique_id=2042484194]
+transform = Transform3D(-2.1855694e-08, -0.5, 2.1855694e-08, 0, -2.1855694e-08, -0.5, 0.5, -2.1855694e-08, 9.553427e-16, 3.9907918, -0.07903099, -3.4559677)
+mesh = SubResource("PlaneMesh_i7f8d")
+
+[node name="Label3D" type="Label3D" parent="door/room/note" unique_id=1304067673]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.536743e-07, 0.007404089, 0)
+text = "WARNING
+
+THE WATER IS RISING.
+
+DO NOT WASTE TIME HERE.
+
+FIND A WAY OUT BEFORE IT'S TOO LATE."
+font_size = 19
+outline_size = 6
+
+[node name="701" type="Node3D" parent="door" unique_id=1090416443]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 23.295403, -2.15, 13.447696)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="door/801" unique_id=760622500]
+[node name="CSGBox3D" type="CSGBox3D" parent="door/701" unique_id=760622500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.325586, 4.4621205, 13.384422)
 size = Vector3(1, 0.3, 0.05)
 material = SubResource("StandardMaterial3D_qh2mo")
 
-[node name="Label3D" type="Label3D" parent="door/801/CSGBox3D" unique_id=113300509]
+[node name="Label3D" type="Label3D" parent="door/701/CSGBox3D" unique_id=113300509]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.013961792, 0.01299715, -0.029138565)
-text = "801f
-"
+text = "701"
+font = ExtResource("13_2ut1l")
+font_size = 45
+outline_size = 0
+
+[node name="door4" parent="." unique_id=1459819608 instance=ExtResource("7_gr4xc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.48189, 2.176, -1.7397921)
+allow_e = false
+door_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
+sheet_color = Color(0.87093, 0.85249597, 0.8109098, 1)
+cubo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
+
+[node name="BODY" parent="door4" index="0" unique_id=1735278748]
+surface_material_override/0 = SubResource("StandardMaterial3D_ek2a2")
+
+[node name="SHEET METAL" parent="door4" index="1" unique_id=1731073966]
+surface_material_override/0 = SubResource("StandardMaterial3D_4p0dx")
+
+[node name="Cubo" parent="door4" index="2" unique_id=1438269171]
+surface_material_override/0 = SubResource("StandardMaterial3D_rs5gh")
+
+[node name="EXIT" type="Node3D" parent="door4" unique_id=1384423492]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 23.295403, -2.15, 13.447696)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="door4/EXIT" unique_id=1451710271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.325586, 4.4621205, 13.384422)
+size = Vector3(1, 0.3, 0.05)
+material = SubResource("StandardMaterial3D_qh2mo")
+
+[node name="Label3D" type="Label3D" parent="door4/EXIT/CSGBox3D" unique_id=10548954]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.013961792, 0.01299715, -0.029138565)
+text = "EXIT"
 font = ExtResource("13_2ut1l")
 font_size = 45
 outline_size = 0
@@ -741,6 +864,8 @@ material = SubResource("StandardMaterial3D_i7f8d")
 [editable path="door"]
 [editable path="door/room/light"]
 [editable path="door/room/lamp"]
+[editable path="door/room/storage"]
+[editable path="door4"]
 [editable path="door2"]
 [editable path="door2/room/light"]
 [editable path="door2/room/lamp"]
