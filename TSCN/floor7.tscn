@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bhx5f5sqlab74" path="res://ASSETS/PaintedPlaster014_1K-JPG_NormalGL.jpg" id="5_gr4xc"]
 [ext_resource type="Texture2D" uid="uid://cx0hl8w7w067m" path="res://ASSETS/PaintedPlaster014_1K-JPG_Roughness.jpg" id="6_0lwhh"]
 [ext_resource type="Shader" uid="uid://dogyohbbcc3as" path="res://SCRIPTS/water.gdshader" id="7_0lwhh"]
+[ext_resource type="Texture2D" uid="uid://sigygiixregb" path="res://ASSETS/floor4.jpg" id="7_emkyg"]
 [ext_resource type="PackedScene" uid="uid://chgvp2k6f4t0a" path="res://TSCN/door.tscn" id="7_gr4xc"]
 [ext_resource type="Script" uid="uid://dqqhwn0g0gf1h" path="res://SCRIPTS/wheel.gd" id="7_sc6bd"]
 [ext_resource type="AudioStream" uid="uid://wo5ohq80kug3" path="res://ASSETS/sound/freesound_community-bicycle-103280.mp3" id="8_qe2lm"]
@@ -23,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://b14vfoi70rdmk" path="res://TSCN/dustbins.tscn" id="16_lhds1"]
 [ext_resource type="Texture2D" uid="uid://cptc81u3pnuv4" path="res://ASSETS/papertext.jpg" id="17_odj81"]
 [ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="17_qw4xg"]
+[ext_resource type="PackedScene" uid="uid://cj816u6dsxtl3" path="res://TSCN/floor6.tscn" id="25_bgwlf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tq46n"]
 albedo_color = Color(0.85348755, 0.85348773, 0.8534877, 1)
@@ -87,6 +89,22 @@ ao_enabled = true
 ao_texture = ExtResource("4_2kmo1")
 uv1_scale = Vector3(1.2, 4, 0.2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fdmew"]
+albedo_texture = ExtResource("7_emkyg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptprx"]
+albedo_color = Color(0.7847019, 0.78493387, 0.7515208, 1)
+albedo_texture = ExtResource("7_emkyg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s16am"]
+albedo_texture = ExtResource("7_emkyg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_touti"]
+albedo_texture = ExtResource("7_emkyg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg56r"]
+albedo_texture = ExtResource("7_emkyg")
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_sc6bd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tcj3p"]
@@ -107,7 +125,7 @@ subdivide_depth = 30
 
 [sub_resource type="Environment" id="Environment_2kmo1"]
 background_mode = 1
-background_color = Color(0.14333999, 0.14333999, 0.14333999, 1)
+background_color = Color(0.105882354, 0.105882354, 0.105882354, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6lx0p"]
 albedo_color = Color(0.31764707, 0.28235295, 0.23921569, 1)
@@ -219,8 +237,11 @@ _data = {
 &"anim": SubResource("Animation_lhds1")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m24oq"]
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_qw4xg"]
-size = Vector2(0.7, 0.7)
+material = SubResource("StandardMaterial3D_m24oq")
+size = Vector2(0.7, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j27vw"]
 albedo_texture = ExtResource("3_tq46n")
@@ -234,6 +255,10 @@ albedo_color = Color(0.87093, 0.85249597, 0.8109098, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bgwlf"]
 albedo_color = Color(0.16078432, 0.16862746, 0.15294118, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_emkyg"]
+material = SubResource("StandardMaterial3D_m24oq")
+size = Vector2(-0.3, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7f8d"]
 albedo_texture = ExtResource("2_halgu")
@@ -314,13 +339,14 @@ size = Vector3(1, 3.5844452, 16.710909)
 material = SubResource("StandardMaterial3D_xd7qk")
 
 [node name="valvewheel" type="CSGCombiner3D" parent="." unique_id=797042833]
-transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 2.1149414, 14.29031)
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, -22.29676, 2.1149414, 14.29031)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="valvewheel" unique_id=686331061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83447266, 0)
 radius = 0.06982422
 height = 0.3310547
 sides = 64
+material = SubResource("StandardMaterial3D_fdmew")
 
 [node name="CSGTorus3D" type="CSGTorus3D" parent="valvewheel" unique_id=1042881658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0937792, 0)
@@ -328,24 +354,28 @@ inner_radius = 0.22662365
 outer_radius = 0.32270667
 sides = 64
 ring_sides = 49
+material = SubResource("StandardMaterial3D_ptprx")
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="valvewheel" unique_id=1644016525]
 transform = Transform3D(0.5576266, 0.8294982, -0.03139196, -0.8244309, 0.55783665, 0.095563516, 0.09678134, -0.027408257, 0.99492836, 0.13321623, 0.9997178, 0.0020399094)
 radius = 0.0390625
 height = 0.3139801
 sides = 36
+material = SubResource("StandardMaterial3D_s16am")
 
 [node name="CSGCylinder3D4" type="CSGCylinder3D" parent="valvewheel" unique_id=933203858]
 transform = Transform3D(-0.12743083, -0.018445909, -0.991676, -0.8244309, 0.55783665, 0.09556352, 0.5514303, 0.82974577, -0.08629295, 0.0029244125, 0.9997178, 0.13745642)
 radius = 0.0390625
 height = 0.3139801
 sides = 36
+material = SubResource("StandardMaterial3D_touti")
 
 [node name="CSGCylinder3D3" type="CSGCylinder3D" parent="valvewheel" unique_id=218838560]
 transform = Transform3D(0.6128324, -0.78602314, -0.08126642, 0.784264, 0.6175892, -0.059275698, 0.096781336, -0.027408253, 0.9949283, -0.111925386, 0.9723075, 0.0014634132)
 radius = 0.0390625
 height = 0.3709755
 sides = 36
+material = SubResource("StandardMaterial3D_dg56r")
 
 [node name="wheel" type="Area3D" parent="valvewheel" unique_id=13786176]
 script = ExtResource("7_sc6bd")
@@ -611,6 +641,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_4p0dx")
 [node name="Cubo" parent="door4" index="2" unique_id=1438269171]
 surface_material_override/0 = SubResource("StandardMaterial3D_rs5gh")
 
+[node name="label3d3" parent="door4" index="11" unique_id=1465251902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.871994, 0.9757767, 0.05238092)
+visible = true
+text = "the door is locked
+until the water drain"
+font_size = 20
+
 [node name="EXIT" type="Node3D" parent="door4" unique_id=1384423492]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 23.295403, -2.15, 13.447696)
 
@@ -721,10 +758,14 @@ outline_size = 2
 transform = Transform3D(4.371139e-08, -1, 8.742276e-08, -1, -4.371139e-08, 0, 3.8213714e-15, -8.742276e-08, -1, 3.1221247, 1.6914139, -0.86551094)
 mesh = SubResource("PlaneMesh_qw4xg")
 
-[node name="Label3D" type="Label3D" parent="door2/room/oldbed/note2" unique_id=733954333]
-transform = Transform3D(-4.371138e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371138e-08, 1.9106853e-15, 0, 0.003393054, 0)
-text = "NOTE
-SMTH()"
+[node name="Label3D2" type="Label3D" parent="door2/room/oldbed/note2" unique_id=733954333]
+transform = Transform3D(-4.371138e-08, -1, -4.371139e-08, 0, -4.3711385e-08, 1, -1, 4.371138e-08, 0, 0, 0.0033931732, 0)
+text = "I tried turning
+the valve.
+
+If the water keeps rising,
+I don't think I'll make it out."
+font_size = 12
 outline_size = 2
 
 [node name="dustbins" parent="door2/room" unique_id=718244973 instance=ExtResource("16_lhds1")]
@@ -825,6 +866,33 @@ visible = false
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.0585532, 1.2683456, -4.640048)
 visible = true
 
+[node name="note2" type="MeshInstance3D" parent="door3/room" unique_id=1523641063]
+transform = Transform3D(4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, 0, -3.821371e-15, 8.742278e-08, -1, 3.2472, 0.6847482, -4.717515)
+mesh = SubResource("PlaneMesh_qw4xg")
+
+[node name="Label3D2" type="Label3D" parent="door3/room/note2" unique_id=616795214]
+transform = Transform3D(-4.371138e-08, -1, -4.371139e-08, 0, -4.3711385e-08, 1, -1, 4.371138e-08, 0, 0, 0.0033931732, 0)
+text = "[ EMERGENCY NOTICE ]
+
+
+
+FIND THE VALVE WHEEL 
+AND LOWER THE WATER LEVEL
+TO UNLOCK THE EXIT."
+font_size = 12
+outline_size = 2
+
+[node name="note3" type="MeshInstance3D" parent="door3/room" unique_id=1515640106]
+transform = Transform3D(1.9106855e-15, -4.3711385e-08, 0.99999994, -1, -4.3711385e-08, 0, 4.371139e-08, -0.99999994, -4.3711385e-08, -4.225094, 0.6847482, -0.97168064)
+mesh = SubResource("PlaneMesh_emkyg")
+
+[node name="Label3D2" type="Label3D" parent="door3/room/note3" unique_id=857719397]
+transform = Transform3D(-4.371138e-08, -1, -4.371139e-08, 0, -4.3711385e-08, 1, -1, 4.371138e-08, 0, 0, 0.0033931732, 0)
+text = "THE WHEEL IS AT
+STARTING OF A FLOOR"
+font_size = 12
+outline_size = 2
+
 [node name="703" type="Node3D" parent="door3" unique_id=613616605]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 23.295403, -2.15, 13.447696)
 
@@ -846,6 +914,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 87.5
 
 [node name="exit" parent="stairs" unique_id=1103115391 instance=ExtResource("12_1y770")]
 transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 3.5193634, 0.6947632, 2.99889)
+packedscene = ExtResource("25_bgwlf")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="stairs" unique_id=332120847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8107605, 5.42735, 1.5309258)

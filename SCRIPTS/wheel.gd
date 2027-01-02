@@ -7,7 +7,7 @@ var rotated_amt : float = 0.0
 var water_draining:bool = false
 #var water_start_y:float
 #var rise_tween: Tween
-
+#
 #@export var rise_height :float = 0.8
 #@export var rise_duration: float = 90.0
 @export var rotation_speed : float = 100.0
