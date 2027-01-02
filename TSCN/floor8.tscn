@@ -294,7 +294,7 @@ size = Vector2(0.6, 0.35)
 [node name="floor8" type="Node3D" unique_id=1660630998]
 
 [node name="player" parent="." unique_id=2103771185 instance=ExtResource("1_asvwp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.076255, 2.5377908, 14.445093)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.760547, 4.579698, 20.025251)
 speed = 23.0
 JUMP_VELOCITY = 5.0
 
