@@ -1,12 +1,123 @@
 [gd_scene format=3 uid="uid://cj816u6dsxtl3"]
 
 [ext_resource type="PackedScene" uid="uid://e68w34770o1h" path="res://TSCN/player.tscn" id="1_amok7"]
+[ext_resource type="Texture2D" uid="uid://dkghu7ntx1tpi" path="res://ASSETS/floor5.png" id="2_gh6yy"]
+[ext_resource type="Texture2D" uid="uid://bcq7dwfo2vywl" path="res://ASSETS/floor.jpg" id="2_xduej"]
+[ext_resource type="Texture2D" uid="uid://cquhm3us5val6" path="res://ASSETS/wall2.jpg" id="4_srlh0"]
+[ext_resource type="Texture2D" uid="uid://drg6kvcex77eu" path="res://ASSETS/PaintedPlaster014_1K-JPG_AmbientOcclusion.jpg" id="4_xduej"]
+[ext_resource type="Texture2D" uid="uid://bhx5f5sqlab74" path="res://ASSETS/PaintedPlaster014_1K-JPG_NormalGL.jpg" id="5_srlh0"]
+[ext_resource type="Texture2D" uid="uid://cx0hl8w7w067m" path="res://ASSETS/PaintedPlaster014_1K-JPG_Roughness.jpg" id="6_1b6v2"]
+[ext_resource type="PackedScene" uid="uid://dishivrxwrerc" path="res://TSCN/stairs.tscn" id="7_1b6v2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2aeet"]
+albedo_color = Color(0.85348755, 0.85348773, 0.8534877, 1)
+albedo_texture = ExtResource("2_xduej")
+uv1_scale = Vector3(6, 26, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_50tm2"]
+albedo_texture = ExtResource("2_xduej")
+uv1_scale = Vector3(0.2, 0.8, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5o87x"]
+albedo_color = Color(0.83975405, 0.83975405, 0.839754, 1)
+albedo_texture = ExtResource("4_srlh0")
+normal_texture = ExtResource("5_srlh0")
+ao_texture = ExtResource("4_xduej")
+uv1_scale = Vector3(-11, 0.6, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xduej"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.8980392, 0.8862745, 0.8627451, 1)
+albedo_texture = ExtResource("4_srlh0")
+normal_texture = ExtResource("5_srlh0")
+ao_texture = ExtResource("4_xduej")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srlh0"]
+albedo_texture = ExtResource("4_srlh0")
+roughness_texture = ExtResource("6_1b6v2")
+emission_texture = ExtResource("5_srlh0")
+normal_enabled = true
+normal_texture = ExtResource("5_srlh0")
+ao_enabled = true
+ao_texture = ExtResource("4_xduej")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1b6v2"]
+albedo_texture = ExtResource("4_srlh0")
+roughness_texture = ExtResource("6_1b6v2")
+emission_texture = ExtResource("5_srlh0")
+normal_texture = ExtResource("5_srlh0")
+ao_texture = ExtResource("4_xduej")
+
+[sub_resource type="Environment" id="Environment_xduej"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ciab"]
+albedo_texture = ExtResource("2_gh6yy")
 
 [node name="floor6" type="Node3D" unique_id=1328033590]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=997561171]
-use_collision = true
-size = Vector3(20, 0.5, 20)
-
 [node name="player" parent="." unique_id=2103771185 instance=ExtResource("1_amok7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.031373, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3.031373, 6.152589)
+JUMP_VELOCITY = 5.0
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=508090095]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1727065229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.71, 0, 5.428)
+use_collision = true
+size = Vector3(124.58, 0.5, 16.268799)
+material = SubResource("StandardMaterial3D_2aeet")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1935110364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.20145, 6.305, 5.7985725)
+use_collision = true
+size = Vector3(125, 0.5, 15.527)
+material = SubResource("StandardMaterial3D_50tm2")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=258202106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.433, 3.245, -2.19)
+use_collision = true
+size = Vector3(125.134766, 6.2299805, 1)
+material = SubResource("StandardMaterial3D_5o87x")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=409363432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.68921, 4.0429077, 14.044584)
+use_collision = true
+size = Vector3(124.62158, 8.085815, 1)
+material = SubResource("StandardMaterial3D_xduej")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D4" unique_id=229750635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.540592, -1.6252441, 0)
+operation = 2
+size = Vector3(5.9710693, 4.2504883, 1)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1185419082]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 99.57, 2.972, 5.776085)
+use_collision = true
+size = Vector3(1, 6.4555664, 16.755095)
+material = SubResource("StandardMaterial3D_srlh0")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=658908154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.074812, 2.972, 5.824197)
+use_collision = true
+size = Vector3(1, 6.4555664, 16.65887)
+material = SubResource("StandardMaterial3D_1b6v2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1959857110]
+environment = SubResource("Environment_xduej")
+
+[node name="stairs" parent="." unique_id=377728222 instance=ExtResource("7_1b6v2")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -13.906511, -0.15556073, 14.530448)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="stairs" unique_id=1106546842]
+transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, -11.08153, 5.64795, -1.5309248)
+use_collision = true
+size = Vector3(22.294067, 11.769531, 13.904694)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="stairs/CSGBox3D7" unique_id=1690457527]
+transform = Transform3D(1, 0, 2.3803182e-13, 0, 1, 0, -2.3803182e-13, 0, 1, -6.379854, -1.3919678, -1.5799828)
+operation = 2
+size = Vector3(19.3861, 7.654541, 6)
+material = SubResource("StandardMaterial3D_1ciab")
